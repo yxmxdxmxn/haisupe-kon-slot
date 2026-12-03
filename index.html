@@ -4494,10 +4494,17 @@
     ctx.fillStyle = '#240f26';
     ctx.fillRect(0, 788, W, 32);
 
+    const publicHost = (window.location.host && !window.location.host.includes('github.io') && !window.location.host.startsWith('127.0.0.1') && !window.location.host.startsWith('localhost'))
+      ? window.location.host
+      : '';
+    const footerCredit = publicHost
+      ? `恋のレントゲン ｜ ${publicHost} ｜ 設定${state.setting}`
+      : `恋のレントゲン 公式ミニゲーム ｜ 恋愛偏差値：設定${state.setting}`;
+
     ctx.textAlign = 'left';
     ctx.font = '700 12.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
     ctx.fillStyle = '#f2cfe2';
-    ctx.fillText(`恋のレントゲン 公式ミニゲーム ｜ 恋愛偏差値：設定${state.setting}`, 16, 804, 410);
+    ctx.fillText(footerCredit, 16, 804, 420);
 
     ctx.textAlign = 'right';
     ctx.font = '900 14px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
@@ -4528,18 +4535,27 @@
     showToast('結果カードを保存しました！');
   });
 
+  function getCurrentPublicUrl() {
+    if (window.location && window.location.origin && window.location.origin !== 'null') {
+      return `${window.location.origin}${window.location.pathname}`;
+    }
+    return '';
+  }
+
   els.btnPostX.addEventListener('click', () => {
     const rank = evaluateFinalRank();
     const summary = state.lastSummary || analyzePlayHistory(rank);
     const headline = generateTabloidHeadline(rank, summary);
     const streakNote = summary.maxNumaStreak >= 2 ? `(${summary.maxNumaStreak}年連続)` : '';
+    const shareUrl = getCurrentPublicUrl();
     const text = [
       `💍 ${headline}`,
       `最終結果：【${rank.grade}ランク】${rank.title}（${rank.tierStat}）`,
       `裏の恋愛偏差値：設定${state.setting} ／ モテ期${state.rushCount}回・沼落ち${summary.totalNumaCount}回${streakNote}`,
       `#ハイスペ婚スロット #恋のレントゲン`
     ].join('\n');
-    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+    const urlParam = shareUrl ? `&url=${encodeURIComponent(shareUrl)}` : '';
+    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}${urlParam}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   });
 
