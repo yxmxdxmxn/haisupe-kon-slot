@@ -2558,6 +2558,7 @@
     isSpinning: false,
 
     karmaFlags: [],
+    playHistory: [],      // 全12ターンの厳密なプレイ履歴ログ
     charmHistory: [50],   // start + 12 turns
     incomeHistory: [0],   // start + 12 turns (万円)
     turningPoint: null,
@@ -2795,6 +2796,7 @@
     state.numaFxHit = false;
     state.isSpinning = false;
     state.karmaFlags = [];
+    state.playHistory = [];
     state.charmHistory = [50];
     state.incomeHistory = [0];
     state.turningPoint = null;
@@ -3100,14 +3102,36 @@
     }
   }
 
+  function cleanEventTitle(title) {
+    return String(title || '')
+      .replace(/（\+1T延長!!）/g, '')
+      .replace(/【伏線回収】/g, '')
+      .replace(/モテ期で油断し転落！/g, '')
+      .replace(/!+$/g, '')
+      .replace(/！+$/g, '')
+      .trim();
+  }
+
   function applyOutcomeToState(outcome, currentAge) {
     let deltaText = '';
     let deltaClass = 'delta-pos';
 
+    const charmBefore = state.charm;
+    const partnerBefore = state.partner ? { ...state.partner } : null;
+    const rawIncomeBefore = partnerBefore ? partnerBefore.income : 0;
+    const effIncomeBefore = (partnerBefore && !partnerBefore.isNuma) ? partnerBefore.income : 0;
+
     // Apply Charm
     state.charm = clamp(state.charm + outcome.charmDelta, 5, 100);
 
+    let category = '通常';
+    let isNumaEvent = false;
+    let isBreakup = false;
+    let numaId = null;
+    let resultSummary = '';
+
     if (outcome.type === 'karma_plant') {
+      category = '通常';
       state.karmaFlags.push({
         id: outcome.karmaDef.id,
         age: currentAge,
@@ -3122,8 +3146,10 @@
       renderKarmaBar();
       deltaText = `魅力 ${outcome.charmDelta >= 0 ? '+' : ''}${outcome.charmDelta}% ／ 🔮伏線記録`;
       deltaClass = outcome.karmaDef.polarity === 'good' ? 'delta-pos' : 'delta-big';
+      resultSummary = `将来の伏線を残した（魅力${outcome.charmDelta >= 0 ? '+' : ''}${outcome.charmDelta}%）`;
     } else if (outcome.type === 'karma_payoff') {
       const eff = outcome.eff;
+      category = '伏線回収';
       outcome.karmaFlag.resolved = true;
       outcome.karmaFlag.resolvedAge = currentAge;
       outcome.karmaFlag.resolvedStory = outcome.karmaDef.payoffStory(outcome.karmaFlag.age);
@@ -3136,20 +3162,28 @@
         state.rushTurns = 3;
         deltaText = `年収${fmtIncome(state.partner.income)}＆RUSH突入!!`;
         deltaClass = 'delta-big';
+        resultSummary = `年収${fmtIncome(state.partner.income)}の${state.partner.job}と交際＆モテ期RUSH突入`;
       } else {
         state.numaCount++;
         state.mode = 'numa';
         state.rushTurns = 0;
+        isNumaEvent = true;
+        numaId = outcome.karmaDef.id;
         if (eff.breakup) {
+          category = '破局';
+          isBreakup = true;
           state.partner = null;
           deltaText = `破談危機でフリー転落 ／ 魅力${outcome.charmDelta}%`;
+          resultSummary = `フリーへ転落（魅力${outcome.charmDelta}%）`;
         } else if (state.partner && !state.partner.isNuma) {
           const reduced = Math.max(420, Math.round(state.partner.income * (1 - eff.incomeDropRatio)));
           state.partner.income = reduced;
           state.partner.job = resolvePartnerJobByIncome(reduced, state.partner.job);
           deltaText = `相手スペックダウン ／ 魅力${outcome.charmDelta}%`;
+          resultSummary = `相手年収が${fmtIncome(reduced)}へ急落（魅力${outcome.charmDelta}%）`;
         } else {
           deltaText = `大ダメージ ／ 魅力${outcome.charmDelta}%`;
+          resultSummary = `痛恨のダメージで沼落ち（魅力${outcome.charmDelta}%）`;
         }
         deltaClass = 'delta-neg';
       }
@@ -3158,19 +3192,27 @@
       state.numaCount++;
       state.mode = 'numa';
       state.rushTurns = 0;
+      isNumaEvent = true;
+      numaId = ev.id;
       if (ev.id === 'bandman') state.numaBandmanHit = true;
       if (ev.id === 'married') state.numaMarriedHit = true;
       if (ev.id === 'fx_bro') state.numaFxHit = true;
 
       if (ev.partnerAction === 'breakup') {
+        category = '破局';
+        isBreakup = true;
         state.partner = null;
         deltaText = `強制破局(フリー) ／ 魅力${outcome.charmDelta}%`;
+        resultSummary = `既婚者発覚で強制破局・フリー転落（魅力${outcome.charmDelta}%）`;
       } else {
+        category = '沼落ち';
         setNewPartner(ev.numaPartner);
         deltaText = `沼男と交際開始 ／ 魅力${outcome.charmDelta}%`;
+        resultSummary = `${ev.numaPartner.job}に沼落ち（魅力${outcome.charmDelta}%）`;
       }
       deltaClass = 'delta-neg';
     } else if (outcome.type === 'rush_enter') {
+      category = 'モテ期RUSH';
       state.rushCount++;
       state.mode = 'rush';
       state.rushTurns = 3;
@@ -3183,7 +3225,9 @@
       });
       deltaText = `年収${fmtIncome(nextInc)}!! 魅力+${outcome.charmDelta}%`;
       deltaClass = 'delta-big';
+      resultSummary = `年収${fmtIncome(nextInc)}の${state.partner.job}へ急浮上`;
     } else if (outcome.type === 'rush_loop') {
+      category = 'モテ期RUSH';
       const baseInc = (state.partner && !state.partner.isNuma) ? state.partner.income : 1200;
       const nextInc = Math.min(3800, baseInc + outcome.incomeBoost);
       setNewPartner({
@@ -3199,7 +3243,9 @@
       }
       deltaText = `年収+${outcome.incomeBoost}万→${fmtIncome(nextInc)}!!`;
       deltaClass = 'delta-big';
+      resultSummary = `相手年収が${fmtIncome(nextInc)}（${state.partner.job}）へ急上昇`;
     } else if (outcome.type === 'destiny_red' || outcome.type === 'destiny_green') {
+      category = '運命の出会い';
       const ev = outcome.eventData;
       if (state.mode === 'numa') state.mode = 'normal';
       if (state.partner && !state.partner.isNuma && state.partner.income >= ev.partner.income) {
@@ -3211,26 +3257,36 @@
           isNuma: false
         });
         deltaText = `昇格+${bump}万→${fmtIncome(nextInc)}`;
+        resultSummary = `相手スペックが年収${fmtIncome(nextInc)}へ昇格`;
       } else {
         setNewPartner(ev.partner);
         deltaText = `交際開始：年収${fmtIncome(ev.partner.income)}`;
+        resultSummary = `年収${fmtIncome(ev.partner.income)}の${ev.partner.job}と交際開始`;
       }
       deltaClass = outcome.type === 'destiny_red' ? 'delta-big' : 'delta-pos';
     } else if (outcome.type === 'normal_blue') {
+      category = '通常';
       const ev = outcome.eventData;
       // 沼男から目を覚ますチャンス
+      let escapedNuma = false;
       if (state.mode === 'numa' && Math.random() < 0.55) {
         state.mode = 'normal';
-        if (state.partner && state.partner.isNuma) state.partner = null;
+        if (state.partner && state.partner.isNuma) {
+          state.partner = null;
+          escapedNuma = true;
+          isBreakup = true;
+        }
       }
       if (ev.partnerMode === 'meet_steady') {
         if (!state.partner || state.partner.isNuma || state.partner.income < ev.steadyPartner.income) {
           setNewPartner(ev.steadyPartner);
           deltaText = `良縁：年収${fmtIncome(ev.steadyPartner.income)} ／ 魅力+${outcome.charmDelta}%`;
+          resultSummary = `年収${fmtIncome(ev.steadyPartner.income)}の${ev.steadyPartner.job}と交際開始`;
         } else {
           state.partner.income += 50;
           if (state.partner.income > state.peakIncome) state.peakIncome = state.partner.income;
           deltaText = `魅力+${outcome.charmDelta}% ／ 関係良好`;
+          resultSummary = `魅力+${outcome.charmDelta}%で関係維持`;
         }
       } else {
         if (state.partner && !state.partner.isNuma) {
@@ -3238,20 +3294,54 @@
           state.partner.job = resolvePartnerJobByIncome(state.partner.income, state.partner.job);
           if (state.partner.income > state.peakIncome) state.peakIncome = state.partner.income;
         }
-        deltaText = `魅力+${outcome.charmDelta}%`;
+        deltaText = escapedNuma ? `沼男と決別！魅力+${outcome.charmDelta}%` : `魅力+${outcome.charmDelta}%`;
+        resultSummary = escapedNuma ? `沼男と決別してフリーへ復帰（魅力+${outcome.charmDelta}%）` : `自分磨きで魅力+${outcome.charmDelta}%`;
       }
       deltaClass = 'delta-pos';
     } else {
       // normal_white
+      category = '通常';
       const ev = outcome.eventData;
       if (ev.partnerMode === 'maybe_low' && !state.partner && Math.random() < 0.35) {
         setNewPartner({ job: 'アプリで出会った会社員', income: 430, isNuma: false });
         deltaText = `とりあえず交際(430万) ／ 魅力+${outcome.charmDelta}%`;
+        resultSummary = `年収430万円の会社員ととりあえず交際`;
       } else {
         deltaText = `魅力+${outcome.charmDelta}%`;
+        resultSummary = `現状維持（魅力+${outcome.charmDelta}%）`;
       }
       deltaClass = 'delta-pos';
     }
+
+    const rawIncomeAfter = state.partner ? state.partner.income : 0;
+    const effIncomeAfter = (state.partner && !state.partner.isNuma) ? state.partner.income : 0;
+
+    // 厳密な12ターン履歴レコードを playHistory に記録
+    state.playHistory.push({
+      turn: state.turn,
+      age: currentAge,
+      eventName: cleanEventTitle(outcome.title),
+      rawTitle: outcome.title,
+      category,
+      outcomeType: outcome.type,
+      polarity: outcome.polarity || null,
+      karmaId: outcome.karmaDef ? outcome.karmaDef.id : null,
+      karmaSourceAge: outcome.karmaFlag ? outcome.karmaFlag.age : null,
+      isNumaEvent,
+      isBreakup,
+      numaId,
+      charmBefore,
+      charmAfter: state.charm,
+      charmDelta: state.charm - charmBefore,
+      incomeBefore: rawIncomeBefore,
+      incomeAfter: rawIncomeAfter,
+      effectiveIncomeBefore: effIncomeBefore,
+      effectiveIncomeAfter: effIncomeAfter,
+      incomeDelta: effIncomeAfter - effIncomeBefore,
+      partnerAfter: state.partner ? state.partner.job : 'フリー',
+      partnerIsNumaAfter: !!(state.partner && state.partner.isNuma),
+      resultSummary
+    });
 
     // Track turning point & peak event
     if (!state.turningPoint && (outcome.type === 'destiny_red' || outcome.type === 'rush_enter' || outcome.type === 'destiny_green')) {
@@ -3410,238 +3500,478 @@
   }
 
   /* =========================================================
-     DYNAMIC TEXT GENERATORS (見出し・12年ストーリー・診断所見・SNS3件)
+     PLAY HISTORY ANALYZER (単一の真実の源：100%整合エンジン)
      ========================================================= */
-  function generateTabloidHeadline(rank) {
-    const resolvedGood = state.karmaFlags.find((k) => k.resolved && k.polarity === 'good');
-    const resolvedBad = state.karmaFlags.find((k) => k.resolved && k.polarity === 'bad');
+  function analyzePlayHistory(rank) {
+    const history = state.playHistory;
+    const numaEvents = history.filter((h) => h.isNumaEvent);
+    const breakupEvents = history.filter((h) => h.isBreakup);
+    const totalNumaCount = numaEvents.length;
 
-    if (rank.grade === 'S' && state.numaCount >= 2) {
-      return `【衝撃】20代で沼男に${state.numaCount}度ハマった女、31歳で奇跡の大逆転玉の輿へ`;
+    // 連続沼落ちストリーク計算（2年連続・3年連続以上を厳密に検出）
+    let maxNumaStreak = 0;
+    let curStreak = 0;
+    let curStartIdx = -1;
+    let bestStartIdx = -1;
+    let bestEndIdx = -1;
+    history.forEach((h, idx) => {
+      if (h.isNumaEvent) {
+        if (curStreak === 0) curStartIdx = idx;
+        curStreak++;
+        if (curStreak > maxNumaStreak) {
+          maxNumaStreak = curStreak;
+          bestStartIdx = curStartIdx;
+          bestEndIdx = idx;
+        }
+      } else {
+        curStreak = 0;
+      }
+    });
+    const streakRange = maxNumaStreak >= 2 && bestStartIdx >= 0
+      ? {
+          count: maxNumaStreak,
+          startAge: history[bestStartIdx].age,
+          endAge: history[bestEndIdx].age,
+          events: history.slice(bestStartIdx, bestEndIdx + 1)
+        }
+      : null;
+
+    // 一番相手スペックが跳ね上がった年齢の出来事
+    let bestJumpEvent = null;
+    for (const h of history) {
+      if (h.incomeDelta > 0) {
+        if (
+          !bestJumpEvent ||
+          h.incomeDelta > bestJumpEvent.incomeDelta ||
+          (h.incomeDelta === bestJumpEvent.incomeDelta && h.effectiveIncomeAfter > bestJumpEvent.effectiveIncomeAfter)
+        ) {
+          bestJumpEvent = h;
+        }
+      }
     }
-    if (rank.grade === 'S' && state.setting <= 2) {
-      return `【下克上】恋愛偏差値・設定${state.setting}を覆し、年収3,000万外資エリートと玉の輿婚！`;
+
+    // 一番魅力度が上がった出来事（スペック上昇ゼロ時の代替参照）
+    let bestCharmEvent = null;
+    for (const h of history) {
+      if (!bestCharmEvent || h.charmDelta > bestCharmEvent.charmDelta) {
+        bestCharmEvent = h;
+      }
     }
-    if (rank.grade === 'S' && resolvedGood) {
-      return `【美談】${resolvedGood.age}歳の親切が神縁を呼ぶ！上位0.5%の玉の輿婚を完全成就`;
+
+    // 一番痛手を負った沼落ち・破局・悪伏線イベント
+    let worstNumaEvent = null;
+    let worstScore = -1;
+    for (const h of numaEvents) {
+      const incomeLoss = Math.max(0, h.effectiveIncomeBefore - h.effectiveIncomeAfter);
+      const charmLoss = Math.max(0, -h.charmDelta);
+      const score = incomeLoss + charmLoss * 45 + (h.isBreakup ? 700 : 0) + (h.partnerIsNumaAfter ? 400 : 0);
+      if (score > worstScore) {
+        worstScore = score;
+        worstNumaEvent = h;
+      }
     }
-    if (rank.grade === 'S') {
-      return `【快挙】上位0.5%の壁を突破！年収3,000万・外資系エリートと奇跡の玉の輿婚`;
-    }
-    if (rank.grade === 'A' && state.numaCount >= 2) {
-      return `【生還】${state.numaCount}度の沼落ちから見事帰還！31歳で大手商社マンと理想の丸の内婚`;
-    }
-    if (rank.grade === 'A') {
-      return `【勝利】上位3%の丸の内婚！数々の罠をすり抜け31歳で大手商社マンを射止める`;
-    }
-    if (rank.grade === 'B' && state.numaCount >= 1) {
-      return `【堅実】沼男トラップを乗り越え、31歳で誠実な公務員と穏やかな幸せ家庭婚へ`;
-    }
-    if (rank.grade === 'B') {
-      return `【堅実】上位20%の安定ルート！誠実な公務員と地に足のついた理想の家庭を築く`;
-    }
-    if (rank.grade === 'C' && state.numaMarriedHit) {
-      return `【衝撃】ハイスペ既婚者トラップに翻弄され…31歳は猫2匹と優雅なバリキャリ独身へ`;
-    }
-    if (rank.grade === 'C' && resolvedBad) {
-      return `【現実】${resolvedBad.age}歳の選択が響く…31歳独身・猫2匹と気ままなバリキャリ生活`;
-    }
-    if (rank.grade === 'C') {
-      return `【自立】妥協なき12年！31歳独身・猫2匹と誰にも縛られない優雅なバリキャリ生活`;
-    }
-    if (resolvedBad && resolvedBad.id === 'reject_classmate') {
-      return `【悲報】${resolvedBad.age}歳で誠実な同級生を振った末路…31歳で泥沼同棲・貯金ゼロ`;
-    }
-    if (state.setting >= 5) {
-      return `【波乱】高偏差値・設定${state.setting}の才能を沼男に捧げ…31歳で泥沼同棲の衝撃結末`;
-    }
-    return `【警鐘】沼男トラップから抜け出せず…31歳・売れないバンドマンと泥沼同棲へ`;
+
+    // 実際に回収された伏線イベント（playHistoryから取得）
+    const resolvedGoodKarma = history.find((h) => h.outcomeType === 'karma_payoff' && h.polarity === 'good') || null;
+    const resolvedBadKarma = history.find((h) => h.outcomeType === 'karma_payoff' && h.polarity === 'bad') || null;
+
+    // 最後の沼落ちより後にモテ期やハイスペ交際で立て直したか
+    const lastNuma = numaEvents.length ? numaEvents[numaEvents.length - 1] : null;
+    const recoveryEventsAfterNuma = lastNuma
+      ? history.filter((h) => h.age > lastNuma.age && (h.incomeDelta > 0 || h.category === 'モテ期RUSH' || h.category === '運命の出会い'))
+      : [];
+    const bestRecoveryEvent = recoveryEventsAfterNuma.length
+      ? recoveryEventsAfterNuma.reduce((a, b) => (b.incomeDelta >= a.incomeDelta ? b : a))
+      : null;
+
+    return {
+      rank,
+      history,
+      numaEvents,
+      breakupEvents,
+      totalNumaCount,
+      maxNumaStreak,
+      streakRange,
+      bestJumpEvent,
+      bestCharmEvent,
+      worstNumaEvent,
+      resolvedGoodKarma,
+      resolvedBadKarma,
+      lastNuma,
+      bestRecoveryEvent,
+      hadBreakup: breakupEvents.length > 0,
+      hadBandman: numaEvents.some((h) => h.numaId === 'bandman'),
+      hadMarried: numaEvents.some((h) => h.numaId === 'married'),
+      hadFx: numaEvents.some((h) => h.numaId === 'fx_bro')
+    };
   }
 
-  function generateLoveStory(rank) {
+  /* =========================================================
+     DYNAMIC TEXT GENERATORS (見出し・12年ストーリー・診断所見・SNS3件)
+     すべて analyzePlayHistory() の実データから矛盾ゼロで生成
+     ========================================================= */
+  function generateTabloidHeadline(rank, summary) {
+    const {
+      totalNumaCount,
+      maxNumaStreak,
+      streakRange,
+      bestJumpEvent,
+      worstNumaEvent,
+      resolvedGoodKarma,
+      resolvedBadKarma
+    } = summary;
+
+    // 1. 最優先：3年連続以上のダメンズ沼（専用見出しを強制挿入）
+    if (maxNumaStreak >= 3) {
+      if (rank.grade === 'S' || rank.grade === 'A') {
+        return `【奇跡】前代未聞の${maxNumaStreak}年連続ダメンズ沼から大逆転！31歳で${rank.shortTitle}へ`;
+      }
+      if (rank.grade === 'B') {
+        return `【生還】前代未聞の${maxNumaStreak}年連続ダメンズ沼を乗り越え、31歳で堅実な公務員婚へ`;
+      }
+      if (rank.grade === 'C') {
+        return `【衝撃】前代未聞の${maxNumaStreak}年連続ダメンズ沼を経て…31歳は猫2匹とバリキャリ独身へ`;
+      }
+      return `【地獄】前代未聞の${maxNumaStreak}年連続ダメンズ沼で完全破滅…31歳・泥沼同棲へ`;
+    }
+
+    // 2. 2年連続沼落ち（専用見出しを強制挿入）
+    if (maxNumaStreak === 2 && streakRange) {
+      if (rank.grade === 'S') {
+        return `【衝撃】${streakRange.startAge}〜${streakRange.endAge}歳の2年連続沼落ちから大逆転！31歳で年収3,000万玉の輿婚`;
+      }
+      if (rank.grade === 'A') {
+        return `【生還】${streakRange.startAge}〜${streakRange.endAge}歳の2年連続沼落ちを乗り越え、31歳で丸の内婚を掴む`;
+      }
+      if (rank.grade === 'B') {
+        return `【堅実】2年連続の沼男トラップを反省…31歳で誠実な公務員と幸せ家庭婚へ`;
+      }
+      if (rank.grade === 'C') {
+        return `【現実】${streakRange.startAge}〜${streakRange.endAge}歳の2年連続沼落ちが響き…31歳は猫2匹とバリキャリ生活`;
+      }
+      return `【悲報】${streakRange.startAge}〜${streakRange.endAge}歳の2年連続沼落ちから抜け出せず…31歳・泥沼同棲へ`;
+    }
+
+    // 3. 沼落ち2回以上（非連続）
+    if (totalNumaCount >= 2 && worstNumaEvent) {
+      if (rank.grade === 'S') {
+        return `【衝撃】沼男トラップ${totalNumaCount}度被弾の女、31歳で奇跡の大逆転・年収3,000万玉の輿へ`;
+      }
+      if (rank.grade === 'A') {
+        return `【逆転】計${totalNumaCount}度の沼落ちを乗り越え！31歳で大手商社マンと理想の丸の内婚`;
+      }
+      if (rank.grade === 'B') {
+        return `【堅実】計${totalNumaCount}度の沼男トラップを経て覚醒！31歳で誠実な公務員と幸せ家庭婚`;
+      }
+      if (rank.grade === 'C') {
+        return `【波乱】${worstNumaEvent.age}歳の「${worstNumaEvent.eventName.slice(0, 12)}」等${totalNumaCount}度沼落ち…31歳は優雅な独身へ`;
+      }
+      return `【警鐘】計${totalNumaCount}度の沼男トラップに沈む…31歳・貯金ゼロの泥沼同棲へ`;
+    }
+
+    // 4. 沼落ち1回（沼経験がある事実を必ず見出しに反映し、完全回避と矛盾させない）
+    if (totalNumaCount === 1 && worstNumaEvent) {
+      if (rank.grade === 'S') {
+        return `【逆転】${worstNumaEvent.age}歳の沼落ちから華麗に復活！31歳で上位0.5%の玉の輿婚を達成`;
+      }
+      if (rank.grade === 'A') {
+        return `【生還】${worstNumaEvent.age}歳の痛手を乗り越え、31歳で大手商社マンと理想の丸の内婚`;
+      }
+      if (rank.grade === 'B') {
+        return `【堅実】${worstNumaEvent.age}歳の沼落ちを経て堅実路線へ！31歳で公務員と幸せ家庭婚`;
+      }
+      if (rank.grade === 'C') {
+        return `【衝撃】${worstNumaEvent.age}歳の「${worstNumaEvent.eventName.slice(0, 13)}」が転機に…31歳・猫2匹の独身貴族へ`;
+      }
+      return `【悲報】${worstNumaEvent.age}歳の「${worstNumaEvent.eventName.slice(0, 13)}」から抜け出せず…31歳で泥沼同棲へ`;
+    }
+
+    // 5. 沼落ち0回（完全回避ルートのみ）
+    if (rank.grade === 'S' && state.setting <= 2) {
+      return `【下克上】沼落ちゼロ＆設定${state.setting}を覆し、年収3,000万外資エリートと玉の輿婚！`;
+    }
+    if (rank.grade === 'S' && resolvedGoodKarma) {
+      return `【美談】${resolvedGoodKarma.karmaSourceAge}歳の親切が神縁を呼ぶ！沼落ちゼロで上位0.5%玉の輿婚`;
+    }
+    if (rank.grade === 'S' && bestJumpEvent) {
+      return `【快挙】沼落ちゼロ！${bestJumpEvent.age}歳の転機から一気に年収3,000万・玉の輿婚へ`;
+    }
+    if (rank.grade === 'A' && bestJumpEvent) {
+      return `【勝利】沼落ちゼロ！${bestJumpEvent.age}歳の良縁を掴み31歳で大手商社マンと丸の内婚`;
+    }
+    if (rank.grade === 'B') {
+      return `【堅実】12年間沼落ちゼロ！上位20%・誠実な公務員と地に足のついた幸せ家庭婚`;
+    }
+    if (rank.grade === 'C') {
+      return `【自立】12年間沼落ちゼロ＆妥協なし！31歳独身・猫2匹と優雅なバリキャリ生活`;
+    }
+    return `【結末】恋愛偏差値・設定${state.setting}の12年間…31歳で${rank.shortTitle}へ`;
+  }
+
+  function generateLoveStory(rank, summary) {
+    const {
+      totalNumaCount,
+      maxNumaStreak,
+      streakRange,
+      bestJumpEvent,
+      bestCharmEvent,
+      worstNumaEvent,
+      resolvedGoodKarma,
+      bestRecoveryEvent,
+      hadBreakup
+    } = summary;
+
     const parts = [];
-    const pivot = state.turningPoint || state.peakEvent;
 
-    if (pivot) {
-      const clean = pivot.title.replace(/（\+1T延長!!）/g, '').replace(/【伏線回収】/g, '');
-      parts.push(`20歳で婚活を開始し、${pivot.age}歳の「${clean}」を転機に恋の歯車が動き出す。`);
+    // 1. 実際に起きた主要イベントを時系列順で事実ベース構成（美談テンプレ禁止）
+    const hasJump = !!bestJumpEvent;
+    const hasNuma = totalNumaCount > 0 && !!worstNumaEvent;
+
+    const buildJumpSentence = (ev) => `${ev.age}歳の「${ev.eventName}」で${ev.resultSummary}。`;
+
+    const buildNumaClause = () => {
+      if (maxNumaStreak >= 3) {
+        const prefix = `${worstNumaEvent.age}歳の「${worstNumaEvent.eventName}」を含む前代未聞の${maxNumaStreak}年連続ダメンズ沼という地獄を味わい、`;
+        if (rank.grade === 'D') {
+          return `${prefix}そのまま破滅した。`;
+        }
+        if (rank.grade === 'C') {
+          return `${prefix}一時は婚期絶望の危機に瀕したまま独身を決意した。`;
+        }
+        return `${prefix}一時は婚期絶望の危機に瀕したが、`;
+      }
+      if (maxNumaStreak === 2 && streakRange) {
+        const prefix = `${streakRange.startAge}〜${streakRange.endAge}歳に「${worstNumaEvent.eventName}」など2年連続沼落ちを喫し、度重なる沼男トラップに引っかかり`;
+        return rank.grade === 'D' ? `${prefix}続け、` : `${prefix}ながらも、`;
+      }
+      if (totalNumaCount >= 2) {
+        const prefix = `${worstNumaEvent.age}歳の「${worstNumaEvent.eventName}」など計${totalNumaCount}回、度重なる沼男トラップに引っかかり`;
+        return rank.grade === 'D' ? `${prefix}続け、` : `${prefix}ながらも、`;
+      }
+      // totalNumaCount === 1
+      const connector = (rank.grade === 'D' || rank.grade === 'C') ? 'ことが響き、' : 'ものの、';
+      return `${worstNumaEvent.age}歳の「${worstNumaEvent.eventName}」（${worstNumaEvent.resultSummary}）という痛手を負った${connector}`;
+    };
+
+    if (hasJump && hasNuma) {
+      if (bestJumpEvent.age <= worstNumaEvent.age) {
+        // 先に跳ね上がり → 後で沼落ち・破局
+        parts.push(buildJumpSentence(bestJumpEvent));
+        parts.push(buildNumaClause());
+        if (bestRecoveryEvent && bestRecoveryEvent.age !== bestJumpEvent.age && rank.isHappy) {
+          parts.push(`その後${bestRecoveryEvent.age}歳の「${bestRecoveryEvent.eventName}」で立て直し、`);
+        }
+      } else {
+        // 先に沼落ち → 後で大逆転の跳ね上がり
+        parts.push(buildNumaClause());
+        parts.push(`${bestJumpEvent.age}歳の「${bestJumpEvent.eventName}」で${bestJumpEvent.resultSummary}。`);
+      }
+    } else if (hasNuma) {
+      // ハイスペ跳ね上がりなしで沼落ち経験あり
+      parts.push(buildNumaClause());
+    } else if (hasJump) {
+      // 沼落ちゼロ＋跳ね上がりあり
+      parts.push(buildJumpSentence(bestJumpEvent));
+      if (resolvedGoodKarma && resolvedGoodKarma.age !== bestJumpEvent.age) {
+        parts.push(`${resolvedGoodKarma.age}歳には${resolvedGoodKarma.karmaSourceAge}歳で助けた友人の紹介で神ハイスペと出会い、`);
+      }
+      parts.push('12年間一度も沼男トラップに引っかかることなく歩み続け、');
     } else {
-      parts.push('20歳から地道に自分磨きと出会いを重ね、手探りの婚活サバイバルを歩んだ。');
+      // 沼落ちゼロ・大きな跳ね上がりもなし
+      const notable = bestCharmEvent || state.playHistory[0];
+      if (notable) {
+        parts.push(`${notable.age}歳の「${notable.eventName}」など地道な12年を送り、一度も沼落ちすることなく`);
+      } else {
+        parts.push('20歳から地道に自分磨きを続け、一度も沼落ちすることなく');
+      }
     }
 
-    const resolvedKarma = state.karmaFlags.find((k) => k.resolved);
-    if (resolvedKarma) {
-      parts.push(`${resolvedKarma.resolvedAge}歳には${resolvedKarma.resolvedStory}。`);
-    } else if (state.numaCount >= 2) {
-      parts.push(`20代後半にかけて計${state.numaCount}度の沼男トラップに見舞われる波乱の展開となった。`);
-    } else if (state.rushCount >= 1) {
-      parts.push(`計${state.rushCount}回のモテ期RUSHを引き寄せ、恋愛市場で強い存在感を放った。`);
-    }
-
+    // 2. 31歳の最終結末（履歴と100%整合する締め。3連発Dランクは既に破滅完結しているので補完のみ）
     if (rank.grade === 'S') {
-      parts.push('最終的に魅力と運を味方につけ、31歳で上位0.5%・年収3,000万の玉の輿婚を掴み取った。');
+      parts.push(hasNuma
+        ? '31歳で奇跡の逆転・年収3,000万の外資系エリートと玉の輿婚（上位0.5%）を掴んだ。'
+        : '31歳で上位0.5%・年収3,000万の外資系エリートと玉の輿婚を成就させた。');
     } else if (rank.grade === 'A') {
-      parts.push('数々の誘惑を冷静にかわし、31歳で大手商社マンとの理想的な丸の内婚を叶えた。');
+      parts.push(hasNuma
+        ? '泥沼を乗り越え、31歳で大手商社マンとの丸の内婚（上位3%）へ辿り着いた。'
+        : '着実に良縁を実らせ、31歳で大手商社マンとの理想の丸の内婚（上位3%）を叶えた。');
     } else if (rank.grade === 'B') {
-      parts.push('華やかさより誠実さを選び抜き、31歳で公務員パートナーと温かな家庭を築いた。');
+      parts.push(hasNuma
+        ? '苦い経験から堅実志向へ切り替え、31歳で誠実な公務員との幸せ家庭婚へ着地した。'
+        : '堅実な目利きを貫き、31歳で誠実な公務員との穏やかな幸せ家庭婚を結んだ。');
     } else if (rank.grade === 'C') {
-      parts.push('無理な妥協を拒み続けた結果、31歳は愛猫2匹と優雅に暮らすバリキャリ独身を選んだ。');
+      if (maxNumaStreak >= 3) {
+        parts.push('31歳は猫2匹と優雅に暮らすバリキャリ独身生活へ。');
+      } else if (hadBreakup) {
+        parts.push('破局を経て31歳はフリーのまま、猫2匹と優雅に暮らすバリキャリ生活を選んだ。');
+      } else {
+        parts.push('31歳は誰にも縛られない猫2匹との優雅なバリキャリ独身生活へ着地した。');
+      }
     } else {
-      parts.push('情に流されて沼から抜け出せず、31歳は売れないバンドマンとの泥沼同棲で幕を閉じた。');
+      // Dランク
+      if (maxNumaStreak >= 3) {
+        parts.push('31歳は売れないバンドマンとの泥沼同棲・貯金ゼロという結末を迎えた。');
+      } else if (state.partner && state.partner.isNuma && !state.partner.job.includes('バンドマン')) {
+        parts.push(`${state.partner.job}の沼から抜け出せず、31歳は貯金ゼロの泥沼同棲結末に終わった。`);
+      } else {
+        parts.push('最後まで沼から抜け出せず、31歳は売れないバンドマンとの泥沼同棲・貯金ゼロに終わった。');
+      }
     }
 
     return parts.join('');
   }
 
-  function generateXrayDiagnosis(rank) {
-    const resolvedGood = state.karmaFlags.find((k) => k.resolved && k.polarity === 'good');
-    const resolvedBad = state.karmaFlags.find((k) => k.resolved && k.polarity === 'bad');
+  function generateXrayDiagnosis(rank, summary) {
+    const {
+      totalNumaCount,
+      maxNumaStreak,
+      streakRange,
+      bestJumpEvent,
+      worstNumaEvent,
+      resolvedGoodKarma,
+      resolvedBadKarma
+    } = summary;
+
     const lines = [];
 
-    // 1行目：今回の結果と恋愛偏差値設定の心理分析
-    if (rank.grade === 'S' && state.setting <= 2) {
-      lines.push(`本来は<strong>設定${state.setting}（沼寄り気質）</strong>という逆境にもかかわらず、勝負所での自己投資と切り替えの早さで上位0.5%を射止めた「逆転型ハンター」です。`);
-    } else if (rank.grade === 'S' || rank.grade === 'A') {
-      lines.push(`最終魅力度<strong>${state.charm}%</strong>・モテ期RUSH<strong>${state.rushCount}回</strong>という確かな市場価値を武器に、ハイスペ層が求める「自立心と安心感」を的確に体現できています。`);
-    } else if (rank.grade === 'B') {
-      lines.push(`「上位1%の幻想」に溺れず、生活の再現性が高い誠実なパートナーへ着地できた点は、恋愛心理学的に見ても<strong>極めて健全な幸福最適化</strong>と言えます。`);
-    } else if (rank.grade === 'C') {
-      lines.push(`ハイスペへの理想と「変な男に時間を使いたくない」防衛本能がせめぎ合った結果、<strong>自分の機嫌を自分で取れる自立ルート</strong>に着地しました。`);
+    // 1行目：一番スペックが跳ね上がった年齢の出来事 ＋ 裏の恋愛偏差値（設定1〜6）分析
+    if (bestJumpEvent) {
+      lines.push(`12年間で最大のハイライトは<strong>${bestJumpEvent.age}歳の「${bestJumpEvent.eventName}」</strong>（${bestJumpEvent.resultSummary}）。裏設定は<strong>恋愛偏差値・設定${state.setting}</strong>でしたが、最終魅力度${state.charm}%で「${rank.shortTitle}」へ着地しました。`);
     } else {
-      lines.push(`「私が支えなきゃダメになる」という<strong>救済者シンドローム（ダメンズ製造心理）</strong>が顕著に表れており、承認欲求を沼男に搾取されやすい危険水準です。`);
+      lines.push(`12年間で相手スペックが大きく跳ねる転機を引けず、<strong>恋愛偏差値・設定${state.setting}</strong>の厳しさが色濃く出た展開（最終魅力度${state.charm}%・結末「${rank.shortTitle}」）です。`);
     }
 
-    // 2行目：沼落ち or 伏線の辛口指摘
-    if (resolvedBad && resolvedBad.id === 'reject_classmate') {
-      lines.push(`${resolvedBad.age}歳で地味な同級生を手放した「もっと上がいるはず症候群」が後半に痛恨の心理ダメージとして跳ね返っています。`);
-    } else if (resolvedBad && resolvedBad.id === 'sns_minato') {
-      lines.push(`${resolvedBad.age}歳の港区アピールに象徴される「他者評価ベースの承認欲求」が、肝心の本命フェーズで信頼を損ねる地雷となりました。`);
-    } else if (resolvedBad && resolvedBad.id === 'oshi_all_in') {
-      lines.push(`${resolvedBad.age}歳からの推し活全ツッパは「傷つかない恋愛への逃避」のサイン。現実のパートナーシップでは金銭感覚のズレが致命傷になりがちです。`);
-    } else if (resolvedGood) {
-      lines.push(`特筆すべきは${resolvedGood.age}歳で親友に寄り添った「ギバー気質」。良質な紹介縁は結局、同性からの信頼残高に比例します。`);
-    } else if (state.numaCount >= 2) {
-      lines.push(`計${state.numaCount}回の沼落ちは「刺激を愛と錯覚する脳のバグ」によるもの。連絡頻度や誠実さなど、退屈でも確実な指標で相手を測る訓練が必要です。`);
-    } else if (state.numaCount === 0) {
-      lines.push(`12年間で沼落ちゼロという驚異の危機回避能力をマーク。違和感の段階で損切りできる冷静さが最大の武器になっています。`);
+    // 2行目：沼落ち回数・連続沼落ち・一番痛手を負った沼落ちイベントの心理分析
+    if (maxNumaStreak >= 3 && streakRange && worstNumaEvent) {
+      lines.push(`特に${streakRange.startAge}〜${streakRange.endAge}歳の<strong>前代未聞の${maxNumaStreak}年連続沼落ち</strong>（最大痛手：${worstNumaEvent.age}歳「${worstNumaEvent.eventName}」）は、傷心の反動で次の刺激へ飛びつく典型的なリバウンド沼依存の兆候です。`);
+    } else if (totalNumaCount >= 2 && worstNumaEvent) {
+      lines.push(`計<strong>${totalNumaCount}回の沼落ち</strong>${maxNumaStreak === 2 && streakRange ? `（うち${streakRange.startAge}〜${streakRange.endAge}歳で2年連続）` : ''}のうち、最大の痛手は<strong>${worstNumaEvent.age}歳の「${worstNumaEvent.eventName}」</strong>。違和感を「情」や「刺激」で上書きする癖が見えます。`);
+    } else if (totalNumaCount === 1 && worstNumaEvent) {
+      lines.push(`沼落ちは1回のみですが、<strong>${worstNumaEvent.age}歳の「${worstNumaEvent.eventName}」</strong>が大きな転機となりました。${rank.isHappy ? 'そこから軌道修正して結婚へ繋げた回復力は高評価です。' : 'この痛手を最後まで引きずり、婚期の流れを逃した形です。'}`);
     } else {
-      lines.push(`1度の沼落ちから学びを得て立て直した経験値は大きな財産。次は「条件」だけでなく「一緒にいて呼吸が深くなるか」を基準にするとさらに安定します。`);
+      lines.push(`12年間で<strong>沼落ち0回</strong>という極めて高い危険察知能力を記録。${resolvedGoodKarma ? `さらに${resolvedGoodKarma.karmaSourceAge}歳の親友への誠実さが神縁を呼ぶなど、` : ''}ダメンズを寄せ付けない健全な自己肯定感が最大の武器です。`);
     }
 
-    // 3行目：締めの一言
-    if (rank.grade === 'D') {
-      lines.push(`まずは「情」と「愛」を切り離し、あなたの沼りやすさの根本原因を精密チェックしておくことを強く推奨します。`);
+    // 3行目：伏線回収や最終ランクに応じた辛口アドバイス
+    if (resolvedBadKarma) {
+      lines.push(`また${resolvedBadKarma.karmaSourceAge}歳の過去フラグが${resolvedBadKarma.age}歳で刺さった点も要注意。現実でも「今の選択が数年後にどう返るか」を意識すると恋愛偏差値が劇的に上がります。`);
+    } else if (rank.grade === 'D') {
+      lines.push(`「私が支えなきゃ」という救済者シンドロームを断ち切るため、まずはご自身の『沼りやすさ・恋愛傾向』を精密診断で可視化しておくことを強く推奨します。`);
     } else if (rank.grade === 'C') {
-      lines.push(`今の優雅な生活も十分素敵ですが、本気でパートナーが欲しいなら「減点方式の恋愛観」を少し緩めるだけで景色が一変します。`);
+      lines.push(`自分の機嫌を自分で取れる自立心は素晴らしい強み。もし結婚を望むなら「減点方式の減点ライン」を少し緩めるだけで良縁が一気に広がります。`);
     } else {
-      lines.push(`この好調な恋愛パターンを現実でも再現できるよう、自分の無意識の「沼スイッチ」を把握しておくと盤石です。`);
+      lines.push(`この勝負強さを現実の恋でも発揮できるよう、無意識に反応してしまう「隠れ沼スイッチ」を精密診断で確認しておくと万全です。`);
     }
 
     return lines.join('<br>');
   }
 
-  function renderRealSnsVoices(rank) {
-    const resolvedGood = state.karmaFlags.find((k) => k.resolved && k.polarity === 'good');
-    const resolvedBad = state.karmaFlags.find((k) => k.resolved && k.polarity === 'bad');
-    const plantedBad = state.karmaFlags.find((k) => k.polarity === 'bad');
+  function renderRealSnsVoices(rank, summary) {
+    const {
+      totalNumaCount,
+      maxNumaStreak,
+      streakRange,
+      bestJumpEvent,
+      worstNumaEvent,
+      resolvedGoodKarma,
+      resolvedBadKarma
+    } = summary;
 
     const posts = [];
 
-    // 1件目：伏線や20代の選択に対するリアルな共感・ツッコミ
-    if (resolvedBad && resolvedBad.id === 'reject_classmate') {
+    // 1件目：一番痛手を負った沼落ちイベント・沼落ち回数（または沼ゼロ）へのリアル反応
+    if (maxNumaStreak >= 3 && streakRange && worstNumaEvent) {
+      posts.push({
+        icon: '🕳️', bg: '#4e1a5e', name: 'さやか＠丸の内OL', handle: '@sayaka_ol29', time: '3分前',
+        text: `${streakRange.startAge}〜${streakRange.endAge}歳で${maxNumaStreak}年連続ダメンズ沼は地獄すぎて笑えない…特に${worstNumaEvent.age}歳の「${worstNumaEvent.eventName}」やばすぎ。そこから「${rank.shortTitle}」着地なの濃すぎるわ`,
+        likes: randInt(240, 680), reposts: randInt(35, 110)
+      });
+    } else if (totalNumaCount >= 2 && worstNumaEvent) {
+      posts.push({
+        icon: '🫠', bg: '#5a1f4a', name: 'れいな', handle: '@reina_beauty', time: '4分前',
+        text: `沼落ち${totalNumaCount}回${maxNumaStreak === 2 ? '（しかも2年連続あり！）' : ''}は胃が痛い…特に${worstNumaEvent.age}歳の「${worstNumaEvent.eventName}」がリアルすぎて震えた😢 それでも最終「${rank.shortTitle}」なのドラマすぎる`,
+        likes: randInt(180, 520), reposts: randInt(24, 82)
+      });
+    } else if (totalNumaCount === 1 && worstNumaEvent) {
       posts.push({
         icon: '☕', bg: '#4e2a5c', name: 'さやか＠丸の内OL', handle: '@sayaka_ol29', time: '4分前',
-        text: `${resolvedBad.age}歳で誠実な同級生手放したの今になって効いてくるのリアルすぎる…しかも年収3,000万の既婚者で再登場とか一番心えぐられるやつじゃん😢`,
-        likes: randInt(140, 420), reposts: randInt(18, 65)
-      });
-    } else if (resolvedBad && resolvedBad.id === 'sns_minato') {
-      posts.push({
-        icon: '💅', bg: '#63264a', name: 'れいな', handle: '@reina_beauty', time: '6分前',
-        text: `${resolvedBad.age}歳の港区アピール垢が義実家にバレるの怖すぎて震えた…ハイスペ婚狙うなら20代前半の匂わせ投稿マジで全消ししとかなきゃダメだわ`,
-        likes: randInt(190, 510), reposts: randInt(25, 84)
-      });
-    } else if (resolvedBad && resolvedBad.id === 'oshi_all_in') {
-      posts.push({
-        icon: '💎', bg: '#264663', name: 'みお＠推し活民', handle: '@mio_oshi_life', time: '5分前',
-        text: `${resolvedBad.age}歳で推し活に全財産つぎ込んで後半に貯金開示で詰む流れ、他人事じゃなくて胃が痛い…推しは裏切らないけど婚活資金は増えないのよ😭`,
-        likes: randInt(210, 580), reposts: randInt(32, 95)
-      });
-    } else if (resolvedGood) {
-      posts.push({
-        icon: '🌷', bg: '#1e5c4a', name: 'あかり｜婚活卒', handle: '@akari_happy30', time: '3分前',
-        text: `${resolvedGood.age}歳で親友の恋の相談に親身に乗ってたのがここで神ハイスペ紹介につながるの最高すぎる✨ やっぱ一番信用できるのってアプリより女友達の人脈なんだよね`,
-        likes: randInt(180, 490), reposts: randInt(24, 72)
-      });
-    } else if (plantedBad) {
-      posts.push({
-        icon: '🥂', bg: '#5a324f', name: 'ゆりか', handle: '@yurika_tokyo', time: '7分前',
-        text: `${plantedBad.age}歳で「${plantedBad.chipLabel}」やらかしてたのに31歳で「${rank.shortTitle}」まで持っていくの波乱万丈すぎてドラマ見終わった気分ｗ`,
-        likes: randInt(95, 290), reposts: randInt(11, 44)
+        text: `${worstNumaEvent.age}歳の「${worstNumaEvent.eventName}」で沼落ち1回くらった時ヒヤッとしたけど、そこから「${rank.shortTitle}」に着地するのリアルな20〜30代の婚活って感じで刺さる…`,
+        likes: randInt(150, 430), reposts: randInt(19, 64)
       });
     } else {
       posts.push({
-        icon: '💍', bg: '#5e2c4a', name: 'なつみ', handle: '@natsumi_28', time: '5分前',
-        text: `日本の20〜30代未婚男性で年収1,000万超えが1%未満って現実突きつけられてからの12年サバイバル、あまりにもリアルすぎて3周目回してる`,
-        likes: randInt(120, 340), reposts: randInt(16, 52)
+        icon: '✨', bg: '#1e5c4a', name: 'あかり｜婚活卒', handle: '@akari_happy30', time: '3分前',
+        text: `12年間で沼落ち0回って普通に化け物レベルの危険察知能力じゃない！？私なら絶対どこかで既婚者かバンドマンに引っかかってるわ…尊敬する👏`,
+        likes: randInt(190, 510), reposts: randInt(25, 78)
       });
     }
 
-    // 2件目：裏の恋愛偏差値（設定1〜6）と結果のギャップへの反応
-    if (state.setting <= 2 && (rank.grade === 'S' || rank.grade === 'A')) {
+    // 2件目：一番スペックが跳ね上がった年齢の出来事 ＋ 裏の恋愛偏差値設定（1〜6）への反応
+    if (bestJumpEvent) {
+      const settingReact = state.setting <= 2
+        ? `裏の恋愛偏差値「設定${state.setting}」からここまで跳ねたの普通に尊敬する！`
+        : state.setting === 6
+          ? `しかも裏設定が「設定6（港区の女神）」だったの納得すぎるｗ`
+          : `裏の恋愛偏差値「設定${state.setting}」でこの引きは熱すぎる🔥`;
       posts.push({
-        icon: '✨', bg: '#6e4918', name: 'はるか', handle: '@haruka_work', time: '11分前',
-        text: `えっ、恋愛偏差値「設定${state.setting}」からここまで逆転したの普通に尊敬するんだけど！！私もまだ諦めずに自分磨き頑張ろ…！`,
-        likes: randInt(160, 440), reposts: randInt(20, 61)
-      });
-    } else if (state.setting === 6) {
-      posts.push({
-        icon: '👑', bg: '#6b1d4e', name: 'えりな＠港区ウォッチャー', handle: '@erina_minato', time: '9分前',
-        text: `裏で引いてた恋愛偏差値「設定6」だったの納得すぎるｗ 港区の女神テーブル引けたらそりゃモテ期RUSHもバンバン来るよね羨ましい〜！`,
-        likes: randInt(130, 380), reposts: randInt(14, 48)
-      });
-    } else if (state.setting >= 5 && (rank.grade === 'C' || rank.grade === 'D')) {
-      posts.push({
-        icon: '🫠', bg: '#3e295e', name: 'かなで', handle: '@kanade_love', time: '12分前',
-        text: `恋愛偏差値・設定${state.setting}っていう神ポテンシャルありながらこの結末なのリアルだわ…モテる子ほど変な沼男も寄ってきやすいんだよね`,
-        likes: randInt(150, 410), reposts: randInt(19, 55)
+        icon: '💍', bg: '#6e4918', name: 'はるか', handle: '@haruka_work', time: '8分前',
+        text: `${bestJumpEvent.age}歳の「${bestJumpEvent.eventName}」（${bestJumpEvent.resultSummary}）の瞬間めっちゃ盛り上がった！${settingReact}`,
+        likes: randInt(140, 410), reposts: randInt(16, 58)
       });
     } else {
       posts.push({
-        icon: '🩺', bg: '#1c4461', name: 'まゆ＠恋のレントゲン読者', handle: '@mayu_psych', time: '10分前',
-        text: `裏の恋愛偏差値「設定${state.setting}」で最終魅力度${state.charm}%か〜！診断所見が図星すぎてスクショして親友のグループLINEに投げたｗ`,
-        likes: randInt(110, 310), reposts: randInt(12, 39)
+        icon: '🩺', bg: '#1c4461', name: 'まゆ＠恋のレントゲン読者', handle: '@mayu_psych', time: '9分前',
+        text: `裏の恋愛偏差値「設定${state.setting}」で大きなスペック上昇イベントなしのまま31歳迎えるの、日本の年収1,000万超え1%未満のリアル突きつけられて胃がキュッとなった…`,
+        likes: randInt(130, 360), reposts: randInt(15, 49)
       });
     }
 
-    // 3件目：最終結末（S〜D）に対するリアルな世間の声
-    if (rank.grade === 'S') {
+    // 3件目：伏線回収 or 最終結末（S〜D）と沼落ち回数の完全一致リアクション
+    if (resolvedBadKarma) {
+      const karmaMsg = resolvedBadKarma.karmaId === 'reject_classmate'
+        ? `${resolvedBadKarma.karmaSourceAge}歳で誠実な同級生手放したの、${resolvedBadKarma.age}歳になって効いてくるのリアルすぎる…しかも年収3,000万既婚者とか心えぐられる😢`
+        : resolvedBadKarma.karmaId === 'sns_minato'
+          ? `${resolvedBadKarma.karmaSourceAge}歳の港区SNSアピールが${resolvedBadKarma.age}歳で義実家にバレるの怖すぎ…デジタルタトゥー本当に気をつけよ`
+          : `${resolvedBadKarma.karmaSourceAge}歳からの推し活全財産が${resolvedBadKarma.age}歳の結婚直前でバレるの他人事じゃない…推しは裏切らないけど貯金は増えないのよ😭`;
       posts.push({
-        icon: '🥂', bg: '#735015', name: 'ちひろ', handle: '@chihiro_wedding', time: '18分前',
-        text: `上位0.5%の年収3,000万・外資系エリートと玉の輿婚とか完全に人生の勝ち確ルートじゃん！${state.numaCount > 0 ? `沼落ち${state.numaCount}回乗り越えてるのカッコよすぎ` : '一度も沼らず駆け抜けたの天才すぎる'}👏`,
+        icon: '💅', bg: '#63264a', name: 'みお＠婚活ウォッチャー', handle: '@mio_konkatsu', time: '14分前',
+        text: karmaMsg,
+        likes: randInt(210, 610), reposts: randInt(31, 98)
+      });
+    } else if (resolvedGoodKarma) {
+      posts.push({
+        icon: '🌷', bg: '#215747', name: 'ゆりか', handle: '@yurika_tokyo', time: '14分前',
+        text: `${resolvedGoodKarma.karmaSourceAge}歳で親友の相談に乗ってた伏線が${resolvedGoodKarma.age}歳で神ハイスペ紹介になって回収されるのエモすぎ✨ やっぱ人徳って裏切らないね`,
+        likes: randInt(200, 540), reposts: randInt(27, 85)
+      });
+    } else if (rank.grade === 'S') {
+      posts.push({
+        icon: '🥂', bg: '#735015', name: 'ちひろ', handle: '@chihiro_wedding', time: '16分前',
+        text: `上位0.5%の年収3,000万・外資系エリートと玉の輿婚とか人生の勝ち確ルートじゃん！${totalNumaCount > 0 ? `沼落ち${totalNumaCount}回から逆転したメンタル強すぎ` : '一度も沼らず駆け抜けたの天才すぎる'}👏`,
         likes: randInt(220, 620), reposts: randInt(28, 88)
       });
     } else if (rank.grade === 'A') {
       posts.push({
         icon: '🏙️', bg: '#692248', name: 'あいり＠丸の内', handle: '@airi_maru', time: '16分前',
-        text: `大手商社マンと丸の内婚（上位3%）、リアルに一番幸せ度とステータスのバランスがいい着地だと思う！おめでとうすぎる💐`,
-        likes: randInt(140, 390), reposts: randInt(15, 50)
+        text: `大手商社マンと理想の丸の内婚（上位3%）おめでとう💐 ${totalNumaCount > 0 ? `沼落ち${totalNumaCount}回経験してもちゃんと立て直せるの希望が持てる！` : '沼落ちゼロでここまで完璧なの羨ましい〜！'}`,
+        likes: randInt(150, 410), reposts: randInt(17, 54)
       });
     } else if (rank.grade === 'B') {
       posts.push({
-        icon: '🏡', bg: '#1b5740', name: 'みさき｜2児ママ', handle: '@misaki_home', time: '19分前',
-        text: `30代になって思うけど「誠実な公務員と堅実・幸せ家庭婚」が一番の当たりルートなんだよね…派手なハイスペより毎日穏やかに笑えるのが一番！`,
-        likes: randInt(260, 740), reposts: randInt(42, 120)
+        icon: '🏡', bg: '#1b5740', name: 'みさき｜2児ママ', handle: '@misaki_home', time: '17分前',
+        text: `30代になって思うけど「誠実な公務員と堅実・幸せ家庭婚」が一番の当たりルートなんだよね…${totalNumaCount > 0 ? `沼落ち${totalNumaCount}回を経験したからこそ誠実さの価値がわかるやつ！` : '派手さに流されず堅実選んだの賢すぎ！'}`,
+        likes: randInt(250, 720), reposts: randInt(40, 118)
       });
     } else if (rank.grade === 'C') {
       posts.push({
         icon: '🐱', bg: '#21486b', name: 'りな＠猫と二人暮らし', handle: '@rina_cat2', time: '15分前',
-        text: `「31歳独身・猫2匹と優雅なバリキャリ生活」って普通に最高じゃない！？変な沼男や既婚者に振り回されるより100倍幸せで勝ち組だと思う🐈🐈`,
-        likes: randInt(310, 890), reposts: randInt(55, 160)
+        text: `「31歳独身・猫2匹と優雅なバリキャリ生活」って普通に最高じゃない！？${totalNumaCount > 0 ? `沼落ち${totalNumaCount}回のトラウマ抱えるくらいなら猫と暮らす方が100倍幸せ🐈🐈` : '妥協せず自立を選んだのカッコよすぎる🐈🐈'}`,
+        likes: randInt(310, 880), reposts: randInt(54, 155)
       });
     } else {
       posts.push({
-        icon: '🎸', bg: '#4b1a63', name: 'ももか（元バンギャ）', handle: '@momoka_awake', time: '14分前',
-        text: `売れないバンドマンと泥沼同棲・貯金ゼロは20代の私すぎて泣いた…「俺にはお前しかいない」に騙されてる子、今すぐ『恋のレントゲン』の診断受けて目を覚まして😭`,
+        icon: '🎸', bg: '#4b1a63', name: 'ももか（元バンギャ）', handle: '@momoka_awake', time: '15分前',
+        text: `沼落ち${totalNumaCount}回で泥沼同棲・貯金ゼロは20代の私すぎて泣いた…「俺にはお前しかいない」に騙されてる子、今すぐ『恋のレントゲン』の精密診断受けて目を覚まして😭`,
         likes: randInt(280, 790), reposts: randInt(48, 135)
       });
     }
@@ -3665,7 +3995,7 @@
   }
 
   function wrapJapaneseText(ctx, text, maxWidth, maxLines) {
-    const noStart = new Set(['、', '。', '」', '』', '）', '！', '？', '!', '?', '・', '…']);
+    const noStart = new Set(['、', '。', '」', '』', '）', '！', '？', '!', '?', '・', '…', '%', '％']);
     const lines = [];
     let current = '';
 
@@ -3714,17 +4044,20 @@
       updateBestLabel();
     }
 
-    const headline = generateTabloidHeadline(rank);
-    const story = generateLoveStory(rank);
+    // playHistory から全リザルト要素の単一分析サマリーを生成
+    const summary = analyzePlayHistory(rank);
+    state.lastSummary = summary;
+    const headline = generateTabloidHeadline(rank, summary);
+    const story = generateLoveStory(rank, summary);
 
     els.resultKicker.textContent = '🩺 31歳・12年間の婚活サバイバル終了！結果カルテが完成';
     els.resultRankTitle.textContent = `【${rank.grade}ランク】${rank.title}`;
     els.resultPercentile.textContent = `📊 ${rank.tierStat}`;
     els.xrayCode.textContent = `恋愛偏差値：設定${state.setting}`;
-    els.xrayBody.innerHTML = generateXrayDiagnosis(rank);
+    els.xrayBody.innerHTML = generateXrayDiagnosis(rank, summary);
 
-    drawResultCard(rank, cfg, headline, story);
-    renderRealSnsVoices(rank);
+    drawResultCard(rank, cfg, headline, story, summary);
+    renderRealSnsVoices(rank, summary);
     showScreen('result');
     sound.playResultReveal(rank.isHappy);
   }
@@ -3735,7 +4068,7 @@
      中段：婚姻届・プロフィール調インフォボックス（＋裏の恋愛偏差値：設定○）
      下段：12年間の恋愛来歴ストーリー ＋ 魅力度＆相手スペック推移グラフ
      ========================================================= */
-  function drawResultCard(rank, cfg, headline, story) {
+  function drawResultCard(rank, cfg, headline, story, summary) {
     const canvas = els.resultCanvas;
     const ctx = canvas.getContext('2d');
     const W = 640;
@@ -3889,9 +4222,10 @@
     ctx.restore();
 
     // 2x2 Info Grid (最終結末・交際相手 / 交際歴・最高相手年収 / モテ期＆沼落ち / 最終魅力度)
+    const cleanJobLabel = state.partner ? state.partner.job.replace(/（.*?）/g, '').trim() : '';
     const partnerSummary = !state.partner
       ? 'フリー（猫2匹と独身満喫）'
-      : `${state.partner.job.slice(0, 12)} (${fmtIncome(state.partner.income)})`;
+      : `${cleanJobLabel} (${fmtIncome(state.partner.income)})`;
 
     const gridCells = [
       {
@@ -3906,8 +4240,8 @@
       },
       {
         label: 'モテ期RUSH ／ 沼落ち回数',
-        val: `モテ期 ${state.rushCount}回 ／ 沼落ち ${state.numaCount}回`,
-        color: state.numaCount >= 2 ? '#8f1b52' : '#1d2b40'
+        val: `モテ期 ${state.rushCount}回 ／ 沼落ち ${summary.totalNumaCount}回${summary.maxNumaStreak >= 2 ? `(${summary.maxNumaStreak}連続)` : ''}`,
+        color: summary.totalNumaCount >= 2 ? '#8f1b52' : '#1d2b40'
       },
       {
         label: '最終魅力度 ／ 伏線回収',
@@ -4004,9 +4338,9 @@
     ctx.fillText(String(state.setting), sx + sw - 18, sy + 37);
     ctx.restore();
 
-    // ================= BAND 3: 下段上・12年間の恋愛来歴ストーリー (416..610) =================
-    const bioY = 416;
-    const bioH = 194;
+    // ================= BAND 3: 下段上・12年間の恋愛来歴ストーリー (414..618) =================
+    const bioY = 414;
+    const bioH = 204;
 
     ctx.fillStyle = '#ffffff';
     ctx.strokeStyle = '#e2ccd6';
@@ -4017,29 +4351,29 @@
     ctx.stroke();
 
     ctx.textAlign = 'left';
-    ctx.font = '900 18px "Hiragino Mincho ProN", "Yu Mincho", "Yu Gothic UI", serif';
+    ctx.font = '900 17.5px "Hiragino Mincho ProN", "Yu Mincho", "Yu Gothic UI", serif';
     ctx.fillStyle = '#2d1424';
-    ctx.fillText('12年間の恋愛来歴ストーリー（20歳〜31歳）', bx + 16, bioY + 25);
+    ctx.fillText('12年間の恋愛来歴ストーリー（20歳〜31歳）', bx + 16, bioY + 23);
 
     ctx.strokeStyle = '#ebd4de';
     ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.moveTo(bx + 14, bioY + 41);
-    ctx.lineTo(bx + bw - 14, bioY + 41);
+    ctx.moveTo(bx + 14, bioY + 38);
+    ctx.lineTo(bx + bw - 14, bioY + 38);
     ctx.stroke();
 
-    // スマホで拡大不要な大きめフォント (19.5px, 行間28px, 最大5行)
+    // スマホで拡大不要な大きめフォント (18px, 行間25.5px, 最大6行)
     ctx.textAlign = 'left';
-    ctx.font = '600 19.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
+    ctx.font = '600 18px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
     ctx.fillStyle = '#211920';
-    const bioLines = wrapJapaneseText(ctx, story, bw - 32, 5);
+    const bioLines = wrapJapaneseText(ctx, story, bw - 32, 6);
     bioLines.forEach((line, idx) => {
-      ctx.fillText(line, bx + 16, bioY + 64 + idx * 28);
+      ctx.fillText(line, bx + 16, bioY + 59 + idx * 25.5);
     });
 
-    // ================= BAND 4: 下段下・魅力度＆相手スペック推移グラフ (620..782) =================
-    const figY = 620;
-    const figH = 162;
+    // ================= BAND 4: 下段下・魅力度＆相手スペック推移グラフ (626..782) =================
+    const figY = 626;
+    const figH = 156;
 
     ctx.fillStyle = '#ffffff';
     ctx.strokeStyle = '#e2ccd6';
@@ -4063,9 +4397,9 @@
     ctx.fillText('● 相手年収(万)', bx + bw - 14, figY + 20);
 
     const pX = bx + 22;
-    const pY = figY + 38;
+    const pY = figY + 36;
     const pW = bw - 44;
-    const pH = 96;
+    const pH = 92;
     const totalSlots = 12;
     const maxIncomeScale = Math.max(3000, ...state.incomeHistory);
 
@@ -4153,7 +4487,7 @@
       { slot: 12, label: '31歳' }
     ].forEach((tk) => {
       const mx = pX + (tk.slot / totalSlots) * pW;
-      ctx.fillText(tk.label, mx, figY + 148);
+      ctx.fillText(tk.label, mx, figY + 143);
     });
 
     // ================= FOOTER BAR (788..820) =================
@@ -4196,11 +4530,13 @@
 
   els.btnPostX.addEventListener('click', () => {
     const rank = evaluateFinalRank();
-    const headline = generateTabloidHeadline(rank);
+    const summary = state.lastSummary || analyzePlayHistory(rank);
+    const headline = generateTabloidHeadline(rank, summary);
+    const streakNote = summary.maxNumaStreak >= 2 ? `(${summary.maxNumaStreak}年連続)` : '';
     const text = [
       `💍 ${headline}`,
       `最終結果：【${rank.grade}ランク】${rank.title}（${rank.tierStat}）`,
-      `裏の恋愛偏差値：設定${state.setting} ／ モテ期${state.rushCount}回・沼落ち${state.numaCount}回`,
+      `裏の恋愛偏差値：設定${state.setting} ／ モテ期${state.rushCount}回・沼落ち${summary.totalNumaCount}回${streakNote}`,
       `#ハイスペ婚スロット #恋のレントゲン`
     ].join('\n');
     const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
