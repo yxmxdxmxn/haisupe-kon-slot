@@ -1366,7 +1366,7 @@
     <div class="result-header">
       <div class="result-kicker" id="resultKicker">🩺 31歳・12年間の婚活サバイバル終了！</div>
       <h2 class="result-rank-title" id="resultRankTitle">【S】年収3,000万・外資系エリートと玉の輿婚</h2>
-      <div class="result-percentile" id="resultPercentile">👑 国内上位0.5%の奇跡</div>
+      <div class="result-percentile" id="resultPercentile">👑 現実の20〜30代未婚男性では上位0.1%未満の奇跡！</div>
     </div>
 
     <div class="result-canvas-wrap">
@@ -2022,46 +2022,57 @@
     1: {
       name: '設定1',
       nick: 'ダメンズ吸い寄せ体質…沼回避だけで必死',
-      weights: { white: 35, blue: 22, green: 14, red: 7, rush: 7, numa: 15 },
-      rushBoost: [350, 580],
-      rushExtend: 0.12
+      weights: { white: 45, blue: 33, green: 9.5, red: 0.9, rush: 1.1, numa: 10.5 },
+      rushBoost: [170, 310],
+      rushExtend: 0.06
     },
     2: {
       name: '設定2',
       nick: 'やや沼寄りテーブル。見極め力が試される',
-      weights: { white: 30, blue: 24, green: 16, red: 9, rush: 9, numa: 12 },
-      rushBoost: [400, 650],
-      rushExtend: 0.16
+      weights: { white: 41, blue: 35, green: 11.5, red: 1.5, rush: 1.5, numa: 9.5 },
+      rushBoost: [200, 350],
+      rushExtend: 0.08
     },
     3: {
       name: '設定3',
       nick: '標準の恋愛偏差値。運と人徳でハイスペ圏内',
-      weights: { white: 24, blue: 24, green: 19, red: 12, rush: 12, numa: 9 },
-      rushBoost: [450, 720],
-      rushExtend: 0.20
+      weights: { white: 36, blue: 36, green: 14.5, red: 2.5, rush: 2.5, numa: 8.5 },
+      rushBoost: [240, 410],
+      rushExtend: 0.11
     },
     4: {
       name: '設定4',
       nick: '隠れモテ高設定！良縁の追い風あり',
-      weights: { white: 18, blue: 21, green: 21, red: 16, rush: 17, numa: 7 },
-      rushBoost: [520, 820],
-      rushExtend: 0.26
+      weights: { white: 31, blue: 33, green: 17.5, red: 5.0, rush: 5.5, numa: 8.0 },
+      rushBoost: [290, 490],
+      rushExtend: 0.16
     },
     5: {
       name: '設定5',
       nick: '波乱万丈の魔性設定！爆発力と沼リスクが紙一重',
-      weights: { white: 13, blue: 17, green: 19, red: 20, rush: 22, numa: 9 },
-      rushBoost: [600, 950],
-      rushExtend: 0.30
+      weights: { white: 24, blue: 26, green: 18.0, red: 10.5, rush: 12.0, numa: 9.5 },
+      rushBoost: [370, 620],
+      rushExtend: 0.24
     },
     6: {
       name: '設定6',
       nick: '伝説の恋愛偏差値MAX！港区の女神テーブル!!',
-      weights: { white: 9, blue: 15, green: 21, red: 24, rush: 27, numa: 4 },
-      rushBoost: [680, 1080],
-      rushExtend: 0.38
+      weights: { white: 18, blue: 21, green: 18.5, red: 17.5, rush: 20.0, numa: 5.0 },
+      rushBoost: [460, 740],
+      rushExtend: 0.30
     }
   };
+
+  // 裏設定抽選：設定1〜2 (50%) / 設定3〜4 (35%) / 設定5〜6 (15%)
+  function drawSecretSetting() {
+    const r = Math.random();
+    if (r < 0.25) return 1;
+    if (r < 0.50) return 2;
+    if (r < 0.70) return 3;
+    if (r < 0.85) return 4;
+    if (r < 0.95) return 5;
+    return 6;
+  }
 
   // パートナー職種アップグレード階段（年収に応じた自然な肩書）
   function resolvePartnerJobByIncome(income, currentJob = null) {
@@ -2083,7 +2094,7 @@
       score: 5,
       title: '年収3,000万・外資系エリートと玉の輿婚',
       shortTitle: '外資エリート玉の輿婚',
-      tierStat: '国内上位0.5%の奇跡',
+      tierStat: '現実の20〜30代未婚男性では上位0.1%未満の奇跡！',
       color: '#ffd466',
       stamp: '玉の輿',
       isHappy: true
@@ -2093,7 +2104,7 @@
       score: 4,
       title: '大手商社マンと理想の丸の内婚',
       shortTitle: '大手商社マン丸の内婚',
-      tierStat: '国内上位3%の勝ち組',
+      tierStat: '現実の20〜30代未婚男性では上位1%未満の狭き門！',
       color: '#ff6ba9',
       stamp: '丸の内',
       isHappy: true
@@ -2103,7 +2114,7 @@
       score: 3,
       title: '誠実な公務員と堅実・幸せ家庭婚',
       shortTitle: '誠実公務員と幸せ家庭婚',
-      tierStat: '国内上位20%の堅実幸福',
+      tierStat: '現実の婚活市場におけるリアルな勝ち組着地',
       color: '#1ee69a',
       stamp: '堅実婚',
       isHappy: true
@@ -2113,7 +2124,7 @@
       score: 2,
       title: '31歳独身・猫2匹と優雅なバリキャリ生活',
       shortTitle: '優雅なバリキャリ独身',
-      tierStat: '自立した気ままな独身貴族',
+      tierStat: '理想を追いすぎたリアルな30代前半独身着地',
       color: '#4cd8ff',
       stamp: '自立猫',
       isHappy: false
@@ -2123,7 +2134,7 @@
       score: 1,
       title: '売れないバンドマンと泥沼同棲・貯金ゼロ',
       shortTitle: 'バンドマン泥沼同棲',
-      tierStat: '沼男トラップ完全被弾',
+      tierStat: '沼男トラップ完全被弾（貯金ゼロ）',
       color: '#b43cff',
       stamp: '泥沼',
       isHappy: false
@@ -2165,7 +2176,7 @@
       {
         title: '美容皮膚科＆パーソナルジムで大幅垢抜け！',
         desc: '地道な自分磨きが実を結び、街を歩くだけで視線を集めるオーラが開花！',
-        charm: 7,
+        charm: 6,
         partnerMode: 'upgrade_mild',
         chats: ['え、めっちゃ可愛くなった！？', '自己投資は裏切らないね✨', '雰囲気ガラッと変わった！']
       },
@@ -2174,13 +2185,13 @@
         desc: '派手さはないが真面目で優しい地方公務員と好感触のデートを重ねた。',
         charm: 5,
         partnerMode: 'meet_steady',
-        steadyPartner: { job: '誠実な地方公務員', income: 560, isNuma: false },
+        steadyPartner: { job: '誠実な地方公務員', income: 540, isNuma: false },
         chats: ['公務員さん安定感あって最高じゃん', '誠実な人が一番幸せになれるよ', '親ウケも100点満点！']
       },
       {
         title: '料理教室＆資産運用を始めて女子力爆上げ',
         desc: '胃袋も家計も任せられるハイスペ好みの「自立したいい女」へ進化！',
-        charm: 6,
+        charm: 5,
         partnerMode: 'upgrade_mild',
         chats: ['肉じゃが作れるの強すぎ', 'NISAまでやってるの完璧じゃん', 'これは結婚したい女ランク上位！']
       },
@@ -2189,7 +2200,7 @@
         desc: '休日は一緒にカフェ巡り。穏やかでケンカのない健全な関係がスタート。',
         charm: 5,
         partnerMode: 'meet_steady',
-        steadyPartner: { job: '中堅メーカー堅実社員', income: 640, isNuma: false },
+        steadyPartner: { job: '中堅メーカー堅実社員', income: 620, isNuma: false },
         chats: ['めっちゃ優しそうな人じゃん！', 'こういう普通が一番レアなのよ', '沼男じゃないだけで優勝！']
       }
     ],
@@ -2197,68 +2208,68 @@
       {
         title: '同期の隠れハイスペと急接近！',
         desc: '地味だと思っていた同期が実は名門大卒・次期エース候補！仕事帰りの食事で急展開！',
-        charm: 9,
-        partner: { job: '同期の隠れハイスペ総合職', income: 920, isNuma: false },
-        bumpIncome: [220, 380],
+        charm: 7,
+        partner: { job: '同期の隠れハイスペ総合職', income: 660, isNuma: false },
+        bumpIncome: [60, 120],
         chats: ['灯台下暗しってこういうこと！？', '同期の隠れハイスペ一番美味しい！', 'そのまま逃がすな〜！！']
       },
       {
         title: 'ワイン会で大手ITマネジャーと意気投合！',
         desc: '会話のテンポが抜群！スマートなエスコートに一気に距離が縮まった！',
-        charm: 8,
-        partner: { job: '大手IT企業マネジャー', income: 1080, isNuma: false },
-        bumpIncome: [240, 420],
-        chats: ['ついに年収1,000万の大台！？', '会話合うハイスペとか最強じゃん', 'スマートに奢ってくれるの神！']
+        charm: 6,
+        partner: { job: '大手IT企業マネジャー', income: 720, isNuma: false },
+        bumpIncome: [70, 130],
+        chats: ['年収700万超えはリアル勝ち組！', '会話合う安定ハイスペ最強じゃん', 'スマートに奢ってくれるの神！']
       },
       {
-        title: '紹介で大手総合商社マンと初デート大成功！',
-        desc: '爽やかでコミュ力お化けの商社マンから「またすぐ会いたい」と猛アプローチ！',
-        charm: 10,
-        partner: { job: '大手総合商社マン', income: 1280, isNuma: false },
-        bumpIncome: [260, 450],
-        chats: ['商社マン来たあああ！！', '丸の内婚の気配がするぞ…！', '絶対キープされないように慎重に！']
+        title: '紹介で大手企業総合職と初デート大成功！',
+        desc: '爽やかでコミュ力抜群の優良企業社員から「またすぐ会いたい」と猛アプローチ！',
+        charm: 8,
+        partner: { job: '大手優良企業・総合職', income: 810, isNuma: false },
+        bumpIncome: [80, 150],
+        chats: ['大手総合職来たあああ！！', '堅実勝ち組の気配がするぞ…！', '絶対キープされないように慎重に！']
       },
       {
         title: 'キャリアアップ転職先でエリート先輩と急接近！',
-        desc: '自分の市場価値も爆上がり！頼れるハイスペ先輩と自然な流れで交際スタート！',
-        charm: 9,
-        partner: { job: '大手企業エリート課長', income: 1150, isNuma: false },
-        bumpIncome: [220, 400],
-        chats: ['職場恋愛でハイスペは王道！', '仕事できる女はハイスペにモテる', '順調すぎて眩しい✨']
+        desc: '自分の市場価値も爆上がり！頼れる先輩と自然な流れで交際スタート！',
+        charm: 7,
+        partner: { job: '大手企業エリート課長', income: 750, isNuma: false },
+        bumpIncome: [70, 130],
+        chats: ['職場恋愛で優良社員は王道！', '仕事できる女はしっかりモテる', '順調すぎて眩しい✨']
       }
     ],
     red: [
       {
         title: '港区の食事会で外資系エリートと遭遇!!',
-        desc: '洗練された立ち居振る舞いが目に留まり、年収2,000万超えの外資コンサルから真剣アプローチ！',
-        charm: 13,
-        partner: { job: '外資系戦略コンサル', income: 2100, isNuma: false },
-        bumpIncome: [420, 720],
-        chats: ['港区ドリーム掴んだあああ！！', '年収2,000万超えは上位1%のさらに上！', '既婚者じゃないことだけ確認して！ｗ']
+        desc: '洗練された立ち居振る舞いが目に留まり、年収1,300万超えの外資コンサルから真剣アプローチ！',
+        charm: 10,
+        partner: { job: '外資系戦略コンサル', income: 1350, isNuma: false },
+        bumpIncome: [210, 380],
+        chats: ['港区ドリーム掴んだあああ！！', '年収1,000万超えは上位1%未満の狭き門！', '既婚者じゃないことだけ確認して！ｗ']
       },
       {
         title: '大手商社マンから夜景レストランで真剣告白!!',
         desc: '「将来を見据えて付き合ってほしい」と真っ直ぐな言葉！理想の丸の内婚が目前に！',
-        charm: 12,
-        partner: { job: '大手総合商社マン', income: 1550, isNuma: false },
-        bumpIncome: [380, 620],
+        charm: 9,
+        partner: { job: '大手総合商社マン', income: 1180, isNuma: false },
+        bumpIncome: [190, 340],
         chats: ['夜景レストランで真剣告白は優勝！', '遊び人じゃなく本命ルートだ！！', 'おめでとう〜！！💍']
       },
       {
         title: '会員制ラウンジで投資銀行エリートと運命の出会い!!',
         desc: '知的な会話で完全にロックオン！次回のデートは予約困難な三つ星フレンチへ！',
-        charm: 14,
-        partner: { job: '外資系投資銀行エリート', income: 2450, isNuma: false },
-        bumpIncome: [480, 800],
-        chats: ['投資銀行マンとかガチの玉の輿候補！', '三つ星フレンチ連れてってくれるの！？', 'これはSランク見えてきたぞ…!!']
+        charm: 11,
+        partner: { job: '外資系投資銀行エリート', income: 1620, isNuma: false },
+        bumpIncome: [260, 460],
+        chats: ['投資銀行マンとかガチの玉の輿候補！', '三つ星フレンチ連れてってくれるの！？', 'ここからさらに伸ばせばSランク圏内…!!']
       },
       {
         title: 'メガベンチャー若手役員と急接近＆真剣交際!!',
         desc: 'ストックオプション持ちの超有望株から「君となら一生笑っていられる」と熱烈告白！',
-        charm: 13,
-        partner: { job: 'メガベンチャー若手役員', income: 1950, isNuma: false },
-        bumpIncome: [400, 680],
-        chats: ['若手役員しかも誠実とかSSRすぎる', '上場したら資産億超えじゃん…！', '完全に勝ち確ムード来た！！']
+        charm: 10,
+        partner: { job: 'メガベンチャー若手役員', income: 1280, isNuma: false },
+        bumpIncome: [200, 360],
+        chats: ['若手役員しかも誠実とかSSRすぎる', '上位1%未満の超レア枠じゃん…！', '完全に勝ち確ムード来た！！']
       }
     ],
     rushEnter: [
@@ -2297,7 +2308,7 @@
       {
         title: '複数の超ハイスペから真剣プロポーズ争奪戦!!',
         desc: '年収2,000万〜3,000万クラスのエリートが本気で奪い合う伝説のモテ無双!!',
-        chats: ['少女漫画みたいな展開来たｗ', '日本の上位0.5%が目の前に！！', '最高スペックを掴み取れ！！']
+        chats: ['少女漫画みたいな展開来たｗ', '現実の上位0.1%未満が目の前に！！', '最高スペックを掴み取れ！！']
       }
     ],
     numa: [
@@ -2383,7 +2394,7 @@
       payoffEffect: (s) => ({
         charmDelta: -18,
         incomeDropRatio: 0.45,
-        breakup: s.partner && !s.partner.isNuma && s.partner.income >= 1200,
+        breakup: s.partner && !s.partner.isNuma && s.partner.income >= 850,
         enterRush: false,
         setNuma: true
       })
@@ -2403,13 +2414,14 @@
       payoffChats: ['これぞ最強の人脈＆人徳回収！！', '親友からの紹介ハイスペは既婚リスクゼロで神！', 'モテ期RUSHまで付いてくるとか激アツ！！'],
       payoffStory: (age) => `${age}歳で親身に助けた友人の紹介で神ハイスペと運命の出会いを果たした`,
       payoffEffect: (s) => ({
-        charmDelta: 18,
+        charmDelta: 14,
         grantPartner: {
           job: '親友紹介の外資系エリート',
-          income: Math.max((s.partner && !s.partner.isNuma ? s.partner.income : 0) + 650, randInt(2150, 2650)),
+          income: Math.max((s.partner && !s.partner.isNuma ? s.partner.income : 0) + 320, randInt(1050, 1380)),
           isNuma: false
         },
         enterRush: true,
+        rushTurns: 2,
         setNuma: false
       })
     },
@@ -2448,31 +2460,31 @@
 
   function evaluateFinalRank() {
     const p = state.partner;
-    // Dランク：沼男と同棲/交際継続、または沼落ち状態で魅力度低迷
+    // Dランク：沼男と同棲/交際継続、または沼落ち状態で魅力度極低（約15%）
     if (p && p.isNuma) {
       return RANKS.D;
     }
-    if (!p && state.mode === 'numa' && state.charm < 48) {
+    if (!p && state.mode === 'numa' && state.charm < 24) {
       return RANKS.D;
     }
-    // Cランク：31歳時点でフリー（バリキャリ独身生活）
+    // Cランク：31歳時点でフリー（バリキャリ独身生活：約35%）
     if (!p) {
       return RANKS.C;
     }
-    // Sランク：年収3,000万級の外資エリート（または2,600万以上＋高魅力度）
-    if (p.income >= 2800 || (p.income >= 2500 && state.charm >= 72)) {
+    // Sランク：年収3,000万級の外資エリート（約3%＝約30回に1回の奇跡）
+    if (p.income >= 2950 || (p.income >= 2750 && state.charm >= 80)) {
       return RANKS.S;
     }
-    // Aランク：年収1,000万以上のハイスペ（丸の内婚）
-    if (p.income >= 1000) {
+    // Aランク：年収1,260万超の商社・外資ハイスペ（約12%＝実質的大勝利ライン）
+    if (p.income >= 1260) {
       return RANKS.A;
     }
-    // Bランク：年収420万以上の誠実パートナー（堅実家庭婚）
+    // Bランク：年収420万以上の誠実パートナー（堅実家庭婚：約35%）
     if (p.income >= 420) {
       return RANKS.B;
     }
-    // それ以下（低スペック＆魅力度低）
-    return state.charm >= 50 ? RANKS.C : RANKS.D;
+    // それ以下
+    return state.charm >= 40 ? RANKS.C : RANKS.D;
   }
 
   /* =========================================================
@@ -2781,7 +2793,7 @@
     state.playCount++;
     saveBest();
 
-    state.setting = randInt(1, 6);
+    state.setting = drawSecretSetting();
     state.turn = 1;
     state.partner = null;
     state.partnerHistoryCount = 0;
@@ -2842,7 +2854,7 @@
     // ---------------------------------------------------------
     const unresolvedKarma = state.karmaFlags.find((k) => !k.resolved);
     if (unresolvedKarma && currentAge >= 27) {
-      const payoffChance = currentAge === 31 ? 0.92 : (currentAge === 30 ? 0.78 : 0.42);
+      const payoffChance = currentAge === 31 ? 0.82 : (currentAge === 30 ? 0.65 : 0.36);
       // 31歳時点で善伏線が残っていたら必ず回収、悪伏線も高確率で回収
       const forceGood = currentAge === 31 && unresolvedKarma.polarity === 'good';
       if (forceGood || Math.random() < payoffChance) {
@@ -2873,14 +2885,14 @@
     // ---------------------------------------------------------
     if (currentAge >= 20 && currentAge <= 24 && state.mode !== 'rush' && state.karmaFlags.length < 2) {
       const mustPlant = currentAge === 24 && state.karmaFlags.length === 0;
-      const plantProb = state.karmaFlags.length === 0 ? 0.45 : 0.25;
+      const plantProb = state.karmaFlags.length === 0 ? 0.42 : 0.22;
       if (mustPlant || Math.random() < plantProb) {
         const usedIds = new Set(state.karmaFlags.map((k) => k.id));
         const available = KARMA_DEFS.filter((d) => !usedIds.has(d.id));
         if (available.length > 0) {
-          // 善フラグ(help_friend)も適度に出やすく調整（高設定ほど善伏線寄り）
+          // 善フラグ(help_friend)は高設定ほどやや出やすい
           const goodDef = available.find((d) => d.polarity === 'good');
-          const goodChance = 0.28 + state.setting * 0.06;
+          const goodChance = 0.06 + state.setting * 0.035;
           let def;
           if (goodDef && Math.random() < goodChance) {
             def = goodDef;
@@ -2910,15 +2922,16 @@
     // 3. モテ期RUSH中（3ターン確変）
     // ---------------------------------------------------------
     if (state.mode === 'rush' && state.rushTurns > 0) {
-      // 極稀に油断して沼落ち（低設定＆低魅力度のみ少しリスク）
-      const rushNumaRisk = state.setting <= 2 && state.charm < 55 ? 0.05 : 0.015;
+      // 後半（27〜31歳）や低設定ほど油断からの沼落ちリスク上昇
+      const ageRiskAdd = currentAge >= 27 ? 0.04 : 0;
+      const rushNumaRisk = (state.setting <= 2 && state.charm < 58 ? 0.07 : 0.025) + ageRiskAdd;
       if (Math.random() < rushNumaRisk) {
-        return buildNumaOutcome(true);
+        return buildNumaOutcome(true, currentAge);
       }
       const ev = pick(EVENTS.rushLoop);
       const boost = randInt(cfg.rushBoost[0], cfg.rushBoost[1]);
       const extended = Math.random() < cfg.rushExtend && currentTurn < 12;
-      const charmGain = randInt(8, 14);
+      const charmGain = randInt(6, 11);
       return {
         type: 'rush_loop',
         tier: extended ? 'rainbow' : 'gold',
@@ -2936,24 +2949,47 @@
     }
 
     // ---------------------------------------------------------
-    // 4. 通常 / 沼落ち中の抽選
+    // 4. 通常 / 沼落ち中の抽選（年齢別リアル婚活カーブ適用）
     // ---------------------------------------------------------
     const w = { ...cfg.weights };
 
-    // 魅力度補正
-    if (state.charm >= 72) {
-      w.rush += 5;
-      w.red += 4;
-      w.numa *= 0.6;
-    } else if (state.charm <= 32) {
-      w.white += 6;
-      w.numa *= 1.45;
+    // 年齢別リアルカーブ：20〜25歳は売り手市場、27〜31歳はハイスペ激減＆沼男急増
+    if (currentAge <= 25) {
+      w.green *= 1.30;
+      w.red *= 1.25;
+      w.rush *= 1.35;
+      w.numa *= 0.60;
+    } else if (currentAge === 26) {
+      w.numa *= 1.05;
+    } else if (currentAge <= 28) {
+      w.white *= 1.24;
+      w.green *= 0.82;
+      w.red *= 0.45;
+      w.rush *= 0.45;
+      w.numa *= 1.30;
+    } else {
+      // 29〜31歳：シビアな現実＆既婚者・自称起業家などの沼トラップ増加
+      w.white *= 1.42;
+      w.green *= 0.65;
+      w.red *= 0.25;
+      w.rush *= 0.25;
+      w.numa *= 1.55;
     }
 
-    // 沼落ち中は沼がやや続きやすいが、脱出チャンスも残す
+    // 魅力度補正
+    if (state.charm >= 78) {
+      w.rush += 1.6;
+      w.red += 1.5;
+      w.numa *= 0.80;
+    } else if (state.charm <= 34) {
+      w.white += 6;
+      w.numa *= 1.30;
+    }
+
+    // 沼落ち中は脱出チャンスも残す
     if (state.mode === 'numa') {
-      w.numa *= 1.15;
-      w.blue += 6;
+      w.numa *= 0.90;
+      w.blue += 10;
       w.green += 4;
     }
 
@@ -2974,20 +3010,20 @@
     }
 
     if (rolled === 'numa') {
-      return buildNumaOutcome(false);
+      return buildNumaOutcome(false, currentAge);
     }
 
     if (rolled === 'rush') {
       const ev = pick(EVENTS.rushEnter);
-      const boost = currentTurn === 12 ? randInt(750, 1150) : randInt(480, 780);
+      const boost = currentTurn === 12 ? randInt(320, 540) : randInt(190, 350);
       return {
         type: 'rush_enter',
         tier: 'rainbow',
         tag: '🌈 モテ期RUSH突入!!',
         title: ev.title,
-        desc: currentTurn === 12 ? '31歳ラストに奇跡のモテ期到来!! 超ハイスペから熱烈プロポーズ!!' : ev.desc,
+        desc: currentTurn === 12 ? '31歳ラストに奇跡のモテ期到来!! エリートから熱烈プロポーズ!!' : ev.desc,
         chats: ev.chats,
-        charmDelta: randInt(11, 16),
+        charmDelta: randInt(8, 12),
         incomeBoost: boost,
         reels: ['SEVEN', 'SEVEN', 'SEVEN'],
         chanceTenpai: true,
@@ -3047,6 +3083,42 @@
       };
     }
 
+    // 通常（白）：交際中（特にBランク相当含む）に欲を出して見送り・すれ違い破局するリアルな転落リスク
+    if (state.partner && !state.partner.isNuma && currentAge >= 25) {
+      const greedyProb = currentAge >= 28 ? 0.54 : 0.34;
+      if (Math.random() < greedyProb) {
+        const isHighPartner = state.partner.income >= 1000;
+        const breakupEv = isHighPartner
+          ? {
+              title: '結婚観のすれ違いでハイスペ彼氏と破局',
+              desc: '「まだ結婚は考えられない」と温度差が決定的になり破局…貴重な婚期を失いフリーへ転落。',
+              charm: -5,
+              partnerMode: 'greedy_breakup',
+              chats: ['ハイスペ男ほど結婚急がないのリアルすぎる…', '30手前での破局いちばんキツいよね', '次切り替えていくしかない！']
+            }
+          : {
+              title: '「もっといい人がいるはず…」と堅実彼氏を見送り破局',
+              desc: '誠実だが年収や刺激に物足りなさを感じ、理想を追って自分から別れを告げた…（フリーへ転落）',
+              charm: -3,
+              partnerMode: 'greedy_breakup',
+              chats: ['あ〜！あとから絶対「あの人が一番良かった」ってなるやつ！', '理想を追ってフリーに戻るのあるあるすぎる…', '31歳までに次見つかるか！？']
+            };
+        return {
+          type: 'normal_white',
+          tier: 'white',
+          tag: '💔 見送り・破局',
+          title: breakupEv.title,
+          desc: breakupEv.desc,
+          chats: breakupEv.chats,
+          charmDelta: breakupEv.charm,
+          eventData: breakupEv,
+          reels: ['CAFE', 'CAFE', 'CAFE'],
+          chanceTenpai: false,
+          payline: null
+        };
+      }
+    }
+
     const ev = pick(EVENTS.white);
     return {
       type: 'normal_white',
@@ -3063,11 +3135,16 @@
     };
   }
 
-  function buildNumaOutcome(fromRush) {
-    // 交際中のハイスペがいる時は「実は既婚者だった」の破壊力がリアルで出やすくする
+  function buildNumaOutcome(fromRush, currentAge = 27) {
+    // 後半（27〜31歳）＆交際中は「実は既婚者」「FX・仮想通貨の自称起業家」などの沼トラップが急増
     let ev;
-    if (state.partner && !state.partner.isNuma && state.partner.income >= 1000 && Math.random() < 0.45) {
+    if (state.partner && !state.partner.isNuma && Math.random() < (currentAge >= 27 ? 0.52 : 0.42)) {
       ev = EVENTS.numa.find((e) => e.id === 'married');
+    } else if (currentAge >= 27 && Math.random() < 0.48) {
+      const latePool = state.partner
+        ? EVENTS.numa.filter((e) => e.id === 'married' || e.id === 'fx_bro')
+        : EVENTS.numa.filter((e) => e.id === 'fx_bro' || e.id === 'bandman');
+      ev = pick(latePool);
     } else {
       const pool = (!state.partner)
         ? EVENTS.numa.filter((e) => e.id !== 'married')
@@ -3159,7 +3236,7 @@
         setNewPartner(eff.grantPartner);
         state.rushCount++;
         state.mode = 'rush';
-        state.rushTurns = 3;
+        state.rushTurns = eff.rushTurns || 2;
         deltaText = `年収${fmtIncome(state.partner.income)}＆RUSH突入!!`;
         deltaClass = 'delta-big';
         resultSummary = `年収${fmtIncome(state.partner.income)}の${state.partner.job}と交際＆モテ期RUSH突入`;
@@ -3216,7 +3293,7 @@
       state.rushCount++;
       state.mode = 'rush';
       state.rushTurns = 3;
-      const baseInc = (state.partner && !state.partner.isNuma) ? state.partner.income : randInt(1050, 1450);
+      const baseInc = (state.partner && !state.partner.isNuma) ? state.partner.income : randInt(640, 860);
       const nextInc = Math.min(3600, baseInc + outcome.incomeBoost);
       setNewPartner({
         job: resolvePartnerJobByIncome(nextInc),
@@ -3228,7 +3305,7 @@
       resultSummary = `年収${fmtIncome(nextInc)}の${state.partner.job}へ急浮上`;
     } else if (outcome.type === 'rush_loop') {
       category = 'モテ期RUSH';
-      const baseInc = (state.partner && !state.partner.isNuma) ? state.partner.income : 1200;
+      const baseInc = (state.partner && !state.partner.isNuma) ? state.partner.income : 850;
       const nextInc = Math.min(3800, baseInc + outcome.incomeBoost);
       setNewPartner({
         job: resolvePartnerJobByIncome(nextInc),
@@ -3269,7 +3346,7 @@
       const ev = outcome.eventData;
       // 沼男から目を覚ますチャンス
       let escapedNuma = false;
-      if (state.mode === 'numa' && Math.random() < 0.55) {
+      if (state.mode === 'numa' && Math.random() < 0.70) {
         state.mode = 'normal';
         if (state.partner && state.partner.isNuma) {
           state.partner = null;
@@ -3283,14 +3360,14 @@
           deltaText = `良縁：年収${fmtIncome(ev.steadyPartner.income)} ／ 魅力+${outcome.charmDelta}%`;
           resultSummary = `年収${fmtIncome(ev.steadyPartner.income)}の${ev.steadyPartner.job}と交際開始`;
         } else {
-          state.partner.income += 50;
+          state.partner.income += 25;
           if (state.partner.income > state.peakIncome) state.peakIncome = state.partner.income;
           deltaText = `魅力+${outcome.charmDelta}% ／ 関係良好`;
           resultSummary = `魅力+${outcome.charmDelta}%で関係維持`;
         }
       } else {
         if (state.partner && !state.partner.isNuma) {
-          state.partner.income = Math.min(3500, state.partner.income + randInt(60, 140));
+          state.partner.income = Math.min(3500, state.partner.income + randInt(20, 50));
           state.partner.job = resolvePartnerJobByIncome(state.partner.income, state.partner.job);
           if (state.partner.income > state.peakIncome) state.peakIncome = state.partner.income;
         }
@@ -3299,18 +3376,27 @@
       }
       deltaClass = 'delta-pos';
     } else {
-      // normal_white
-      category = '通常';
+      // normal_white (含む：欲を出して見送り・すれ違い破局)
       const ev = outcome.eventData;
-      if (ev.partnerMode === 'maybe_low' && !state.partner && Math.random() < 0.35) {
+      if (ev.partnerMode === 'greedy_breakup') {
+        category = '破局';
+        isBreakup = true;
+        state.partner = null;
+        deltaText = `破局でフリー転落 ／ 魅力${outcome.charmDelta}%`;
+        deltaClass = 'delta-neg';
+        resultSummary = `理想を追いすぎて破局・フリーへ転落`;
+      } else if (ev.partnerMode === 'maybe_low' && !state.partner && Math.random() < 0.25) {
+        category = '通常';
         setNewPartner({ job: 'アプリで出会った会社員', income: 430, isNuma: false });
         deltaText = `とりあえず交際(430万) ／ 魅力+${outcome.charmDelta}%`;
+        deltaClass = 'delta-pos';
         resultSummary = `年収430万円の会社員ととりあえず交際`;
       } else {
+        category = '通常';
         deltaText = `魅力+${outcome.charmDelta}%`;
+        deltaClass = 'delta-pos';
         resultSummary = `現状維持（魅力+${outcome.charmDelta}%）`;
       }
-      deltaClass = 'delta-pos';
     }
 
     const rawIncomeAfter = state.partner ? state.partner.income : 0;
@@ -3672,7 +3758,7 @@
     // 4. 沼落ち1回（沼経験がある事実を必ず見出しに反映し、完全回避と矛盾させない）
     if (totalNumaCount === 1 && worstNumaEvent) {
       if (rank.grade === 'S') {
-        return `【逆転】${worstNumaEvent.age}歳の沼落ちから華麗に復活！31歳で上位0.5%の玉の輿婚を達成`;
+        return `【逆転】${worstNumaEvent.age}歳の沼落ちから華麗に復活！31歳で上位0.1%未満の玉の輿婚を達成`;
       }
       if (rank.grade === 'A') {
         return `【生還】${worstNumaEvent.age}歳の痛手を乗り越え、31歳で大手商社マンと理想の丸の内婚`;
@@ -3691,16 +3777,16 @@
       return `【下克上】沼落ちゼロ＆設定${state.setting}を覆し、年収3,000万外資エリートと玉の輿婚！`;
     }
     if (rank.grade === 'S' && resolvedGoodKarma) {
-      return `【美談】${resolvedGoodKarma.karmaSourceAge}歳の親切が神縁を呼ぶ！沼落ちゼロで上位0.5%玉の輿婚`;
+      return `【美談】${resolvedGoodKarma.karmaSourceAge}歳の親切が神縁を呼ぶ！沼落ちゼロで上位0.1%未満の玉の輿婚`;
     }
     if (rank.grade === 'S' && bestJumpEvent) {
       return `【快挙】沼落ちゼロ！${bestJumpEvent.age}歳の転機から一気に年収3,000万・玉の輿婚へ`;
     }
     if (rank.grade === 'A' && bestJumpEvent) {
-      return `【勝利】沼落ちゼロ！${bestJumpEvent.age}歳の良縁を掴み31歳で大手商社マンと丸の内婚`;
+      return `【勝利】沼落ちゼロ！${bestJumpEvent.age}歳の良縁を掴み上位1%未満の丸の内婚へ`;
     }
     if (rank.grade === 'B') {
-      return `【堅実】12年間沼落ちゼロ！上位20%・誠実な公務員と地に足のついた幸せ家庭婚`;
+      return `【堅実】12年間沼落ちゼロ！誠実な公務員と地に足のついたリアル勝ち組婚`;
     }
     if (rank.grade === 'C') {
       return `【自立】12年間沼落ちゼロ＆妥協なし！31歳独身・猫2匹と優雅なバリキャリ生活`;
@@ -3789,12 +3875,12 @@
     // 2. 31歳の最終結末（履歴と100%整合する締め。3連発Dランクは既に破滅完結しているので補完のみ）
     if (rank.grade === 'S') {
       parts.push(hasNuma
-        ? '31歳で奇跡の逆転・年収3,000万の外資系エリートと玉の輿婚（上位0.5%）を掴んだ。'
-        : '31歳で上位0.5%・年収3,000万の外資系エリートと玉の輿婚を成就させた。');
+        ? '31歳で奇跡の逆転・上位0.1%未満となる年収3,000万の外資系エリートと玉の輿婚を掴んだ。'
+        : '31歳で上位0.1%未満・年収3,000万の外資系エリートと玉の輿婚を成就させた。');
     } else if (rank.grade === 'A') {
       parts.push(hasNuma
-        ? '泥沼を乗り越え、31歳で大手商社マンとの丸の内婚（上位3%）へ辿り着いた。'
-        : '着実に良縁を実らせ、31歳で大手商社マンとの理想の丸の内婚（上位3%）を叶えた。');
+        ? '泥沼を乗り越え、31歳で上位1%未満の大手商社マンとの丸の内婚へ辿り着いた。'
+        : '着実に良縁を実らせ、31歳で上位1%未満・大手商社マンとの理想の丸の内婚を叶えた。');
     } else if (rank.grade === 'B') {
       parts.push(hasNuma
         ? '苦い経験から堅実志向へ切り替え、31歳で誠実な公務員との幸せ家庭婚へ着地した。'
@@ -3947,13 +4033,13 @@
     } else if (rank.grade === 'S') {
       posts.push({
         icon: '🥂', bg: '#735015', name: 'ちひろ', handle: '@chihiro_wedding', time: '16分前',
-        text: `上位0.5%の年収3,000万・外資系エリートと玉の輿婚とか人生の勝ち確ルートじゃん！${totalNumaCount > 0 ? `沼落ち${totalNumaCount}回から逆転したメンタル強すぎ` : '一度も沼らず駆け抜けたの天才すぎる'}👏`,
+        text: `現実では上位0.1%未満の年収3,000万・外資系エリートと玉の輿婚とか奇跡すぎる！${totalNumaCount > 0 ? `沼落ち${totalNumaCount}回から逆転したメンタル強すぎ` : '一度も沼らず駆け抜けたの天才すぎる'}👏`,
         likes: randInt(220, 620), reposts: randInt(28, 88)
       });
     } else if (rank.grade === 'A') {
       posts.push({
         icon: '🏙️', bg: '#692248', name: 'あいり＠丸の内', handle: '@airi_maru', time: '16分前',
-        text: `大手商社マンと理想の丸の内婚（上位3%）おめでとう💐 ${totalNumaCount > 0 ? `沼落ち${totalNumaCount}回経験してもちゃんと立て直せるの希望が持てる！` : '沼落ちゼロでここまで完璧なの羨ましい〜！'}`,
+        text: `現実では上位1%未満の大手商社マンと丸の内婚おめでとう💐 ${totalNumaCount > 0 ? `沼落ち${totalNumaCount}回経験してもちゃんと立て直せるの希望が持てる！` : '沼落ちゼロでここまで完璧なの羨ましい〜！'}`,
         likes: randInt(150, 410), reposts: randInt(17, 54)
       });
     } else if (rank.grade === 'B') {
@@ -4195,13 +4281,13 @@
 
     // Left title + subtitle inside header
     ctx.textAlign = 'left';
-    ctx.font = '800 12px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = 'rgba(255, 245, 215, 0.92)';
-    ctx.fillText(`婚 姻 届 ・ 最 終 プ ロ フ ィ ー ル 査 定   ｜   ${rank.tierStat}`, bx + 22, ibY + 23);
+    ctx.font = '800 11.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = 'rgba(255, 245, 215, 0.94)';
+    ctx.fillText(`婚姻届査定 ｜ ${rank.tierStat}`, bx + 20, ibY + 23, bw - 92);
 
     ctx.font = '900 19.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(`【${rank.grade}ランク】${rank.title}`, bx + 22, ibY + 46, bw - 95);
+    ctx.fillText(`【${rank.grade}ランク】${rank.title}`, bx + 20, ibY + 46, bw - 92);
 
     // 朱肉ハンコ風スタンプ（右側）
     ctx.save();
