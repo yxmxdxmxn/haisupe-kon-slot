@@ -3,21 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>登録者100万人スロット 〜底辺から12ヶ月で成り上がれ〜</title>
+<title>ハイスペ婚・沼男回避スロット 〜20歳から12年間の婚活サバイバル〜 | 恋のレントゲン</title>
+<meta name="description" content="恋のレントゲン特別企画。日本の20〜30代未婚男性のうち年収1,000万円超えは約1%未満。数々の沼男トラップをすり抜け、31歳までに理想のハイスペ婚を掴み取れ！">
 <style>
   :root {
-    --bg-dark: #090b14;
-    --card-bg: #131728;
-    --panel-bg: #1b2138;
-    --border-dim: rgba(255, 255, 255, 0.12);
-    --text-main: #f4f7ff;
-    --text-sub: #9aa5c7;
-    --neon-pink: #ff2e88;
-    --neon-cyan: #00e5ff;
-    --neon-gold: #ffd000;
-    --neon-green: #00e676;
-    --neon-red: #ff3b30;
-    --neon-purple: #b347ff;
+    --bg-dark: #0e0914;
+    --card-bg: #1a1124;
+    --panel-bg: #241833;
+    --border-dim: rgba(255, 224, 240, 0.14);
+    --text-main: #fff6fa;
+    --text-sub: #c3afc9;
+    --rose-pink: #ff3d8a;
+    --rose-soft: #ff85b7;
+    --champagne: #ffd466;
+    --mint-emerald: #1ee69a;
+    --sky-cyan: #4cd8ff;
+    --numa-purple: #9d3bff;
+    --danger-red: #ff304f;
   }
 
   * {
@@ -32,8 +34,9 @@
     width: 100%;
     min-height: 100dvh;
     background:
-      radial-gradient(circle at 20% 10%, rgba(255, 46, 136, 0.16), transparent 45%),
-      radial-gradient(circle at 80% 90%, rgba(0, 229, 255, 0.14), transparent 45%),
+      radial-gradient(circle at 18% 8%, rgba(255, 61, 138, 0.2), transparent 46%),
+      radial-gradient(circle at 84% 92%, rgba(255, 212, 102, 0.14), transparent 46%),
+      radial-gradient(circle at 50% 50%, rgba(110, 35, 130, 0.12), transparent 65%),
       var(--bg-dark);
     color: var(--text-main);
     font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -47,17 +50,17 @@
     position: relative;
     width: 100%;
     max-width: 480px;
-    min-height: min(100dvh, 780px);
+    min-height: min(100dvh, 800px);
     margin: 0 auto;
-    padding: 12px 12px 16px;
-    background: linear-gradient(180deg, #171c33 0%, #0f1323 100%);
-    border: 2px solid rgba(255, 255, 255, 0.14);
+    padding: 12px 12px 18px;
+    background: linear-gradient(180deg, #211430 0%, #120b1b 100%);
+    border: 2px solid rgba(255, 212, 102, 0.22);
     border-radius: 22px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    box-shadow: 0 22px 64px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 232, 245, 0.18);
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
   }
 
   @media (max-width: 480px) {
@@ -71,25 +74,25 @@
 
   /* Machine State Themes */
   .app-shell.rush-mode {
-    border-color: var(--neon-gold);
+    border-color: var(--champagne);
     box-shadow:
-      0 0 28px rgba(255, 208, 0, 0.5),
-      0 0 60px rgba(255, 46, 136, 0.35),
-      inset 0 0 28px rgba(255, 208, 0, 0.18);
+      0 0 30px rgba(255, 212, 102, 0.52),
+      0 0 64px rgba(255, 61, 138, 0.42),
+      inset 0 0 28px rgba(255, 212, 102, 0.2);
     animation: rushBorderPulse 1.1s linear infinite;
   }
 
   @keyframes rushBorderPulse {
-    0% { border-color: #ffd000; box-shadow: 0 0 26px rgba(255, 208, 0, 0.55), inset 0 0 20px rgba(255, 208, 0, 0.15); }
-    33% { border-color: #ff2e88; box-shadow: 0 0 30px rgba(255, 46, 136, 0.6), inset 0 0 24px rgba(255, 46, 136, 0.18); }
-    66% { border-color: #00e5ff; box-shadow: 0 0 28px rgba(0, 229, 255, 0.55), inset 0 0 20px rgba(0, 229, 255, 0.15); }
-    100% { border-color: #ffd000; box-shadow: 0 0 26px rgba(255, 208, 0, 0.55), inset 0 0 20px rgba(255, 208, 0, 0.15); }
+    0% { border-color: #ffd466; box-shadow: 0 0 28px rgba(255, 212, 102, 0.58), inset 0 0 22px rgba(255, 212, 102, 0.16); }
+    33% { border-color: #ff3d8a; box-shadow: 0 0 32px rgba(255, 61, 138, 0.65), inset 0 0 26px rgba(255, 61, 138, 0.2); }
+    66% { border-color: #4cd8ff; box-shadow: 0 0 28px rgba(76, 216, 255, 0.55), inset 0 0 22px rgba(76, 216, 255, 0.16); }
+    100% { border-color: #ffd466; box-shadow: 0 0 28px rgba(255, 212, 102, 0.58), inset 0 0 22px rgba(255, 212, 102, 0.16); }
   }
 
-  .app-shell.flame-mode {
-    border-color: #ff2525;
-    box-shadow: 0 0 32px rgba(255, 37, 37, 0.55), inset 0 0 35px rgba(255, 0, 0, 0.25);
-    background: linear-gradient(180deg, #240c14 0%, #10070c 100%);
+  .app-shell.numa-mode {
+    border-color: #b43cff;
+    box-shadow: 0 0 34px rgba(157, 59, 255, 0.55), inset 0 0 38px rgba(255, 20, 68, 0.25);
+    background: linear-gradient(180deg, #210a28 0%, #0d0512 100%);
   }
 
   /* Screen Shakes */
@@ -97,7 +100,7 @@
     animation: shakeLight 0.32s cubic-bezier(.36,.07,.19,.97) both;
   }
   .shake-heavy {
-    animation: shakeHeavy 0.55s cubic-bezier(.36,.07,.19,.97) both;
+    animation: shakeHeavy 0.56s cubic-bezier(.36,.07,.19,.97) both;
   }
   @keyframes shakeLight {
     0%, 100% { transform: translate3d(0, 0, 0); }
@@ -122,7 +125,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 6px 8px;
+    padding: 0 4px 8px;
   }
   .led-dots {
     display: flex;
@@ -132,34 +135,44 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #2c3554;
+    background: #3b2a4f;
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
     transition: background 0.15s, box-shadow 0.15s;
   }
-  .led-dot.on-cyan { background: var(--neon-cyan); box-shadow: 0 0 8px var(--neon-cyan); }
-  .led-dot.on-pink { background: var(--neon-pink); box-shadow: 0 0 8px var(--neon-pink); }
-  .led-dot.on-gold { background: var(--neon-gold); box-shadow: 0 0 10px var(--neon-gold); }
-  .led-dot.on-red { background: var(--neon-red); box-shadow: 0 0 10px var(--neon-red); }
-  .led-dot.on-green { background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green); }
+  .led-dot.on-cyan { background: var(--sky-cyan); box-shadow: 0 0 8px var(--sky-cyan); }
+  .led-dot.on-pink { background: var(--rose-pink); box-shadow: 0 0 8px var(--rose-pink); }
+  .led-dot.on-gold { background: var(--champagne); box-shadow: 0 0 10px var(--champagne); }
+  .led-dot.on-purple { background: var(--numa-purple); box-shadow: 0 0 10px var(--numa-purple); }
+  .led-dot.on-green { background: var(--mint-emerald); box-shadow: 0 0 8px var(--mint-emerald); }
 
   .top-controls {
     display: flex;
     align-items: center;
     gap: 6px;
   }
+  .brand-chip {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #ffe3f0;
+    background: rgba(255, 61, 138, 0.18);
+    border: 1px solid rgba(255, 133, 183, 0.4);
+    border-radius: 999px;
+    padding: 3px 9px;
+    letter-spacing: 0.04em;
+  }
   .mini-pill {
     font-size: 11px;
     font-weight: 700;
     color: var(--text-sub);
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 999px;
     padding: 3px 9px;
     cursor: pointer;
     transition: background 0.15s, color 0.15s;
   }
   .mini-pill:hover {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.16);
     color: #fff;
   }
 
@@ -172,21 +185,21 @@
     opacity: 0;
   }
   .fx-overlay.flash-white {
-    background: radial-gradient(circle, rgba(255,255,255,0.95), rgba(255,255,255,0.4));
+    background: radial-gradient(circle, rgba(255,255,255,0.92), rgba(255,220,240,0.38));
     animation: flashFade 0.45s ease-out forwards;
   }
   .fx-overlay.flash-gold {
-    background: radial-gradient(circle, rgba(255,245,160,0.95), rgba(255,190,0,0.55));
+    background: radial-gradient(circle, rgba(255,245,175,0.95), rgba(255,180,50,0.55));
     animation: flashFade 0.65s ease-out forwards;
   }
   .fx-overlay.flash-rainbow {
-    background: conic-gradient(from 0deg, #ff2e88, #ffd000, #00e676, #00e5ff, #b347ff, #ff2e88);
+    background: conic-gradient(from 0deg, #ff3d8a, #ffd466, #1ee69a, #4cd8ff, #b44cff, #ff3d8a);
     mix-blend-mode: screen;
     animation: rainbowFlash 0.9s ease-out forwards;
   }
-  .fx-overlay.flash-red {
-    background: radial-gradient(circle, rgba(255,50,50,0.85), rgba(140,0,0,0.65));
-    animation: flashFade 0.7s ease-out forwards;
+  .fx-overlay.flash-numa {
+    background: radial-gradient(circle, rgba(190,40,255,0.82), rgba(110,0,40,0.72));
+    animation: flashFade 0.72s ease-out forwards;
   }
   @keyframes flashFade {
     0% { opacity: 0.95; }
@@ -198,12 +211,12 @@
     100% { opacity: 0; }
   }
 
-  /* Flameout Blackout Banner */
+  /* Numa Blackout Banner */
   .freeze-curtain {
     position: absolute;
     inset: 0;
     z-index: 45;
-    background: rgba(3, 2, 6, 0.96);
+    background: rgba(8, 2, 14, 0.96);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -217,13 +230,13 @@
     pointer-events: auto;
   }
   .freeze-warning {
-    font-size: 32px;
+    font-size: 30px;
     font-weight: 900;
-    letter-spacing: 0.12em;
-    color: #ff2525;
-    text-shadow: 0 0 18px rgba(255, 37, 37, 0.9), 2px 0 #00e5ff, -2px 0 #ff2e88;
+    letter-spacing: 0.1em;
+    color: #ff3864;
+    text-shadow: 0 0 18px rgba(255, 56, 100, 0.9), 2px 0 #b43cff, -2px 0 #ff3d8a;
     opacity: 0;
-    transform: scale(1.4);
+    transform: scale(1.38);
     transition: opacity 0.12s, transform 0.15s;
     text-align: center;
     padding: 0 16px;
@@ -237,8 +250,8 @@
     margin-top: 8px;
     font-size: 13px;
     font-weight: 700;
-    color: #ff9c9c;
-    letter-spacing: 0.2em;
+    color: #e4a8ff;
+    letter-spacing: 0.18em;
     opacity: 0;
   }
   .freeze-curtain.show-text .freeze-sub {
@@ -252,21 +265,21 @@
     100% { transform: translate(1px, 2px); }
   }
 
-  /* Rush Cut-in Banner */
+  /* Rush & Karma Cut-in Banner */
   .cutin-banner {
     position: absolute;
     left: 0;
     right: 0;
-    top: 38%;
+    top: 37%;
     z-index: 42;
-    padding: 14px 10px;
+    padding: 13px 10px;
     text-align: center;
     font-weight: 900;
-    font-size: 26px;
-    letter-spacing: 0.08em;
+    font-size: 22px;
+    letter-spacing: 0.05em;
     color: #fff;
-    background: linear-gradient(90deg, transparent, rgba(255, 46, 136, 0.94) 18%, rgba(255, 208, 0, 0.96) 50%, rgba(0, 229, 255, 0.94) 82%, transparent);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    background: linear-gradient(90deg, transparent, rgba(255, 61, 138, 0.95) 16%, rgba(255, 212, 102, 0.97) 50%, rgba(76, 216, 255, 0.95) 84%, transparent);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
     border-top: 2px solid #fff;
     border-bottom: 2px solid #fff;
     pointer-events: none;
@@ -298,72 +311,72 @@
     justify-content: space-between;
     align-items: center;
     text-align: center;
-    padding: 12px 6px 8px;
+    padding: 8px 4px 6px;
   }
 
   .title-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: linear-gradient(90deg, rgba(255, 46, 136, 0.25), rgba(0, 229, 255, 0.25));
-    border: 1px solid rgba(255, 208, 0, 0.5);
-    color: var(--neon-gold);
+    background: linear-gradient(90deg, rgba(255, 61, 138, 0.28), rgba(255, 212, 102, 0.24));
+    border: 1px solid rgba(255, 212, 102, 0.62);
+    color: #ffe89e;
     font-size: 12px;
-    font-weight: 800;
-    padding: 5px 14px;
+    font-weight: 900;
+    padding: 5px 15px;
     border-radius: 999px;
     letter-spacing: 0.08em;
-    box-shadow: 0 0 18px rgba(255, 208, 0, 0.2);
+    box-shadow: 0 0 18px rgba(255, 61, 138, 0.25);
   }
 
   .title-hero {
-    margin: 14px 0 6px;
+    margin: 12px 0 6px;
   }
 
   .title-main {
     margin: 0;
-    font-size: 38px;
-    line-height: 1.12;
+    font-size: 32px;
+    line-height: 1.18;
     font-weight: 900;
     letter-spacing: -0.02em;
-    background: linear-gradient(180deg, #ffffff 0%, #fff1a8 45%, #ff9900 80%, #ff2e88 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #ffe9a8 44%, #ff9ecb 82%, #ff3d8a 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 4px 14px rgba(255, 46, 136, 0.45));
+    filter: drop-shadow(0 4px 14px rgba(255, 61, 138, 0.45));
   }
 
   .title-sub {
-    margin: 8px 0 0;
-    font-size: 14.5px;
+    margin: 7px 0 0;
+    font-size: 13.5px;
     font-weight: 800;
-    color: var(--neon-cyan);
-    text-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+    color: var(--champagne);
+    text-shadow: 0 0 12px rgba(255, 212, 102, 0.42);
   }
 
   .title-reality-copy {
     margin: 10px 0 0;
-    padding: 8px 11px;
-    border-radius: 11px;
-    background: rgba(255, 46, 136, 0.1);
-    border: 1px solid rgba(255, 208, 0, 0.34);
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: rgba(255, 61, 138, 0.11);
+    border: 1px solid rgba(255, 212, 102, 0.36);
     font-size: 11.5px;
     font-weight: 700;
-    line-height: 1.48;
-    color: #eef3ff;
+    line-height: 1.5;
+    color: #f9eef6;
     text-align: left;
   }
   .title-reality-copy strong {
-    color: var(--neon-gold);
+    color: var(--champagne);
   }
 
   .title-preview {
     width: 100%;
-    margin: 16px 0;
-    padding: 14px;
+    margin: 12px 0;
+    padding: 13px;
     border-radius: 16px;
-    background: rgba(9, 11, 20, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(12, 7, 19, 0.74);
+    border: 1px solid rgba(255, 212, 102, 0.16);
     box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
   }
 
@@ -371,22 +384,32 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 11px;
   }
 
   .preview-cell {
-    background: linear-gradient(180deg, #1f2744, #12172a);
-    border: 1px solid rgba(255, 208, 0, 0.45);
+    background: linear-gradient(180deg, #321d47, #190e26);
+    border: 1px solid rgba(255, 212, 102, 0.55);
     border-radius: 12px;
-    padding: 12px 4px;
-    font-size: 28px;
+    padding: 10px 4px;
+    font-size: 27px;
     font-weight: 900;
-    color: var(--neon-gold);
-    text-shadow: 0 0 14px rgba(255, 208, 0, 0.8);
+    color: var(--champagne);
+    text-shadow: 0 0 14px rgba(255, 212, 102, 0.8);
     animation: floatSymbol 2s ease-in-out infinite;
   }
-  .preview-cell:nth-child(2) { animation-delay: 0.2s; color: var(--neon-pink); border-color: rgba(255, 46, 136, 0.55); text-shadow: 0 0 14px rgba(255, 46, 136, 0.85); }
-  .preview-cell:nth-child(3) { animation-delay: 0.4s; color: var(--neon-cyan); border-color: rgba(0, 229, 255, 0.55); text-shadow: 0 0 14px rgba(0, 229, 255, 0.85); }
+  .preview-cell:nth-child(2) {
+    animation-delay: 0.2s;
+    color: var(--rose-pink);
+    border-color: rgba(255, 61, 138, 0.62);
+    text-shadow: 0 0 14px rgba(255, 61, 138, 0.85);
+  }
+  .preview-cell:nth-child(3) {
+    animation-delay: 0.4s;
+    color: var(--sky-cyan);
+    border-color: rgba(76, 216, 255, 0.55);
+    text-shadow: 0 0 14px rgba(76, 216, 255, 0.8);
+  }
 
   @keyframes floatSymbol {
     0%, 100% { transform: translateY(0); }
@@ -396,76 +419,76 @@
   .feature-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 7px;
     text-align: left;
   }
   .feature-item {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 10px;
-    padding: 8px 10px;
-    font-size: 11.5px;
+    padding: 8px 9px;
+    font-size: 11px;
     line-height: 1.4;
-    color: #d6dff7;
+    color: #e4d4ea;
   }
   .feature-item strong {
     display: block;
-    font-size: 12px;
+    font-size: 11.5px;
     margin-bottom: 2px;
   }
-  .c-gold { color: var(--neon-gold); }
-  .c-pink { color: var(--neon-pink); }
-  .c-cyan { color: var(--neon-cyan); }
-  .c-red { color: #ff5b5b; }
+  .c-gold { color: var(--champagne); }
+  .c-pink { color: var(--rose-soft); }
+  .c-cyan { color: var(--sky-cyan); }
+  .c-purple { color: #d396ff; }
 
   .best-record {
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--text-sub);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.06);
     padding: 6px 14px;
     border-radius: 999px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .best-record strong {
-    color: var(--neon-gold);
+    color: var(--champagne);
   }
 
   .sound-note {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
-    color: #ffe380;
-    background: rgba(255, 208, 0, 0.1);
-    border: 1px solid rgba(255, 208, 0, 0.3);
-    padding: 6px 14px;
+    color: #ffe9a3;
+    background: rgba(255, 212, 102, 0.11);
+    border: 1px solid rgba(255, 212, 102, 0.32);
+    padding: 5px 13px;
     border-radius: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .btn-primary {
     width: 100%;
     border: none;
     border-radius: 16px;
-    padding: 16px 20px;
-    font-size: 19px;
+    padding: 15px 18px;
+    font-size: 18px;
     font-weight: 900;
     letter-spacing: 0.04em;
     color: #fff;
     cursor: pointer;
-    background: linear-gradient(135deg, #ff2e88 0%, #ff6a00 55%, #ffd000 100%);
-    box-shadow: 0 8px 26px rgba(255, 46, 136, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #ff2e7e 0%, #ff6b9d 48%, #ffae34 100%);
+    box-shadow: 0 8px 26px rgba(255, 61, 138, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.42);
     transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
     position: relative;
     overflow: hidden;
   }
   .btn-primary:hover {
-    filter: brightness(1.08);
+    filter: brightness(1.07);
   }
   .btn-primary:active {
     transform: translateY(2px) scale(0.985);
-    box-shadow: 0 3px 12px rgba(255, 46, 136, 0.4);
+    box-shadow: 0 3px 12px rgba(255, 61, 138, 0.4);
   }
   .btn-primary::after {
     content: "";
@@ -484,92 +507,108 @@
   }
 
   .secret-hint {
-    margin-top: 10px;
+    margin-top: 8px;
     font-size: 11px;
     color: var(--text-sub);
   }
 
   /* ================= MAIN GAME SCREEN ================= */
   .game-screen {
-    gap: 10px;
+    gap: 9px;
   }
 
   .status-bar {
     display: grid;
-    grid-template-columns: 1fr 1.6fr;
+    grid-template-columns: 0.88fr 1.62fr;
     gap: 8px;
   }
 
   .stat-card {
-    background: rgba(9, 11, 20, 0.65);
+    background: rgba(12, 7, 19, 0.68);
     border: 1px solid var(--border-dim);
     border-radius: 13px;
     padding: 8px 10px;
+    min-width: 0;
   }
 
   .stat-top-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 4px;
     margin-bottom: 3px;
   }
 
   .stat-label {
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
     color: var(--text-sub);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
   }
 
-  .month-value {
-    font-size: 20px;
+  .age-value {
+    font-size: 22px;
     font-weight: 900;
     color: #fff;
     line-height: 1.1;
   }
-  .month-value span {
-    font-size: 12px;
+  .age-value span {
+    font-size: 11px;
     color: var(--text-sub);
     font-weight: 700;
   }
 
-  .subs-value {
-    font-size: 24px;
+  .partner-value {
+    font-size: 14.5px;
     font-weight: 900;
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-    background: linear-gradient(180deg, #ffffff 0%, #8bf3ff 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    transition: transform 0.18s ease;
+    line-height: 1.2;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: transform 0.18s ease, color 0.18s ease;
   }
-  .subs-value.bump {
-    transform: scale(1.08);
-    background: linear-gradient(180deg, #fff 0%, #ffd000 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
+  .partner-value.free {
+    color: #c7b8d4;
   }
-  .subs-value.drop {
-    background: linear-gradient(180deg, #ff9999 0%, #ff2525 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
+  .partner-value.high {
+    color: var(--champagne);
+    text-shadow: 0 0 10px rgba(255, 212, 102, 0.45);
+  }
+  .partner-value.numa {
+    color: #ff6688;
+  }
+  .partner-income {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--sky-cyan);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .partner-income.high {
+    color: #ffe285;
+  }
+  .partner-income.numa {
+    color: #ff7799;
   }
 
-  .subs-goal-bar {
+  .spec-goal-bar {
     width: 100%;
     height: 5px;
-    background: rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.1);
     border-radius: 999px;
     margin-top: 5px;
     overflow: hidden;
   }
-  .subs-goal-fill {
+  .spec-goal-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-gold));
+    background: linear-gradient(90deg, var(--rose-pink), var(--champagne), var(--mint-emerald));
     border-radius: 999px;
-    transition: width 0.45s cubic-bezier(.22, 1, .36, 1);
+    transition: width 0.42s cubic-bezier(.22, 1, .36, 1);
   }
 
   .sub-status-row {
@@ -578,87 +617,132 @@
     align-items: center;
   }
 
-  .favor-box {
+  .charm-box {
     flex: 1;
-    background: rgba(9, 11, 20, 0.65);
+    background: rgba(12, 7, 19, 0.68);
     border: 1px solid var(--border-dim);
     border-radius: 12px;
     padding: 7px 10px;
   }
-  .favor-head {
+  .charm-head {
     display: flex;
     justify-content: space-between;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 4px;
   }
-  .favor-track {
+  .charm-track {
     height: 7px;
     background: rgba(255, 255, 255, 0.1);
     border-radius: 999px;
     overflow: hidden;
   }
-  .favor-fill {
+  .charm-fill {
     height: 100%;
     width: 50%;
-    background: linear-gradient(90deg, #ff3b30, #ffd000, #00e676);
+    background: linear-gradient(90deg, #9d3bff, #ff3d8a, #ffd466);
     border-radius: 999px;
     transition: width 0.35s ease;
   }
 
   .state-badge {
-    min-width: 122px;
+    min-width: 126px;
     text-align: center;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 900;
-    padding: 10px 10px;
+    padding: 10px 9px;
     border-radius: 12px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.07);
-    color: #d8e2ff;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f0dff5;
     transition: all 0.25s ease;
   }
   .state-badge.rush {
-    background: linear-gradient(135deg, #ff2e88, #ffd000);
-    color: #190910;
+    background: linear-gradient(135deg, #ff3d8a, #ffd466);
+    color: #210715;
     border-color: #fff;
-    box-shadow: 0 0 18px rgba(255, 208, 0, 0.7);
+    box-shadow: 0 0 18px rgba(255, 212, 102, 0.72);
     animation: badgePulse 0.7s ease-in-out infinite alternate;
   }
-  .state-badge.flame {
-    background: linear-gradient(135deg, #680000, #ff1e1e);
+  .state-badge.numa {
+    background: linear-gradient(135deg, #4b0d6e, #c81048);
     color: #fff;
-    border-color: #ff8b8b;
-    box-shadow: 0 0 16px rgba(255, 30, 30, 0.75);
+    border-color: #e68aff;
+    box-shadow: 0 0 18px rgba(157, 59, 255, 0.75);
   }
   @keyframes badgePulse {
     from { transform: scale(1); }
     to { transform: scale(1.04); }
   }
 
+  /* Karma Indicator Strip */
+  .karma-bar {
+    display: none;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 10px;
+    background: rgba(12, 7, 19, 0.74);
+    border: 1px dashed rgba(255, 133, 183, 0.45);
+    font-size: 10.5px;
+  }
+  .karma-bar.visible {
+    display: flex;
+  }
+  .karma-bar-label {
+    font-weight: 800;
+    color: #f3b5ff;
+    margin-right: 2px;
+  }
+  .karma-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 10.5px;
+  }
+  .karma-chip.good {
+    background: rgba(30, 230, 154, 0.16);
+    border: 1px solid rgba(30, 230, 154, 0.5);
+    color: #93ffd5;
+  }
+  .karma-chip.bad {
+    background: rgba(255, 48, 79, 0.18);
+    border: 1px solid rgba(255, 90, 120, 0.55);
+    color: #ffa3b5;
+  }
+  .karma-chip.resolved {
+    opacity: 0.52;
+    text-decoration: line-through;
+    border-style: dotted;
+  }
+
   /* Slot Machine Frame */
   .slot-bezel {
     position: relative;
-    background: linear-gradient(180deg, #283152 0%, #111629 50%, #242b47 100%);
+    background: linear-gradient(180deg, #47285c 0%, #1c1029 50%, #3a204d 100%);
     border-radius: 18px;
     padding: 8px;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 212, 102, 0.3);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 235, 245, 0.25);
   }
   .slot-screen-wrap {
     position: relative;
     border-radius: 12px;
     overflow: hidden;
-    background: #070911;
-    border: 2px solid #04050a;
+    background: #0a0612;
+    border: 2px solid #06030a;
     box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.9);
   }
   #slotCanvas {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 420 / 188;
+    aspect-ratio: 420 / 184;
   }
 
   .reel-lamps {
@@ -671,18 +755,18 @@
   .reel-lamp {
     height: 6px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.12);
     transition: background 0.12s, box-shadow 0.12s;
   }
-  .reel-lamp.lit-cyan { background: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); }
-  .reel-lamp.lit-gold { background: var(--neon-gold); box-shadow: 0 0 12px var(--neon-gold); }
-  .reel-lamp.lit-pink { background: var(--neon-pink); box-shadow: 0 0 12px var(--neon-pink); }
-  .reel-lamp.lit-red { background: var(--neon-red); box-shadow: 0 0 12px var(--neon-red); }
-  .reel-lamp.lit-green { background: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); }
+  .reel-lamp.lit-cyan { background: var(--sky-cyan); box-shadow: 0 0 10px var(--sky-cyan); }
+  .reel-lamp.lit-gold { background: var(--champagne); box-shadow: 0 0 12px var(--champagne); }
+  .reel-lamp.lit-pink { background: var(--rose-pink); box-shadow: 0 0 12px var(--rose-pink); }
+  .reel-lamp.lit-purple { background: var(--numa-purple); box-shadow: 0 0 12px var(--numa-purple); }
+  .reel-lamp.lit-green { background: var(--mint-emerald); box-shadow: 0 0 10px var(--mint-emerald); }
 
   /* Event Result Card */
   .event-card {
-    background: rgba(9, 11, 20, 0.78);
+    background: rgba(12, 7, 19, 0.8);
     border: 2px solid rgba(255, 255, 255, 0.14);
     border-radius: 14px;
     padding: 10px 12px;
@@ -692,24 +776,34 @@
     justify-content: space-between;
     transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
   }
-  .event-card.tier-white { border-color: #aeb8d0; }
-  .event-card.tier-blue { border-color: #3bb4ff; box-shadow: 0 0 14px rgba(59, 180, 255, 0.25); }
-  .event-card.tier-green { border-color: #00e676; box-shadow: 0 0 16px rgba(0, 230, 118, 0.3); }
-  .event-card.tier-red { border-color: #ff3d5a; box-shadow: 0 0 20px rgba(255, 61, 90, 0.42); background: rgba(48, 12, 24, 0.85); }
+  .event-card.tier-white { border-color: #bfb5cf; }
+  .event-card.tier-blue { border-color: #4cd8ff; box-shadow: 0 0 14px rgba(76, 216, 255, 0.25); }
+  .event-card.tier-green { border-color: #1ee69a; box-shadow: 0 0 16px rgba(30, 230, 154, 0.3); }
+  .event-card.tier-red { border-color: #ff3d8a; box-shadow: 0 0 22px rgba(255, 61, 138, 0.45); background: rgba(62, 12, 38, 0.86); }
   .event-card.tier-gold {
-    border-color: #ffd000;
-    box-shadow: 0 0 24px rgba(255, 208, 0, 0.55);
-    background: linear-gradient(135deg, rgba(64, 44, 8, 0.9), rgba(48, 12, 36, 0.9));
+    border-color: #ffd466;
+    box-shadow: 0 0 24px rgba(255, 212, 102, 0.56);
+    background: linear-gradient(135deg, rgba(72, 46, 12, 0.92), rgba(58, 12, 42, 0.92));
   }
   .event-card.tier-rainbow {
     border-color: #fff;
-    box-shadow: 0 0 26px rgba(255, 46, 136, 0.65), 0 0 16px rgba(0, 229, 255, 0.55);
-    background: linear-gradient(135deg, rgba(72, 16, 56, 0.92), rgba(20, 48, 72, 0.92));
+    box-shadow: 0 0 26px rgba(255, 61, 138, 0.65), 0 0 16px rgba(255, 212, 102, 0.58);
+    background: linear-gradient(135deg, rgba(78, 16, 58, 0.94), rgba(32, 44, 78, 0.94));
   }
-  .event-card.tier-flame {
-    border-color: #ff2525;
-    box-shadow: 0 0 24px rgba(255, 37, 37, 0.6);
-    background: linear-gradient(135deg, rgba(58, 6, 12, 0.95), rgba(18, 4, 8, 0.95));
+  .event-card.tier-numa {
+    border-color: #b43cff;
+    box-shadow: 0 0 24px rgba(157, 59, 255, 0.65);
+    background: linear-gradient(135deg, rgba(56, 8, 64, 0.96), rgba(28, 4, 16, 0.96));
+  }
+  .event-card.tier-karma-good {
+    border-color: #1ee69a;
+    box-shadow: 0 0 26px rgba(30, 230, 154, 0.58), inset 0 0 18px rgba(255, 212, 102, 0.2);
+    background: linear-gradient(135deg, rgba(12, 54, 52, 0.94), rgba(44, 24, 62, 0.94));
+  }
+  .event-card.tier-karma-bad {
+    border-color: #ff304f;
+    box-shadow: 0 0 28px rgba(255, 48, 79, 0.65), inset 0 0 20px rgba(157, 59, 255, 0.25);
+    background: linear-gradient(135deg, rgba(68, 8, 28, 0.96), rgba(22, 4, 20, 0.96));
   }
 
   .event-head {
@@ -723,40 +817,41 @@
     font-weight: 900;
     padding: 2px 8px;
     border-radius: 6px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     background: rgba(255, 255, 255, 0.14);
     color: #fff;
   }
   .event-delta {
-    font-size: 16px;
+    font-size: 13.5px;
     font-weight: 900;
     font-variant-numeric: tabular-nums;
+    text-align: right;
   }
-  .delta-pos { color: var(--neon-green); }
-  .delta-big { color: var(--neon-gold); text-shadow: 0 0 10px rgba(255, 208, 0, 0.6); }
-  .delta-neg { color: #ff4d4d; text-shadow: 0 0 10px rgba(255, 50, 50, 0.5); }
+  .delta-pos { color: var(--mint-emerald); }
+  .delta-big { color: var(--champagne); text-shadow: 0 0 10px rgba(255, 212, 102, 0.6); }
+  .delta-neg { color: #ff5c7c; text-shadow: 0 0 10px rgba(255, 48, 79, 0.5); }
 
   .event-title {
     margin: 5px 0 3px;
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 900;
-    line-height: 1.25;
+    line-height: 1.28;
     color: #fff;
   }
   .event-desc {
     margin: 0;
-    font-size: 12px;
-    color: #c5d0ee;
-    line-height: 1.35;
+    font-size: 11.8px;
+    color: #dccce6;
+    line-height: 1.38;
   }
 
-  /* Live Chat Ticker */
+  /* Live Feed Ticker (Friends / SNS Reactions) */
   .chat-box {
-    background: rgba(6, 8, 16, 0.72);
+    background: rgba(9, 5, 16, 0.74);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
     padding: 7px 10px;
-    height: 64px;
+    height: 62px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -768,7 +863,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: #dce4ff;
+    color: #eedef6;
     animation: chatSlide 0.22s ease-out;
   }
   .chat-user {
@@ -784,20 +879,20 @@
   /* Spin Action Area */
   .action-area {
     margin-top: auto;
-    padding-top: 4px;
+    padding-top: 2px;
   }
   .btn-spin {
     width: 100%;
     border: none;
     border-radius: 16px;
     padding: 15px 16px;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 900;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     color: #fff;
     cursor: pointer;
-    background: linear-gradient(180deg, #ff4799 0%, #e01266 55%, #a80849 100%);
-    box-shadow: 0 6px 0 #6b042d, 0 10px 24px rgba(255, 46, 136, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    background: linear-gradient(180deg, #ff4d98 0%, #e11a6e 56%, #a60a4e 100%);
+    box-shadow: 0 6px 0 #66042f, 0 10px 24px rgba(255, 61, 138, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.35);
     transition: transform 0.07s ease, box-shadow 0.07s ease, filter 0.15s ease;
   }
   .btn-spin:hover:not(:disabled) {
@@ -805,7 +900,7 @@
   }
   .btn-spin:active:not(:disabled) {
     transform: translateY(4px);
-    box-shadow: 0 2px 0 #6b042d, 0 4px 12px rgba(255, 46, 136, 0.35);
+    box-shadow: 0 2px 0 #66042f, 0 4px 12px rgba(255, 61, 138, 0.35);
   }
   .btn-spin:disabled {
     opacity: 0.55;
@@ -813,63 +908,67 @@
     filter: grayscale(0.35);
   }
   .btn-spin.rush-btn {
-    background: linear-gradient(180deg, #ffe352 0%, #ff9900 58%, #d65a00 100%);
-    color: #1c0c00;
-    box-shadow: 0 6px 0 #7a2d00, 0 10px 26px rgba(255, 196, 0, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+    background: linear-gradient(180deg, #ffe76e 0%, #ff9d1c 58%, #d65a00 100%);
+    color: #210c00;
+    box-shadow: 0 6px 0 #7a2d00, 0 10px 26px rgba(255, 200, 30, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  }
+  .btn-spin.numa-btn {
+    background: linear-gradient(180deg, #b84cff 0%, #7d17c2 58%, #4b0978 100%);
+    box-shadow: 0 6px 0 #2d044a, 0 10px 24px rgba(157, 59, 255, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.3);
   }
   .btn-spin.final-btn {
-    background: linear-gradient(135deg, #00e5ff 0%, #7b2dff 50%, #ff2e88 100%);
-    box-shadow: 0 6px 0 #3f0e6e, 0 10px 28px rgba(123, 45, 255, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #ffd466 0%, #ff3d8a 52%, #8e3dff 100%);
+    box-shadow: 0 6px 0 #4a126e, 0 10px 28px rgba(255, 61, 138, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.45);
   }
   .spin-hint {
     text-align: center;
-    margin-top: 9px;
+    margin-top: 8px;
     font-size: 11px;
     color: var(--text-sub);
   }
 
   /* ================= RESULT SCREEN ================= */
   .result-screen {
-    gap: 8px;
+    gap: 10px;
     padding-top: 0;
   }
 
   .result-header {
     text-align: center;
-    line-height: 1.2;
+    line-height: 1.24;
   }
   .result-kicker {
     font-size: 11px;
     font-weight: 800;
-    color: var(--neon-cyan);
+    color: var(--rose-soft);
     letter-spacing: 0.06em;
   }
   .result-rank-title {
-    margin: 2px 0 0;
-    font-size: 19px;
+    margin: 3px 0 0;
+    font-size: 17.5px;
     font-weight: 900;
     color: #fff;
-    text-shadow: 0 0 12px rgba(255, 208, 0, 0.45);
+    text-shadow: 0 0 12px rgba(255, 212, 102, 0.45);
   }
   .result-percentile {
     display: inline-block;
-    margin-top: 4px;
-    padding: 2px 10px;
+    margin-top: 5px;
+    padding: 3px 11px;
     border-radius: 999px;
     font-size: 11.5px;
     font-weight: 800;
-    color: #ffe885;
-    background: rgba(255, 208, 0, 0.14);
-    border: 1px solid rgba(255, 208, 0, 0.42);
+    color: #ffe99c;
+    background: rgba(255, 212, 102, 0.14);
+    border: 1px solid rgba(255, 212, 102, 0.44);
   }
 
   .result-canvas-wrap {
     width: 100%;
-    border-radius: 12px;
+    border-radius: 13px;
     overflow: hidden;
-    border: 2px solid rgba(255, 208, 0, 0.55);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-    background: #f6f7f9;
+    border: 2px solid rgba(255, 212, 102, 0.58);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
+    background: #fcf8f5;
   }
   #resultCanvas {
     display: block;
@@ -878,82 +977,24 @@
     aspect-ratio: 640 / 820;
   }
 
-  /* Karma Indicator Strip */
-  .karma-bar {
-    display: none;
-    flex-wrap: wrap;
-    gap: 5px;
-    align-items: center;
-    padding: 5px 8px;
-    border-radius: 10px;
-    background: rgba(9, 11, 20, 0.72);
-    border: 1px dashed rgba(179, 71, 255, 0.45);
-    font-size: 10.5px;
-  }
-  .karma-bar.visible {
-    display: flex;
-  }
-  .karma-bar-label {
-    font-weight: 800;
-    color: #d0a6ff;
-    margin-right: 2px;
-  }
-  .karma-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    padding: 2px 7px;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: 10.5px;
-  }
-  .karma-chip.good {
-    background: rgba(0, 230, 118, 0.16);
-    border: 1px solid rgba(0, 230, 118, 0.5);
-    color: #88ffbf;
-  }
-  .karma-chip.bad {
-    background: rgba(255, 59, 48, 0.18);
-    border: 1px solid rgba(255, 59, 48, 0.55);
-    color: #ff9a94;
-  }
-  .karma-chip.resolved {
-    opacity: 0.55;
-    text-decoration: line-through;
-    border-style: dotted;
-  }
-
-  /* Event Card Karma Special Tiers */
-  .event-card.tier-karma-good {
-    border-color: #00e5ff;
-    box-shadow: 0 0 26px rgba(0, 229, 255, 0.55), inset 0 0 18px rgba(0, 230, 118, 0.2);
-    background: linear-gradient(135deg, rgba(10, 48, 60, 0.94), rgba(14, 54, 34, 0.94));
-  }
-  .event-card.tier-karma-bad {
-    border-color: #ff2525;
-    box-shadow: 0 0 28px rgba(255, 37, 37, 0.65), inset 0 0 20px rgba(180, 0, 40, 0.28);
-    background: linear-gradient(135deg, rgba(64, 8, 22, 0.96), rgba(20, 4, 12, 0.96));
-  }
-
   .result-actions {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    margin-top: 0;
+    gap: 7px;
   }
   .result-action-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px;
+    gap: 7px;
   }
   .result-actions .btn-primary {
     padding: 12px 16px;
-    font-size: 16.5px;
+    font-size: 16px;
     border-radius: 13px;
   }
 
   .btn-secondary {
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 12px;
     padding: 10px 8px;
     font-size: 13px;
@@ -964,88 +1005,184 @@
     transition: background 0.15s, transform 0.08s;
   }
   .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.17);
+    background: rgba(255, 255, 255, 0.18);
   }
   .btn-secondary:active {
     transform: scale(0.98);
   }
   .btn-x {
-    background: linear-gradient(135deg, #1b1f2a, #000000);
+    background: linear-gradient(135deg, #211e2b, #050408);
     border-color: rgba(255, 255, 255, 0.35);
   }
   .btn-save {
-    background: linear-gradient(135deg, #0077b6, #00b4d8);
-    border-color: rgba(144, 224, 239, 0.5);
+    background: linear-gradient(135deg, #b8296f, #e84b8a);
+    border-color: rgba(255, 185, 215, 0.5);
   }
 
-  /* 5ch (旧2ch) 風 ネット民の反応スレ */
-  .bbs-card {
-    margin-top: 4px;
-    background: #efefef;
-    color: #1c1c1c;
-    border: 1px solid #c5c5c5;
-    border-radius: 12px;
+  /* 恋のレントゲン・診断所見カード */
+  .xray-card {
+    background: linear-gradient(180deg, #161c2e 0%, #0f1322 100%);
+    border: 1.5px solid rgba(76, 216, 255, 0.45);
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42), inset 0 0 24px rgba(76, 216, 255, 0.07);
   }
-  .bbs-head {
-    background: #d9dce2;
-    border-bottom: 1px solid #bdbdbd;
-    padding: 7px 10px;
+  .xray-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: linear-gradient(90deg, rgba(76, 216, 255, 0.18), rgba(255, 61, 138, 0.16));
+    border-bottom: 1px solid rgba(76, 216, 255, 0.25);
   }
-  .bbs-board {
-    font-size: 10px;
-    font-weight: 700;
-    color: #555;
-    margin-bottom: 2px;
-  }
-  .bbs-title {
+  .xray-title {
     margin: 0;
     font-size: 13px;
     font-weight: 900;
-    color: #b80000;
-    line-height: 1.3;
+    color: #9ceeff;
+    letter-spacing: 0.04em;
   }
-  .bbs-list {
-    padding: 8px 10px;
+  .xray-code {
+    font-size: 10px;
+    font-weight: 800;
+    color: #ffd466;
+    background: rgba(255, 212, 102, 0.14);
+    border: 1px solid rgba(255, 212, 102, 0.38);
+    border-radius: 6px;
+    padding: 2px 7px;
+  }
+  .xray-body {
+    padding: 11px 13px;
+    font-size: 12.8px;
+    line-height: 1.62;
+    color: #edf4ff;
+    font-weight: 600;
+  }
+  .xray-body strong {
+    color: #ffd466;
+  }
+
+  /* 世間のリアルな声（SNSタイムライン風3件） */
+  .sns-card {
+    background: #171222;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
+  }
+  .sns-head {
+    padding: 9px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sns-head-title {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #ffd9ec;
+    letter-spacing: 0.03em;
+  }
+  .sns-head-sub {
+    font-size: 10.5px;
+    color: var(--text-sub);
+    font-weight: 700;
+  }
+  .sns-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
   }
-  .bbs-post {
-    border-bottom: 1px dashed #d4d4d4;
-    padding-bottom: 7px;
+  .sns-post {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   }
-  .bbs-post:last-child {
+  .sns-post:last-child {
     border-bottom: none;
-    padding-bottom: 0;
   }
-  .bbs-meta {
-    font-size: 10.5px;
-    color: #555;
-    line-height: 1.3;
+  .sns-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 900;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+  }
+  .sns-content {
+    flex: 1;
+    min-width: 0;
+  }
+  .sns-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
     margin-bottom: 3px;
-    word-break: break-all;
   }
-  .bbs-num {
-    font-weight: 800;
-    color: #222;
+  .sns-name {
+    font-size: 12px;
+    font-weight: 900;
+    color: #fff;
   }
-  .bbs-name {
-    font-weight: 800;
-    color: #008000;
+  .sns-handle {
+    font-size: 10.5px;
+    color: #9e8cb0;
   }
-  .bbs-body {
+  .sns-text {
     font-size: 12.5px;
-    line-height: 1.45;
-    color: #111;
-    font-weight: 500;
-    padding-left: 6px;
+    line-height: 1.5;
+    color: #f3e9f9;
+    margin: 0 0 5px;
   }
-  .bbs-anchor {
-    color: #0000cc;
-    text-decoration: underline;
-    margin-right: 4px;
+  .sns-stats {
+    display: flex;
+    gap: 14px;
+    font-size: 10.5px;
+    color: #9e8cb0;
+    font-weight: 700;
+  }
+
+  /* フッター誘導CTA（恋のレントゲン精密診断） */
+  .cta-box {
+    margin-top: 2px;
+    padding: 12px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255, 61, 138, 0.16), rgba(76, 216, 255, 0.12));
+    border: 1.5px solid rgba(255, 133, 183, 0.48);
+    text-align: center;
+  }
+  .cta-lead {
+    margin: 0 0 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #ffe2f0;
+  }
+  .btn-cta-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 900;
+    line-height: 1.35;
+    color: #1c0713;
+    background: linear-gradient(135deg, #ffe77a 0%, #ffb347 50%, #ff79b0 100%);
+    box-shadow: 0 6px 20px rgba(255, 133, 183, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transition: transform 0.1s ease, filter 0.15s ease;
+  }
+  .btn-cta-link:hover {
+    filter: brightness(1.06);
+  }
+  .btn-cta-link:active {
+    transform: scale(0.985);
   }
 
   .toast {
@@ -1053,9 +1190,9 @@
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
-    background: rgba(15, 23, 42, 0.95);
+    background: rgba(24, 12, 36, 0.96);
     color: #fff;
-    border: 1px solid var(--neon-cyan);
+    border: 1px solid var(--champagne);
     padding: 8px 16px;
     border-radius: 999px;
     font-size: 12.5px;
@@ -1077,12 +1214,12 @@
 <div class="app-shell" id="appShell">
   <!-- Visual FX Overlays -->
   <div class="fx-overlay" id="fxOverlay"></div>
-  <div class="cutin-banner" id="cutinBanner">バズりRUSH突入!!</div>
+  <div class="cutin-banner" id="cutinBanner">モテ期RUSH突入!!</div>
   <div class="freeze-curtain" id="freezeCurtain">
-    <div class="freeze-warning" id="freezeWarning">⚠ 炎上フリーズ ⚠</div>
-    <div class="freeze-sub" id="freezeSub">EMERGENCY CANCEL ALERT</div>
+    <div class="freeze-warning" id="freezeWarning">⚠ 沼落ちフリーズ ⚠</div>
+    <div class="freeze-sub" id="freezeSub">NUMA TRAP DETECTED</div>
   </div>
-  <div class="toast" id="toast">画像を保存しました！</div>
+  <div class="toast" id="toast">結果カードを保存しました！</div>
 
   <!-- Top Arcade LED Strip -->
   <div class="led-bar">
@@ -1096,6 +1233,7 @@
       <div class="led-dot"></div>
     </div>
     <div class="top-controls">
+      <span class="brand-chip">恋のレントゲン</span>
       <button class="mini-pill" id="btnMute" type="button" aria-label="音声切替">🔊 音声 ON</button>
     </div>
   </div>
@@ -1103,46 +1241,46 @@
   <!-- ================= TITLE SCREEN ================= -->
   <section class="screen title-screen active" id="screenTitle">
     <div>
-      <div class="title-badge">🎰 12ヶ月成り上がり配信スロット</div>
+      <div class="title-badge">🩺 恋のレントゲン 特別企画</div>
       <div class="title-hero">
-        <h1 class="title-main">登録者100万人<br>スロット</h1>
-        <p class="title-sub">〜底辺から12ヶ月で成り上がれ〜</p>
+        <h1 class="title-main">ハイスペ婚・<br>沼男回避スロット</h1>
+        <p class="title-sub">〜20歳から12年間の婚活サバイバル〜</p>
         <p class="title-reality-copy">
-          国内の登録者100万人超えは<strong>わずか約500チャンネル（上位0.1%の壁）</strong>。7割が100人未満で消える修羅の道を12ヶ月で駆け上がれ！
+          日本の20〜30代未婚男性のうち、<strong>年収1,000万円超えはわずか約1%未満</strong>。数々の『沼男トラップ』をすり抜け、31歳までに理想のハイスペ婚を掴み取れ！
         </p>
       </div>
     </div>
 
     <div class="title-preview">
       <div class="preview-reels">
+        <div class="preview-cell">💍</div>
         <div class="preview-cell">7</div>
-        <div class="preview-cell">7</div>
-        <div class="preview-cell">7</div>
+        <div class="preview-cell">🥂</div>
       </div>
       <div class="feature-list">
         <div class="feature-item">
-          <strong class="c-gold">⚡ バズりRUSH＆裏設定</strong>
-          確変1.5〜2.5倍爆増！秘密の設定1〜6を抽選
+          <strong class="c-gold">✨ モテ期RUSH＆裏設定</strong>
+          3T確変で相手年収が爆上がり！裏で恋愛偏差値(設定1〜6)抽選
         </div>
         <div class="feature-item">
-          <strong class="c-red">👆 親指1本・45秒周回</strong>
-          中断ゼロ！12回連打だけでサクッと完結
+          <strong class="c-pink">👆 親指1本・12回連打</strong>
+          20歳〜31歳を1年刻み！中断ゼロの超高速サバイバル
         </div>
         <div class="feature-item">
-          <strong class="c-pink">🔮 伏線回収カルマ</strong>
-          前半の神対応や過激発言が後半に自動で刺さる！
+          <strong class="c-purple">🔮 自動伏線回収カルマ</strong>
+          20代前半の振る舞いが27〜31歳に自動で刺さる！
         </div>
         <div class="feature-item">
-          <strong class="c-cyan">📰 Wikipedia＆5chスレ</strong>
-          縦長スクープ画像＆ネット民の反応スレを自動生成！
+          <strong class="c-cyan">🩺 診断所見＆スクープ画像</strong>
+          婚姻届風リザルトカード＆辛口恋愛心理コメントを自動生成！
         </div>
       </div>
     </div>
 
     <div style="width: 100%;">
-      <div class="best-record" id="bestRecord">最高記録: <strong>まだ記録なし</strong></div>
-      <div class="sound-note">🔊 音声ONでプレイ推奨（パチスロ風シンセサウンド搭載）</div>
-      <button class="btn-primary" id="btnStart" type="button">🎬 配信を始める（スタート）</button>
+      <div class="best-record" id="bestRecord">最高記録: <strong>まだ記録なし（目標：Sランク玉の輿婚）</strong></div>
+      <div class="sound-note">🔊 音声ON推奨（パチスロ風ファンファーレ＆沼フリーズ音搭載）</div>
+      <button class="btn-primary" id="btnStart" type="button">💍 20歳から婚活スタート！</button>
       <div class="secret-hint">Spaceキーでも操作可能 ／ 1プレイ約45秒でサクサク周回！</div>
     </div>
   </section>
@@ -1153,32 +1291,33 @@
     <div class="status-bar">
       <div class="stat-card">
         <div class="stat-top-row">
-          <span class="stat-label">配信歴</span>
-          <span class="stat-label" id="seasonTag">SEASON 1</span>
+          <span class="stat-label">現在の年齢</span>
+          <span class="stat-label" id="seasonTag">挑戦 #1</span>
         </div>
-        <div class="month-value" id="monthDisplay">1<span> / 12ヶ月目</span></div>
+        <div class="age-value" id="ageDisplay">20歳<span> (1/12)</span></div>
       </div>
       <div class="stat-card">
         <div class="stat-top-row">
-          <span class="stat-label">チャンネル登録者数</span>
-          <span class="stat-label" id="goalPercent">目標まで 0.0%</span>
+          <span class="stat-label">現在の交際ステータス</span>
+          <span class="stat-label" id="partnerStateTag">フリー</span>
         </div>
-        <div class="subs-value" id="subsDisplay">0人</div>
-        <div class="subs-goal-bar">
-          <div class="subs-goal-fill" id="subsGoalFill"></div>
+        <div class="partner-value free" id="partnerDisplay">フリー（恋人なし）</div>
+        <div class="partner-income" id="partnerIncomeDisplay">まずは素敵な出会いを掴もう</div>
+        <div class="spec-goal-bar">
+          <div class="spec-goal-fill" id="specGoalFill"></div>
         </div>
       </div>
     </div>
 
-    <!-- Favorability & State Badge -->
+    <!-- Charm & State Badge -->
     <div class="sub-status-row">
-      <div class="favor-box">
-        <div class="favor-head">
-          <span style="color: var(--text-sub);">リスナー好感度</span>
-          <span id="favorDisplay">50%</span>
+      <div class="charm-box">
+        <div class="charm-head">
+          <span style="color: var(--text-sub);">魅力度</span>
+          <span id="charmDisplay">50%</span>
         </div>
-        <div class="favor-track">
-          <div class="favor-fill" id="favorFill"></div>
+        <div class="charm-track">
+          <div class="charm-fill" id="charmFill"></div>
         </div>
       </div>
       <div class="state-badge" id="stateBadge">通常</div>
@@ -1190,7 +1329,7 @@
     <!-- Center Slot Reels -->
     <div class="slot-bezel">
       <div class="slot-screen-wrap">
-        <canvas id="slotCanvas" width="420" height="188"></canvas>
+        <canvas id="slotCanvas" width="420" height="184"></canvas>
       </div>
       <div class="reel-lamps">
         <div class="reel-lamp" id="lamp0"></div>
@@ -1202,32 +1341,32 @@
     <!-- Event Outcome Card -->
     <div class="event-card" id="eventCard">
       <div class="event-head">
-        <span class="event-tag" id="eventTag">配信待機中</span>
+        <span class="event-tag" id="eventTag">20歳・婚活スタート</span>
         <span class="event-delta" id="eventDelta"></span>
       </div>
-      <div class="event-title" id="eventTitle">底辺チャンネル開設！最初の配信を回そう</div>
-      <p class="event-desc" id="eventDesc">ボタンを押すかSpaceキーでリール回転！12ヶ月で100万人を目指せ！</p>
+      <div class="event-title" id="eventTitle">成人式を終えて恋のサバイバル開幕！</div>
+      <p class="event-desc" id="eventDesc">ボタン連打（またはSpaceキー）で1年ずつ進行！裏で恋愛偏差値（設定1〜6）を極秘抽選済み…！</p>
     </div>
 
-    <!-- Mini Live Chat -->
+    <!-- Live Reaction Feed -->
     <div class="chat-box" id="chatBox">
-      <div class="chat-line"><span class="chat-user" style="color:#00e5ff;">運営BOT</span> 配信枠を作成しました。健闘を祈ります！</div>
-      <div class="chat-line"><span class="chat-user" style="color:#ffd000;">通りすがり</span> お、新人配信者かな？待機！</div>
+      <div class="chat-line"><span class="chat-user" style="color:#ff85b7;">親友ミカ</span> 20歳おめでとう！絶対いい男見つけよ〜！</div>
+      <div class="chat-line"><span class="chat-user" style="color:#ffd466;">恋のレントゲン</span> 20〜24歳の行動は後半に伏線回収されます…</div>
     </div>
 
     <!-- Spin Button -->
     <div class="action-area">
-      <button class="btn-spin" id="btnSpin" type="button">🎰 配信スタート！（1ヶ月目）</button>
-      <div class="spin-hint" id="spinHint">Spaceキーまたはボタンタップで高速回転</div>
+      <button class="btn-spin" id="btnSpin" type="button">💍 20歳を回す！（1 / 12年）</button>
+      <div class="spin-hint" id="spinHint">親指1本で連打OK！Spaceキーでも高速回転</div>
     </div>
   </section>
 
   <!-- ================= RESULT SCREEN ================= -->
   <section class="screen result-screen" id="screenResult">
     <div class="result-header">
-      <div class="result-kicker" id="resultKicker">12ヶ月間の配信活動が終了！</div>
-      <h2 class="result-rank-title" id="resultRankTitle">伝説のトップ配信者</h2>
-      <div class="result-percentile" id="resultPercentile">金の盾・国内約500人の怪物</div>
+      <div class="result-kicker" id="resultKicker">🩺 31歳・12年間の婚活サバイバル終了！</div>
+      <h2 class="result-rank-title" id="resultRankTitle">【S】年収3,000万・外資系エリートと玉の輿婚</h2>
+      <div class="result-percentile" id="resultPercentile">👑 国内上位0.5%の奇跡</div>
     </div>
 
     <div class="result-canvas-wrap">
@@ -1236,19 +1375,36 @@
 
     <div class="result-actions">
       <div class="result-action-row">
-        <button class="btn-secondary btn-save" id="btnSaveImg" type="button">💾 画像を保存</button>
+        <button class="btn-secondary btn-save" id="btnSaveImg" type="button">💾 カードを保存</button>
         <button class="btn-secondary btn-x" id="btnPostX" type="button">𝕏 で結果をポスト</button>
       </div>
-      <button class="btn-primary" id="btnRetry" type="button">🔄 もう一度転生する</button>
+      <button class="btn-primary" id="btnRetry" type="button">🔄 もう一度20歳からやり直す</button>
     </div>
 
-    <!-- 5ch (旧2ch) 風 ネット民の反応スレ -->
-    <div class="bbs-card" id="bbsCard">
-      <div class="bbs-head">
-        <div class="bbs-board">5ちゃんねる風・配信実況板（自動生成スレ）</div>
-        <h3 class="bbs-title" id="bbsTitle">【速報】新人配信者の12ヶ月を語るスレ ★1</h3>
+    <!-- 恋のレントゲン・診断所見 -->
+    <div class="xray-card">
+      <div class="xray-head">
+        <h3 class="xray-title">🩺 【恋のレントゲン・診断所見】</h3>
+        <span class="xray-code" id="xrayCode">CASE #01</span>
       </div>
-      <div class="bbs-list" id="bbsList"></div>
+      <div class="xray-body" id="xrayBody"></div>
+    </div>
+
+    <!-- 世間のリアルな声（SNSタイムライン風3件） -->
+    <div class="sns-card">
+      <div class="sns-head">
+        <h3 class="sns-head-title">💬 世間のリアルな声</h3>
+        <span class="sns-head-sub">SNSタイムラインの反応</span>
+      </div>
+      <div class="sns-list" id="snsList"></div>
+    </div>
+
+    <!-- フッター導線 -->
+    <div class="cta-box">
+      <p class="cta-lead">恋のレントゲン 公式精密診断</p>
+      <a class="btn-cta-link" href="https://lit.link/koirentgen" target="_blank" rel="noopener noreferrer">
+        ▶ あなたの本当の『沼りやすさ・恋愛傾向』を精密診断する（無料）
+      </a>
     </div>
   </section>
 </div>
@@ -1291,7 +1447,7 @@
         if (!AudioCtx) return;
         this.ctx = new AudioCtx();
         this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.value = this.muted ? 0 : 0.36;
+        this.masterGain.gain.value = this.muted ? 0 : 0.34;
         this.masterGain.connect(this.ctx.destination);
         this.noiseBuffer = this._createNoiseBuffer();
       }
@@ -1313,7 +1469,7 @@
     setMuted(muted) {
       this.muted = muted;
       if (this.masterGain && this.ctx) {
-        this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.36, this.ctx.currentTime, 0.02);
+        this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.34, this.ctx.currentTime, 0.02);
       }
     }
 
@@ -1322,7 +1478,7 @@
       return this.muted;
     }
 
-    _tone(freq, type, startOffset, duration, vol = 0.25, slideTo = null) {
+    _tone(freq, type, startOffset, duration, vol = 0.24, slideTo = null) {
       if (!this.ctx || this.muted) return;
       const now = this.ctx.currentTime + startOffset;
       const osc = this.ctx.createOscillator();
@@ -1341,7 +1497,7 @@
       osc.stop(now + duration + 0.02);
     }
 
-    _noise(startOffset, duration, vol = 0.25, filterFreq = 1000, filterType = 'lowpass') {
+    _noise(startOffset, duration, vol = 0.24, filterFreq = 1000, filterType = 'lowpass') {
       if (!this.ctx || !this.noiseBuffer || this.muted) return;
       const now = this.ctx.currentTime + startOffset;
       const src = this.ctx.createBufferSource();
@@ -1362,36 +1518,36 @@
     playStart() {
       const notes = [523.25, 659.25, 783.99, 1046.5];
       notes.forEach((f, i) => {
-        this._tone(f, 'triangle', i * 0.055, 0.22, 0.28);
+        this._tone(f, 'triangle', i * 0.055, 0.24, 0.26);
         this._tone(f * 2, 'sine', i * 0.055, 0.16, 0.1);
       });
     }
 
     playLeverOn(isRush) {
       if (isRush) {
-        this._tone(260, 'sawtooth', 0, 0.14, 0.24, 980);
-        this._tone(520, 'square', 0.04, 0.12, 0.16, 1320);
-        this._noise(0, 0.06, 0.15, 2400, 'highpass');
+        this._tone(280, 'sawtooth', 0, 0.14, 0.22, 1040);
+        this._tone(560, 'square', 0.04, 0.12, 0.15, 1400);
+        this._noise(0, 0.06, 0.14, 2400, 'highpass');
       } else {
-        this._tone(180, 'triangle', 0, 0.09, 0.25, 420);
-        this._noise(0, 0.045, 0.14, 1800, 'bandpass');
+        this._tone(190, 'triangle', 0, 0.09, 0.24, 460);
+        this._noise(0, 0.045, 0.13, 1800, 'bandpass');
       }
     }
 
     startReelLoop(isRush) {
       this.stopReelLoop();
       this.spinStep = 0;
-      const intervalMs = isRush ? 58 : 72;
-      const rushScale = [523.25, 659.25, 783.99, 1046.5];
+      const intervalMs = isRush ? 56 : 70;
+      const rushScale = [587.33, 739.99, 880.0, 1174.66];
       this.spinTimer = setInterval(() => {
         if (!this.ctx || this.muted) return;
         if (isRush) {
           const f = rushScale[this.spinStep % rushScale.length];
-          this._tone(f, 'square', 0, 0.04, 0.075);
-          this._noise(0, 0.02, 0.04, 3200, 'highpass');
+          this._tone(f, 'square', 0, 0.04, 0.07);
+          this._noise(0, 0.02, 0.035, 3400, 'highpass');
         } else {
-          const f = this.spinStep % 2 === 0 ? 220 : 275;
-          this._tone(f, 'triangle', 0, 0.032, 0.07, f * 0.75);
+          const f = this.spinStep % 2 === 0 ? 240 : 300;
+          this._tone(f, 'triangle', 0, 0.032, 0.068, f * 0.78);
         }
         this.spinStep++;
       }, intervalMs);
@@ -1404,119 +1560,101 @@
       }
     }
 
-    // タッ・タッ・タン！
     playReelStop(reelIdx, isChanceTenpai = false, isRush = false) {
-      const pitches = isRush ? [660, 820, 1120] : [520, 640, 880];
-      const base = pitches[reelIdx] || 640;
+      const pitches = isRush ? [680, 860, 1180] : [540, 680, 920];
+      const base = pitches[reelIdx] || 660;
       const dur = reelIdx === 2 ? 0.14 : 0.075;
-      this._tone(base, 'square', 0, dur, 0.24, base * 0.62);
-      this._tone(base * 0.5, 'triangle', 0, dur, 0.2, base * 0.35);
-      this._noise(0, 0.035, 0.16, 2200, 'bandpass');
+      this._tone(base, 'square', 0, dur, 0.22, base * 0.62);
+      this._tone(base * 0.5, 'triangle', 0, dur, 0.19, base * 0.35);
+      this._noise(0, 0.035, 0.15, 2200, 'bandpass');
 
       if (reelIdx === 1 && isChanceTenpai) {
         this.playChanceChime();
       }
     }
 
-    // チャンス目の高い電子音（テンパイ音）
     playChanceChime() {
       const arp = [1318.5, 1567.98, 2093.0, 2637.02];
       arp.forEach((f, i) => {
-        this._tone(f, 'sine', 0.04 + i * 0.042, 0.18, 0.2);
-        this._tone(f * 0.5, 'square', 0.04 + i * 0.042, 0.1, 0.08);
+        this._tone(f, 'sine', 0.04 + i * 0.04, 0.18, 0.19);
+        this._tone(f * 0.5, 'square', 0.04 + i * 0.04, 0.1, 0.07);
       });
     }
 
     playNormalWin(isBlue) {
       if (isBlue) {
         this._tone(587.33, 'triangle', 0.02, 0.12, 0.2);
-        this._tone(783.99, 'triangle', 0.1, 0.18, 0.22);
+        this._tone(783.99, 'triangle', 0.1, 0.18, 0.21);
       } else {
-        this._tone(440, 'sine', 0.02, 0.1, 0.15);
-        this._tone(523.25, 'sine', 0.09, 0.12, 0.15);
+        this._tone(440, 'sine', 0.02, 0.1, 0.14);
+        this._tone(523.25, 'sine', 0.09, 0.12, 0.14);
       }
     }
 
-    playPetitBuzz(isRed) {
+    playDestinyMeet(isRed) {
       if (isRed) {
         const seq = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
         seq.forEach((f, i) => {
-          this._tone(f, 'sawtooth', i * 0.055, 0.24, 0.18);
+          this._tone(f, 'sawtooth', i * 0.055, 0.24, 0.16);
           this._tone(f * 1.5, 'sine', i * 0.055 + 0.02, 0.18, 0.12);
         });
-        this._tone(261.63, 'square', 0, 0.42, 0.16);
+        this._tone(261.63, 'square', 0, 0.42, 0.15);
       } else {
         const seq = [523.25, 659.25, 783.99, 1046.5];
         seq.forEach((f, i) => {
-          this._tone(f, 'triangle', i * 0.06, 0.2, 0.22);
+          this._tone(f, 'triangle', i * 0.06, 0.22, 0.21);
         });
       }
     }
 
-    // パチスロ風バズりRUSHファンファーレ
+    // モテ期RUSHファンファーレ（華やかウエディング×パチスロ風）
     playRushFanfare() {
       const melody = [
-        { f: 523.25, t: 0.00, d: 0.10 },
-        { f: 659.25, t: 0.09, d: 0.10 },
-        { f: 783.99, t: 0.18, d: 0.10 },
-        { f: 1046.5, t: 0.27, d: 0.16 },
-        { f: 987.77, t: 0.42, d: 0.10 },
-        { f: 1046.5, t: 0.51, d: 0.12 },
-        { f: 1318.5, t: 0.62, d: 0.22 },
-        { f: 1567.98, t: 0.80, d: 0.48 },
-        { f: 2093.0, t: 0.92, d: 0.45 }
+        { f: 587.33, t: 0.00, d: 0.10 },
+        { f: 739.99, t: 0.09, d: 0.10 },
+        { f: 880.00, t: 0.18, d: 0.10 },
+        { f: 1174.66, t: 0.27, d: 0.17 },
+        { f: 1108.73, t: 0.43, d: 0.10 },
+        { f: 1174.66, t: 0.52, d: 0.12 },
+        { f: 1479.98, t: 0.63, d: 0.22 },
+        { f: 1760.00, t: 0.81, d: 0.48 },
+        { f: 2349.32, t: 0.92, d: 0.44 }
       ];
       melody.forEach(n => {
-        this._tone(n.f, 'sawtooth', n.t, n.d, 0.18);
-        this._tone(n.f, 'square', n.t, n.d * 0.85, 0.11);
+        this._tone(n.f, 'sawtooth', n.t, n.d, 0.16);
+        this._tone(n.f, 'triangle', n.t, n.d * 0.9, 0.14);
       });
-      // Bassline
-      [130.81, 164.81, 196.0, 261.63].forEach((b, i) => {
-        this._tone(b, 'sawtooth', i * 0.24, 0.26, 0.18);
+      [146.83, 185.0, 220.0, 293.66].forEach((b, i) => {
+        this._tone(b, 'sawtooth', i * 0.24, 0.26, 0.16);
       });
-      // Glitter arpeggio
       for (let i = 0; i < 8; i++) {
-        this._tone(1800 + i * 240, 'sine', 0.25 + i * 0.06, 0.14, 0.09);
+        this._tone(1900 + i * 240, 'sine', 0.24 + i * 0.06, 0.14, 0.09);
       }
-      this._noise(0.0, 0.12, 0.16, 4000, 'highpass');
-      this._noise(0.8, 0.25, 0.14, 3500, 'highpass');
+      this._noise(0.0, 0.12, 0.15, 4200, 'highpass');
+      this._noise(0.8, 0.24, 0.13, 3600, 'highpass');
     }
 
-    playRushTurnWin(mult) {
-      const base = 600 + (mult - 1.5) * 320;
+    playRushTurnWin(stepBonus) {
+      const base = 620 + stepBonus * 60;
       [1, 1.25, 1.5, 2].forEach((r, i) => {
-        this._tone(base * r, 'sawtooth', i * 0.05, 0.22, 0.17);
+        this._tone(base * r, 'sawtooth', i * 0.05, 0.22, 0.15);
         this._tone(base * r * 1.5, 'sine', i * 0.05, 0.18, 0.1);
       });
     }
 
-    // 炎上フリーズ：重低音ノイズ＆不協和音＆逆回転グリッチ
-    playFlameFreezeImpact() {
-      // Heavy sub-bass noise rumble
-      this._noise(0, 1.15, 0.48, 260, 'lowpass');
-      this._noise(0.05, 0.6, 0.26, 950, 'bandpass');
-      // Dissonant tritone + minor 2nd cluster
-      const dissonant = [110, 116.54, 155.56, 233.08, 311.13, 329.63];
+    // 沼落ちフリーズ：重低音ノイズ＆不協和音＆逆回転グリッチ
+    playNumaFreezeImpact() {
+      this._noise(0, 1.15, 0.46, 250, 'lowpass');
+      this._noise(0.05, 0.62, 0.25, 920, 'bandpass');
+      const dissonant = [103.83, 110.0, 146.83, 220.0, 293.66, 311.13];
       dissonant.forEach((f, idx) => {
-        this._tone(f, 'sawtooth', 0.02, 0.95, 0.15, f * (idx % 2 === 0 ? 0.72 : 0.85));
+        this._tone(f, 'sawtooth', 0.02, 0.96, 0.145, f * (idx % 2 === 0 ? 0.7 : 0.84));
       });
-      // Reverse reel descending glitch ticks
       for (let i = 0; i < 9; i++) {
-        this._tone(740 - i * 62, 'square', 0.12 + i * 0.075, 0.055, 0.12, 160);
+        this._tone(720 - i * 62, 'square', 0.12 + i * 0.075, 0.055, 0.115, 150);
       }
     }
 
-    playResultReveal(isHighRank) {
-      if (isHighRank) {
-        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-        notes.forEach((f, i) => this._tone(f, 'triangle', i * 0.07, 0.45, 0.22));
-      } else {
-        const notes = [392.0, 369.99, 349.23, 293.66];
-        notes.forEach((f, i) => this._tone(f, 'triangle', i * 0.12, 0.32, 0.2, f * 0.96));
-      }
-    }
-
-    // 伏線回収（善カルマ爆発）
     playKarmaGood() {
       const arp = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0];
       arp.forEach((f, i) => {
@@ -1525,12 +1663,21 @@
       });
     }
 
-    // 伏線回収（悪カルマ炸裂）
     playKarmaBad() {
-      this._noise(0, 0.75, 0.35, 340, 'lowpass');
-      [220, 207.65, 155.56, 110].forEach((f, i) => {
-        this._tone(f, 'sawtooth', i * 0.07, 0.65, 0.18, f * 0.78);
+      this._noise(0, 0.78, 0.34, 320, 'lowpass');
+      [220, 207.65, 155.56, 103.83].forEach((f, i) => {
+        this._tone(f, 'sawtooth', i * 0.07, 0.65, 0.175, f * 0.76);
       });
+    }
+
+    playResultReveal(isHappy) {
+      if (isHappy) {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((f, i) => this._tone(f, 'triangle', i * 0.07, 0.45, 0.22));
+      } else {
+        const notes = [392.0, 369.99, 349.23, 293.66];
+        notes.forEach((f, i) => this._tone(f, 'triangle', i * 0.12, 0.32, 0.19, f * 0.96));
+      }
     }
   }
 
@@ -1538,13 +1685,13 @@
      SLOT SYMBOLS & CANVAS REEL RENDERER
      ========================================================= */
   const SYMBOLS = [
-    { id: 'SEVEN', label: '777', sub: 'RUSH', bg1: '#ff2e88', bg2: '#ffd000', fg: '#ffffff', stroke: '#7a0034', icon: '7' },
-    { id: 'CROWN', label: '神回', sub: '超バズ', bg1: '#ff3b5c', bg2: '#a80028', fg: '#fff5b8', stroke: '#4d0010', icon: '👑' },
-    { id: 'CLIP',  label: '切抜', sub: '拡散',   bg1: '#00d97e', bg2: '#007a47', fg: '#ffffff', stroke: '#003d22', icon: '✂' },
-    { id: 'STAR',  label: '波乗', sub: 'CHANCE', bg1: '#ffbb00', bg2: '#d96b00', fg: '#ffffff', stroke: '#5c2600', icon: '⚡' },
-    { id: 'MIC',   label: '配信', sub: '通常',   bg1: '#2d9dff', bg2: '#134e9e', fg: '#ffffff', stroke: '#08224a', icon: '🎙' },
-    { id: 'CHAT',  label: '雑談', sub: 'まったり', bg1: '#7d8db0', bg2: '#424e6b', fg: '#ffffff', stroke: '#1d2436', icon: '💬' },
-    { id: 'SKULL', label: '炎上', sub: '危険',   bg1: '#42091c', bg2: '#120208', fg: '#ff3b3b', stroke: '#ff0033', icon: '🔥' }
+    { id: 'SEVEN', label: 'モテ期', sub: 'RUSH',   bg1: '#ff3d8a', bg2: '#ffd466', fg: '#ffffff', stroke: '#6e0030', icon: '7' },
+    { id: 'RING',  label: '玉の輿', sub: '神縁',   bg1: '#ff2e73', bg2: '#a00a3c', fg: '#fff5c2', stroke: '#4a0018', icon: '💍' },
+    { id: 'CHAMP', label: '港区',   sub: '運命',   bg1: '#15c988', bg2: '#097049', fg: '#ffffff', stroke: '#043823', icon: '🥂' },
+    { id: 'HEART', label: '無双',   sub: '確変',   bg1: '#ffbe2e', bg2: '#d96300', fg: '#ffffff', stroke: '#592300', icon: '💖' },
+    { id: 'COSME', label: '垢抜',   sub: '自分磨', bg1: '#2ea5ff', bg2: '#144d9e', fg: '#ffffff', stroke: '#082047', icon: '💄' },
+    { id: 'CAFE',  label: '女子会', sub: '日常',   bg1: '#8e7fa3', bg2: '#4d4161', fg: '#ffffff', stroke: '#231b30', icon: '☕' },
+    { id: 'NUMA',  label: '沼落ち', sub: '危険',   bg1: '#4d0b66', bg2: '#18021f', fg: '#ff4f7a', stroke: '#ff004c', icon: '🕳️' }
   ];
 
   const SYMBOL_MAP = Object.fromEntries(SYMBOLS.map((s, idx) => [s.id, idx]));
@@ -1554,7 +1701,7 @@
       this.canvas = canvas;
       this.ctx = canvas.getContext('2d');
       this.logicalW = 420;
-      this.logicalH = 188;
+      this.logicalH = 184;
       this._setupDPI();
 
       this.strips = [
@@ -1562,18 +1709,16 @@
         [0, 5, 1, 4, 3, 2, 6, 5, 4, 1, 2, 3],
         [0, 2, 5, 3, 4, 1, 6, 2, 5, 4, 3, 1]
       ];
-      this.cellH = 66;
+      this.cellH = 64;
       this.reels = [0, 1, 2].map((i) => ({
-        pos: 0, // in symbol units
+        pos: 0,
         vel: 0,
-        state: 'idle', // idle | spinning | stopping | reverse
-        targetPos: 0,
+        state: 'idle',
         bounce: 0,
         strip: this.strips[i]
       }));
 
       this.paylineColor = null;
-      this.paylinePulse = 0;
       this.isRushVisual = false;
       this.isGlitchVisual = false;
       this.particles = [];
@@ -1603,7 +1748,7 @@
 
     startReverseGlitch() {
       this.isGlitchVisual = true;
-      this.paylineColor = '#ff2525';
+      this.paylineColor = '#b43cff';
       this.reels.forEach((r, idx) => {
         r.state = 'reverse';
         r.vel = -(14 + idx * 2.5);
@@ -1615,11 +1760,9 @@
       const r = this.reels[reelIdx];
       const wasReverse = r.state === 'reverse';
       const symIndex = SYMBOL_MAP[symbolId];
-      // Find nearest occurrence in strip
       const strip = r.strip;
-      const len = strip.length;
       const candidates = [];
-      for (let i = 0; i < len; i++) {
+      for (let i = 0; i < strip.length; i++) {
         if (strip[i] === symIndex) candidates.push(i);
       }
       const chosenSlot = candidates[Math.floor(Math.random() * candidates.length)] || 0;
@@ -1631,7 +1774,6 @@
 
     setPayline(color) {
       this.paylineColor = color;
-      this.paylinePulse = 1;
       if (color) {
         this._spawnSparks(color, color === 'rainbow' ? 32 : 16);
       }
@@ -1639,7 +1781,7 @@
 
     _spawnSparks(color, count) {
       const palette = color === 'rainbow'
-        ? ['#ff2e88', '#ffd000', '#00e5ff', '#00e676', '#ffffff']
+        ? ['#ff3d8a', '#ffd466', '#1ee69a', '#4cd8ff', '#ffffff']
         : [color, '#ffffff'];
       for (let i = 0; i < count; i++) {
         this.particles.push({
@@ -1658,7 +1800,6 @@
     _loop(now) {
       const dt = Math.min((now - this.lastTime) / 1000, 0.05);
       this.lastTime = now;
-
       this._update(dt);
       this._draw(now / 1000);
       requestAnimationFrame(this._loop);
@@ -1676,11 +1817,6 @@
           r.bounce = 0;
         }
       }
-
-      if (this.paylinePulse > 0) {
-        this.paylinePulse = Math.max(0, this.paylinePulse - dt * 1.4);
-      }
-
       for (let i = this.particles.length - 1; i >= 0; i--) {
         const p = this.particles[i];
         p.x += p.vx * dt;
@@ -1696,15 +1832,14 @@
       const W = this.logicalW;
       const H = this.logicalH;
 
-      // Backdrop
-      ctx.fillStyle = this.isGlitchVisual ? '#140308' : '#090c18';
+      ctx.fillStyle = this.isGlitchVisual ? '#190421' : '#0f081a';
       ctx.fillRect(0, 0, W, H);
 
       if (this.isRushVisual) {
         const grad = ctx.createLinearGradient(0, 0, W, H);
-        grad.addColorStop(0, 'rgba(255, 46, 136, 0.18)');
-        grad.addColorStop(0.5, 'rgba(255, 208, 0, 0.16)');
-        grad.addColorStop(1, 'rgba(0, 229, 255, 0.18)');
+        grad.addColorStop(0, 'rgba(255, 61, 138, 0.22)');
+        grad.addColorStop(0.5, 'rgba(255, 212, 102, 0.18)');
+        grad.addColorStop(1, 'rgba(76, 216, 255, 0.18)');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
       }
@@ -1714,11 +1849,9 @@
       const reelW = (W - padX * 2 - gap * 2) / 3;
       const centerY = H / 2;
 
-      // Center Payline Guide
-      ctx.fillStyle = this.isGlitchVisual ? 'rgba(255, 30, 30, 0.14)' : 'rgba(255, 255, 255, 0.05)';
-      ctx.fillRect(6, centerY - 34, W - 12, 68);
+      ctx.fillStyle = this.isGlitchVisual ? 'rgba(180, 60, 255, 0.16)' : 'rgba(255, 212, 102, 0.06)';
+      ctx.fillRect(6, centerY - 33, W - 12, 66);
 
-      // Draw each reel
       this.reels.forEach((r, idx) => {
         const rx = padX + idx * (reelW + gap);
         ctx.save();
@@ -1726,11 +1859,10 @@
         ctx.roundRect(rx, 6, reelW, H - 12, 8);
         ctx.clip();
 
-        // Reel metallic background
         const rGrad = ctx.createLinearGradient(rx, 0, rx + reelW, 0);
-        rGrad.addColorStop(0, '#101526');
-        rGrad.addColorStop(0.5, '#1a223b');
-        rGrad.addColorStop(1, '#101526');
+        rGrad.addColorStop(0, '#160d26');
+        rGrad.addColorStop(0.5, '#25173d');
+        rGrad.addColorStop(1, '#160d26');
         ctx.fillStyle = rGrad;
         ctx.fillRect(rx, 6, reelW, H - 12);
 
@@ -1745,48 +1877,43 @@
           if (stripIdx < 0) stripIdx += len;
           const sym = SYMBOLS[r.strip[stripIdx]];
           const y = centerY + (offset - frac) * this.cellH;
-          this._drawSymbol(ctx, sym, rx + 6, y - 28, reelW - 12, 56, isFast, offset === 0 && !isFast);
+          this._drawSymbol(ctx, sym, rx + 5, y - 27, reelW - 10, 54, isFast, offset === 0 && !isFast);
         }
 
-        // Motion blur sheen when spinning
         if (isFast) {
-          ctx.fillStyle = r.state === 'reverse' ? 'rgba(255, 40, 40, 0.16)' : 'rgba(255, 255, 255, 0.06)';
+          ctx.fillStyle = r.state === 'reverse' ? 'rgba(190, 40, 255, 0.18)' : 'rgba(255, 255, 255, 0.06)';
           ctx.fillRect(rx, 6, reelW, H - 12);
         }
 
-        // Top & bottom 3D drum shadow
         const drumShadow = ctx.createLinearGradient(0, 6, 0, H - 6);
-        drumShadow.addColorStop(0, 'rgba(4, 6, 14, 0.92)');
-        drumShadow.addColorStop(0.24, 'rgba(4, 6, 14, 0.18)');
-        drumShadow.addColorStop(0.5, 'rgba(4, 6, 14, 0)');
-        drumShadow.addColorStop(0.76, 'rgba(4, 6, 14, 0.18)');
-        drumShadow.addColorStop(1, 'rgba(4, 6, 14, 0.92)');
+        drumShadow.addColorStop(0, 'rgba(6, 3, 12, 0.92)');
+        drumShadow.addColorStop(0.24, 'rgba(6, 3, 12, 0.18)');
+        drumShadow.addColorStop(0.5, 'rgba(6, 3, 12, 0)');
+        drumShadow.addColorStop(0.76, 'rgba(6, 3, 12, 0.18)');
+        drumShadow.addColorStop(1, 'rgba(6, 3, 12, 0.92)');
         ctx.fillStyle = drumShadow;
         ctx.fillRect(rx, 6, reelW, H - 12);
 
         ctx.restore();
 
-        // Reel Border
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.strokeStyle = 'rgba(255, 212, 102, 0.18)';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.roundRect(rx, 6, reelW, H - 12, 8);
         ctx.stroke();
       });
 
-      // Glitch scanlines during Flameout reverse
       if (this.isGlitchVisual) {
-        ctx.fillStyle = 'rgba(255, 30, 50, 0.25)';
+        ctx.fillStyle = 'rgba(220, 50, 255, 0.25)';
         for (let i = 0; i < 6; i++) {
           const gy = ((timeSec * 400 + i * 37) % H);
           ctx.fillRect(0, gy, W, 2 + (i % 3));
         }
       }
 
-      // Payline Triangles & Glow
       const lineStroke = this.paylineColor === 'rainbow'
-        ? `hsl(${(timeSec * 360) % 360}, 100%, 62%)`
-        : (this.paylineColor || 'rgba(255, 208, 0, 0.45)');
+        ? `hsl(${(timeSec * 360) % 360}, 100%, 64%)`
+        : (this.paylineColor || 'rgba(255, 212, 102, 0.45)');
 
       ctx.save();
       ctx.strokeStyle = lineStroke;
@@ -1803,11 +1930,10 @@
       ctx.stroke();
 
       if (this.paylineColor) {
-        ctx.strokeRect(8, centerY - 33, W - 16, 66);
+        ctx.strokeRect(8, centerY - 32, W - 16, 64);
       }
       ctx.restore();
 
-      // Side Arrow Indicators
       ctx.fillStyle = lineStroke;
       ctx.beginPath();
       ctx.moveTo(2, centerY - 7);
@@ -1823,7 +1949,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Particles
       for (const p of this.particles) {
         ctx.save();
         ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
@@ -1848,259 +1973,467 @@
       ctx.roundRect(x, y, w, h, 9);
       ctx.fill();
 
-      // Gloss highlight
       ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
       ctx.beginPath();
       ctx.roundRect(x + 2, y + 2, w - 4, h * 0.42, [7, 7, 3, 3]);
       ctx.fill();
 
-      // Inner border
-      ctx.strokeStyle = isCenterStopped ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.28)';
+      ctx.strokeStyle = isCenterStopped ? 'rgba(255,255,255,0.82)' : 'rgba(255,255,255,0.28)';
       ctx.lineWidth = isCenterStopped ? 2 : 1;
       ctx.beginPath();
       ctx.roundRect(x, y, w, h, 9);
       ctx.stroke();
 
-      if (isFast) {
-        ctx.globalAlpha = 0.72;
-      }
+      if (isFast) ctx.globalAlpha = 0.72;
 
-      // Main Emblem / Icon
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       if (sym.id === 'SEVEN') {
-        ctx.font = '900 34px "Arial Black", sans-serif';
+        ctx.font = '900 32px "Arial Black", sans-serif';
         ctx.lineWidth = 4;
         ctx.strokeStyle = sym.stroke;
-        ctx.strokeText('7', x + w * 0.34, y + h * 0.52);
+        ctx.strokeText('7', x + w * 0.28, y + h * 0.52);
         ctx.fillStyle = '#fff9c4';
-        ctx.fillText('7', x + w * 0.34, y + h * 0.52);
+        ctx.fillText('7', x + w * 0.28, y + h * 0.52);
       } else {
-        ctx.font = '26px sans-serif';
-        ctx.fillText(sym.icon, x + w * 0.32, y + h * 0.52);
+        ctx.font = '24px sans-serif';
+        ctx.fillText(sym.icon, x + w * 0.27, y + h * 0.52);
       }
 
-      // Text Label
-      ctx.font = '900 16px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+      ctx.font = '900 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
       ctx.lineWidth = 3;
       ctx.strokeStyle = sym.stroke;
-      ctx.strokeText(sym.label, x + w * 0.70, y + h * 0.40);
+      ctx.strokeText(sym.label, x + w * 0.68, y + h * 0.39);
       ctx.fillStyle = sym.fg;
-      ctx.fillText(sym.label, x + w * 0.70, y + h * 0.40);
+      ctx.fillText(sym.label, x + w * 0.68, y + h * 0.39);
 
       ctx.font = '800 9.5px sans-serif';
-      ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      ctx.fillText(sym.sub, x + w * 0.70, y + h * 0.73);
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.fillText(sym.sub, x + w * 0.68, y + h * 0.73);
 
       ctx.restore();
     }
   }
 
   /* =========================================================
-     GAME DATA, HIDDEN SETTINGS (1-6), EVENTS & RANKS
+     GAME DATA: 恋愛偏差値設定(1-6), パートナー, イベント, 伏線, ランク
      ========================================================= */
   const SETTING_CONFIG = {
     1: {
       name: '設定1',
-      nick: '地獄の底辺テーブル…運だけで抗え',
-      weights: { white: 40, blue: 26, green: 14, red: 6, rush: 6, flame: 8 },
-      rushMult: [1.50, 1.95],
-      rushExtend: 0.10
+      nick: 'ダメンズ吸い寄せ体質…沼回避だけで必死',
+      weights: { white: 35, blue: 22, green: 14, red: 7, rush: 7, numa: 15 },
+      rushBoost: [350, 580],
+      rushExtend: 0.12
     },
     2: {
       name: '設定2',
-      nick: 'やや渋めの通常台。波を掴めるか？',
-      weights: { white: 33, blue: 26, green: 17, red: 9, rush: 9, flame: 6 },
-      rushMult: [1.55, 2.08],
+      nick: 'やや沼寄りテーブル。見極め力が試される',
+      weights: { white: 30, blue: 24, green: 16, red: 9, rush: 9, numa: 12 },
+      rushBoost: [400, 650],
       rushExtend: 0.16
     },
     3: {
       name: '設定3',
-      nick: '中間設定。引き次第で100万も射程圏内！',
-      weights: { white: 26, blue: 24, green: 19, red: 13, rush: 13, flame: 5 },
-      rushMult: [1.65, 2.20],
-      rushExtend: 0.22
+      nick: '標準の恋愛偏差値。運と人徳でハイスペ圏内',
+      weights: { white: 24, blue: 24, green: 19, red: 12, rush: 12, numa: 9 },
+      rushBoost: [450, 720],
+      rushExtend: 0.20
     },
     4: {
       name: '設定4',
-      nick: '高設定！アルゴリズムの追い風あり！',
-      weights: { white: 19, blue: 21, green: 21, red: 17, rush: 18, flame: 4 },
-      rushMult: [1.75, 2.30],
-      rushExtend: 0.28
+      nick: '隠れモテ高設定！良縁の追い風あり',
+      weights: { white: 18, blue: 21, green: 21, red: 16, rush: 17, numa: 7 },
+      rushBoost: [520, 820],
+      rushExtend: 0.26
     },
     5: {
       name: '設定5',
-      nick: '爆裂波荒れ台！一撃の破壊力がヤバい！',
-      weights: { white: 14, blue: 17, green: 20, red: 20, rush: 24, flame: 5 },
-      rushMult: [1.85, 2.45],
-      rushExtend: 0.34
+      nick: '波乱万丈の魔性設定！爆発力と沼リスクが紙一重',
+      weights: { white: 13, blue: 17, green: 19, red: 20, rush: 22, numa: 9 },
+      rushBoost: [600, 950],
+      rushExtend: 0.30
     },
     6: {
       name: '設定6',
-      nick: '伝説の神台！運営の寵愛を独占!!',
-      weights: { white: 9, blue: 14, green: 20, red: 23, rush: 31.5, flame: 2.5 },
-      rushMult: [1.95, 2.50],
-      rushExtend: 0.42
+      nick: '伝説の恋愛偏差値MAX！港区の女神テーブル!!',
+      weights: { white: 9, blue: 15, green: 21, red: 24, rush: 27, numa: 4 },
+      rushBoost: [680, 1080],
+      rushExtend: 0.38
+    }
+  };
+
+  // パートナー職種アップグレード階段（年収に応じた自然な肩書）
+  function resolvePartnerJobByIncome(income, currentJob = null) {
+    if (income >= 3000) return '外資系エリート（投資銀行MD）';
+    if (income >= 2500) return '外資系投資銀行エリート';
+    if (income >= 2000) return '外資系戦略コンサル';
+    if (income >= 1600) return 'メガベンチャー若手役員';
+    if (income >= 1200) return '大手総合商社マン';
+    if (income >= 950)  return '大手IT企業マネジャー';
+    if (income >= 750)  return '同期の隠れハイスペ総合職';
+    if (income >= 580)  return '誠実な国家・地方公務員';
+    if (income >= 450)  return '中堅メーカー堅実社員';
+    return currentJob || 'アプリで出会った会社員';
+  }
+
+  const RANKS = {
+    S: {
+      grade: 'S',
+      score: 5,
+      title: '年収3,000万・外資系エリートと玉の輿婚',
+      shortTitle: '外資エリート玉の輿婚',
+      tierStat: '国内上位0.5%の奇跡',
+      color: '#ffd466',
+      stamp: '玉の輿',
+      isHappy: true
+    },
+    A: {
+      grade: 'A',
+      score: 4,
+      title: '大手商社マンと理想の丸の内婚',
+      shortTitle: '大手商社マン丸の内婚',
+      tierStat: '国内上位3%の勝ち組',
+      color: '#ff6ba9',
+      stamp: '丸の内',
+      isHappy: true
+    },
+    B: {
+      grade: 'B',
+      score: 3,
+      title: '誠実な公務員と堅実・幸せ家庭婚',
+      shortTitle: '誠実公務員と幸せ家庭婚',
+      tierStat: '国内上位20%の堅実幸福',
+      color: '#1ee69a',
+      stamp: '堅実婚',
+      isHappy: true
+    },
+    C: {
+      grade: 'C',
+      score: 2,
+      title: '31歳独身・猫2匹と優雅なバリキャリ生活',
+      shortTitle: '優雅なバリキャリ独身',
+      tierStat: '自立した気ままな独身貴族',
+      color: '#4cd8ff',
+      stamp: '自立猫',
+      isHappy: false
+    },
+    D: {
+      grade: 'D',
+      score: 1,
+      title: '売れないバンドマンと泥沼同棲・貯金ゼロ',
+      shortTitle: 'バンドマン泥沼同棲',
+      tierStat: '沼男トラップ完全被弾',
+      color: '#b43cff',
+      stamp: '泥沼',
+      isHappy: false
     }
   };
 
   const EVENTS = {
     white: [
-      { title: '同接3人の深夜雑談', desc: 'そのうち1人は自分のスマホ確認用だった。', chats: ['こんばんは〜', '音量ちょい小さいかも', 'ねむい'] },
-      { title: 'マイクミュートのまま20分熱弁', desc: 'コメント欄の「声聞こえないよ」に気づいた時の絶望。', chats: ['ミュートですよ！！', '口パク配信草', '気づいてｗｗ'] },
-      { title: 'マイクラで無言の整地枠', desc: '癒し系BGM代わりに聴く固定ファンが少しだけ増えた。', chats: ['作業用にちょうどいい', '寝落ちしそう', 'コツコツえらい'] },
-      { title: '初見さんゼロの耐久企画', desc: '心が折れそうになりつつも何とか最後までやり切った。', chats: ['おつかれさま！', '次も来るね', '応援してます'] }
+      {
+        title: '女子会で愚痴大会',
+        desc: '深夜のカフェで「いい男いないよね〜」と盛り上がり、心のデトックス完了。',
+        charm: 2,
+        partnerMode: 'keep',
+        chats: ['わかりみ深すぎて首もげた', 'そろそろ本気出そっかｗ', 'ケーキおいしかったからヨシ！']
+      },
+      {
+        title: 'マッチングアプリで微妙な男とご飯',
+        desc: '写真とだいぶ違う自称コンサルと1円単位の割り勘ディナー…勉強代になった。',
+        charm: 1,
+        partnerMode: 'maybe_low',
+        chats: ['アプリあるあるすぎて泣いた', '1円単位の割り勘は草', '次の出会いへの肥やしだよ！']
+      },
+      {
+        title: '休日はネトフリ一気見で一歩も外に出ず',
+        desc: '恋愛リアリティショーを見ながら理想だけが高くなっていく穏やかな1年。',
+        charm: 1,
+        partnerMode: 'keep',
+        chats: ['休日の引きこもり最高だよね', '恋リア見てる場合じゃないｗ', '肌休めできたからOK！']
+      },
+      {
+        title: '地元の男友達とダラダラ飲み',
+        desc: '気楽だけど恋愛には発展せず。「お互い30歳まで独身だったらね」と冗談で終了。',
+        charm: 2,
+        partnerMode: 'keep',
+        chats: ['その約束だいたい叶わないやつ', '居心地いい友達が一番危険ｗ', 'まあ楽しいならいいか！']
+      }
     ],
     blue: [
-      { title: 'サムネ改善でクリック率UP', desc: '文字をデカくして驚いた顔を入れたら意外と伸びた！', chats: ['サムネ釣られて来たｗ', 'おもろいじゃん', 'チャンネル登録した！'] },
-      { title: '流行のホラゲ実況で大絶叫', desc: '鼓膜破壊レベルの悲鳴がリスナーにウケた。', chats: ['叫び声デカすぎ草', 'ここめっちゃ笑った', '初見です！いい反応ｗ'] },
-      { title: '毎日投稿を1ヶ月完走', desc: '地道な努力が実を結び、常連リスナーが定着し始めた。', chats: ['毎日えらすぎる', 'もう日課になってる', '伸びてほしい！'] },
-      { title: 'リスナー参加型企画が大好評', desc: 'コメント欄との掛け合いが盛り上がり好感度アップ！', chats: ['参加楽しかった！', 'またやってほしい', '神対応すき'] }
+      {
+        title: '美容皮膚科＆パーソナルジムで大幅垢抜け！',
+        desc: '地道な自分磨きが実を結び、街を歩くだけで視線を集めるオーラが開花！',
+        charm: 7,
+        partnerMode: 'upgrade_mild',
+        chats: ['え、めっちゃ可愛くなった！？', '自己投資は裏切らないね✨', '雰囲気ガラッと変わった！']
+      },
+      {
+        title: '婚活パーティーで誠実な公務員と連絡先交換',
+        desc: '派手さはないが真面目で優しい地方公務員と好感触のデートを重ねた。',
+        charm: 5,
+        partnerMode: 'meet_steady',
+        steadyPartner: { job: '誠実な地方公務員', income: 560, isNuma: false },
+        chats: ['公務員さん安定感あって最高じゃん', '誠実な人が一番幸せになれるよ', '親ウケも100点満点！']
+      },
+      {
+        title: '料理教室＆資産運用を始めて女子力爆上げ',
+        desc: '胃袋も家計も任せられるハイスペ好みの「自立したいい女」へ進化！',
+        charm: 6,
+        partnerMode: 'upgrade_mild',
+        chats: ['肉じゃが作れるの強すぎ', 'NISAまでやってるの完璧じゃん', 'これは結婚したい女ランク上位！']
+      },
+      {
+        title: '友人紹介で中堅メーカーの爽やか社員と交際',
+        desc: '休日は一緒にカフェ巡り。穏やかでケンカのない健全な関係がスタート。',
+        charm: 5,
+        partnerMode: 'meet_steady',
+        steadyPartner: { job: '中堅メーカー堅実社員', income: 640, isNuma: false },
+        chats: ['めっちゃ優しそうな人じゃん！', 'こういう普通が一番レアなのよ', '沼男じゃないだけで優勝！']
+      }
     ],
     green: [
-      { title: '切り抜き職人が神編集を投稿！', desc: 'テンポ抜群の字幕付き切り抜きがSNSでじわじわ拡散！', chats: ['切り抜きから来ました！', '本家ここか！おもろい', '編集うますぎて登録した'] },
-      { title: 'ショート動画がおすすめ欄を席巻', desc: '15秒のネタ動画が50万再生突破！新規が一気に流入！', chats: ['ショートから飛んできた', '中毒性高すぎｗｗ', '他の動画も見てくる！'] },
-      { title: '大手配信者に名前を拾われる', desc: '「最近面白い新人いるよね」と話題にされ同接急増！', chats: ['〇〇さんの枠から来ました', 'ほんとにおもろい人だった', 'これは伸びる逸材'] },
-      { title: '深夜のガチャ爆死がトレンド入り', desc: '魂の叫びが共感を呼び、同情登録が殺到した。', chats: ['メシウマすぎるｗｗｗ', '爆死でトレンド草', '可哀想すぎて登録した'] }
+      {
+        title: '同期の隠れハイスペと急接近！',
+        desc: '地味だと思っていた同期が実は名門大卒・次期エース候補！仕事帰りの食事で急展開！',
+        charm: 9,
+        partner: { job: '同期の隠れハイスペ総合職', income: 920, isNuma: false },
+        bumpIncome: [220, 380],
+        chats: ['灯台下暗しってこういうこと！？', '同期の隠れハイスペ一番美味しい！', 'そのまま逃がすな〜！！']
+      },
+      {
+        title: 'ワイン会で大手ITマネジャーと意気投合！',
+        desc: '会話のテンポが抜群！スマートなエスコートに一気に距離が縮まった！',
+        charm: 8,
+        partner: { job: '大手IT企業マネジャー', income: 1080, isNuma: false },
+        bumpIncome: [240, 420],
+        chats: ['ついに年収1,000万の大台！？', '会話合うハイスペとか最強じゃん', 'スマートに奢ってくれるの神！']
+      },
+      {
+        title: '紹介で大手総合商社マンと初デート大成功！',
+        desc: '爽やかでコミュ力お化けの商社マンから「またすぐ会いたい」と猛アプローチ！',
+        charm: 10,
+        partner: { job: '大手総合商社マン', income: 1280, isNuma: false },
+        bumpIncome: [260, 450],
+        chats: ['商社マン来たあああ！！', '丸の内婚の気配がするぞ…！', '絶対キープされないように慎重に！']
+      },
+      {
+        title: 'キャリアアップ転職先でエリート先輩と急接近！',
+        desc: '自分の市場価値も爆上がり！頼れるハイスペ先輩と自然な流れで交際スタート！',
+        charm: 9,
+        partner: { job: '大手企業エリート課長', income: 1150, isNuma: false },
+        bumpIncome: [220, 400],
+        chats: ['職場恋愛でハイスペは王道！', '仕事できる女はハイスペにモテる', '順調すぎて眩しい✨']
+      }
     ],
     red: [
-      { title: '伝説の神回誕生！同接が爆伸び', desc: '奇跡のハプニング連発でコメント欄が高速すぎて読めない！', chats: ['神回すぎるｗｗｗ', '今年イチ笑った', '同接エグいことになってる！'] },
-      { title: '超大手クリエイターと奇跡のコラボ', desc: '息ぴったりの掛け合いが大絶賛され、ファン層が一気に拡大！', chats: ['このコラボ最高すぎる', '相性バツグンじゃん！', '速攻で登録しました！'] },
-      { title: '渾身の大型企画が急上昇1位！', desc: '寝ずに仕込んだ企画が大ヒット！コメント欄がお祭り騒ぎ！', chats: ['急上昇1位おめでとう！！', '企画力バケモノかよ', 'これは100万人いくぞ！'] },
-      { title: '大型大会で奇跡の逆転優勝！', desc: '震えるクラッチプレイに全視聴者が総立ち！スター誕生！', chats: ['鳥肌立った！！', 'うおおおおお神プレイ！', '今日から推しにします！'] }
+      {
+        title: '港区の食事会で外資系エリートと遭遇!!',
+        desc: '洗練された立ち居振る舞いが目に留まり、年収2,000万超えの外資コンサルから真剣アプローチ！',
+        charm: 13,
+        partner: { job: '外資系戦略コンサル', income: 2100, isNuma: false },
+        bumpIncome: [420, 720],
+        chats: ['港区ドリーム掴んだあああ！！', '年収2,000万超えは上位1%のさらに上！', '既婚者じゃないことだけ確認して！ｗ']
+      },
+      {
+        title: '大手商社マンから夜景レストランで真剣告白!!',
+        desc: '「将来を見据えて付き合ってほしい」と真っ直ぐな言葉！理想の丸の内婚が目前に！',
+        charm: 12,
+        partner: { job: '大手総合商社マン', income: 1550, isNuma: false },
+        bumpIncome: [380, 620],
+        chats: ['夜景レストランで真剣告白は優勝！', '遊び人じゃなく本命ルートだ！！', 'おめでとう〜！！💍']
+      },
+      {
+        title: '会員制ラウンジで投資銀行エリートと運命の出会い!!',
+        desc: '知的な会話で完全にロックオン！次回のデートは予約困難な三つ星フレンチへ！',
+        charm: 14,
+        partner: { job: '外資系投資銀行エリート', income: 2450, isNuma: false },
+        bumpIncome: [480, 800],
+        chats: ['投資銀行マンとかガチの玉の輿候補！', '三つ星フレンチ連れてってくれるの！？', 'これはSランク見えてきたぞ…!!']
+      },
+      {
+        title: 'メガベンチャー若手役員と急接近＆真剣交際!!',
+        desc: 'ストックオプション持ちの超有望株から「君となら一生笑っていられる」と熱烈告白！',
+        charm: 13,
+        partner: { job: 'メガベンチャー若手役員', income: 1950, isNuma: false },
+        bumpIncome: [400, 680],
+        chats: ['若手役員しかも誠実とかSSRすぎる', '上場したら資産億超えじゃん…！', '完全に勝ち確ムード来た！！']
+      }
     ],
     rushEnter: [
-      { title: 'アルゴリズムの神に選ばれし者!!', desc: '全プラットフォームのおすすめを完全占拠！バズりRUSH突入!!', chats: ['うおおおおお！バズりすぎ！', 'どこ開いてもこの人出てくるｗ', '100万人見えてきたぞ！！'] },
-      { title: '世界的トレンド席巻！確変突入!!', desc: '海外ニキのリアクション動画が連鎖爆発！登録者が止まらない!!', chats: ['OMG!! LEGEND!!', '世界に見つかったな…', '登録者の増え方バグってるｗｗ'] },
-      { title: 'SNS完全制覇！バズりRUSH突入!!', desc: '切り抜き・ショート・生配信すべてが万バズ連発の無双状態!!', chats: ['確変入ったあああ！！', '今いちばん勢いある配信者', '歴史の目撃者になるわ'] }
+      {
+        title: '奇跡のモテ期RUSH突入!! 誘いが止まらない!!',
+        desc: '外見も内面も全盛期！ハイスペ男性たちからのLINEと食事の誘いが鳴り止まない確変状態へ!!',
+        chats: ['モテ期来たあああ！！', 'LINEの通知バグってるレベルｗ', '3ターン確変で玉の輿ぶち抜け！！']
+      },
+      {
+        title: '港区＆丸の内を完全制覇！モテ期RUSH突入!!',
+        desc: '行く先々でハイスペ男性に声をかけられる無双フェーズ！選ぶ側へと完全覚醒!!',
+        chats: ['今いちばん輝いてる！！', '選ぶ立場になったの最強すぎる✨', 'このまま年収3,000万クラス狙え！']
+      },
+      {
+        title: '色気と知性が爆発！黄金のモテ期RUSH突入!!',
+        desc: '恋愛偏差値が限界突破！周囲のハイスペが一斉に本命ポジションを狙い始めた!!',
+        chats: ['オーラが別次元になってる！', '確変3ターンで一気に逆転だ！！', '沼男なんて寄せ付けない輝き💎']
+      }
     ],
     rushLoop: [
-      { title: '切り抜き動画が無限増殖中!!', desc: '毎日100本以上の切り抜きが量産され、新規ファンが雪崩れ込む！', chats: ['登録者カウンター壊れてるｗ', '勢いエグすぎて草', 'このまま100万ぶち抜け！'] },
-      { title: '海外ニキ大量流入で世界バズ!!', desc: '翻訳字幕勢が爆誕！英語・韓国語・スペイン語のスパチャが飛び交う！', chats: ['LOVE FROM USA!!', 'グローバルスター爆誕', 'スパチャの雨やばい！！'] },
-      { title: '公式番組＆大型案件が殺到!!', desc: 'テレビ・Webメディアがこぞって特集！社会現象レベルの注目度！', chats: ['ニュースに出ててビビった', 'ついに天下取ったな', '古参アピしとこ！'] },
-      { title: '新衣装＆記念配信で同接記録更新!!', desc: 'お祭りムード最高潮！1秒ごとに登録者が増え続ける狂乱の夜！', chats: ['同接ヤバすぎ！！', 'おめでとおおおお！！', '伝説になった瞬間'] }
+      {
+        title: 'ハイスペ界隈で「最高の彼女候補」と噂に!!',
+        desc: 'エリートたちの紹介が連鎖！交際相手のスペックも魅力度も青天井に跳ね上がる!!',
+        chats: ['スペックの上がり方バグってるｗ', 'モテ期RUSH気持ちよすぎ！！', '3,000万エリートまであと一歩！']
+      },
+      {
+        title: '彼氏がスピード出世＆外資ヘッドハントで大昇給!!',
+        desc: 'アゲマン効果発動！隣にいるだけでパートナーの年収と地位が爆上がりしていく!!',
+        chats: ['究極のアゲマン降臨✨', 'ヘッドハントで年収爆増とか最高！', 'これはもう玉の輿コース確定では！？']
+      },
+      {
+        title: '三つ星ディナー＆海外リゾート旅行で愛が深まる!!',
+        desc: '本命扱いMAX！プロポーズ秒読みの極上エスコートに魅力度も急上昇!!',
+        chats: ['お姫様扱いされすぎて羨ましい！', 'もう結婚指輪サイズ測っとこ💍', 'モテ期無双が止まらない！！']
+      },
+      {
+        title: '複数の超ハイスペから真剣プロポーズ争奪戦!!',
+        desc: '年収2,000万〜3,000万クラスのエリートが本気で奪い合う伝説のモテ無双!!',
+        chats: ['少女漫画みたいな展開来たｗ', '日本の上位0.5%が目の前に！！', '最高スペックを掴み取れ！！']
+      }
     ],
-    flame: [
-      { title: '過去の失言ツイート発掘で大炎上', desc: '5年前の黒歴史がまとめサイトに晒され、登録解除の嵐…！', chats: ['うわぁ…これは擁護できない', '過去ツイ掘り起こされてて草', '登録解除しました'] },
-      { title: '高額スパチャ完全無視で炎上', desc: '赤スパをスルーした瞬間が切り抜かれ、SNSで大バッシング！', chats: ['赤スパ無視はさすがにヒドい', '天狗になったな…', '謝罪配信まだ？'] },
-      { title: '裏垢誤爆で本音が全世界に流出', desc: '「リスナーちょろすぎｗ」の誤爆ポストが1秒で魚拓を取られた…！', chats: ['誤爆はやばすぎるｗｗ', '本性出たな…終わった', 'ガッカリしました'] },
-      { title: '案件ステマ疑惑で信頼大暴落', desc: 'PR表記漏れが発覚し、ネットニュースになって大炎上！', chats: ['これは完全にアウト', '好きだったのに残念…', '登録者減るスピードえぐい'] },
-      { title: 'コラボ相手と配信中にガチ喧嘩', desc: '放送事故レベルの不穏な空気にリスナーが大量離脱！', chats: ['空気最悪すぎる…', 'ガチギレじゃん怖い', 'もう見ません'] }
+    numa: [
+      {
+        id: 'bandman',
+        title: '売れないバンドマンに貢ぎ始める',
+        desc: '「メジャー行ったら絶対幸せにする」を信じ、家賃もライブ代も全額負担する泥沼へ…！',
+        partnerAction: 'set_numa',
+        numaPartner: { job: '売れないバンドマン（ヒモ沼）', income: 180, isNuma: true, numaType: 'bandman' },
+        charmDelta: -22,
+        chats: ['うわぁ…それ一番抜け出せない沼だ', '「俺にはお前しかいない」は危険信号！', 'お願いだから目を覚まして！！']
+      },
+      {
+        id: 'married',
+        title: 'ハイスペ彼氏が実は既婚者だったと発覚',
+        desc: '「土日は仕事」は真っ赤な嘘！薬指の跡と奥さんからの着信で強制破局＆婚期が大後退…！',
+        partnerAction: 'breakup',
+        charmDelta: -24,
+        chats: ['最悪すぎる…時間返して！！', '土日会えないハイスペは9割クロなのよ', 'メンタル削られすぎてしんどい…']
+      },
+      {
+        id: 'fx_bro',
+        title: 'FX・仮想通貨にハマった自称起業家と交際',
+        desc: '「来月億り人になる」と豪語しつつ、謎の投資サロンに勧誘＆生活費を借りてくる沼男…！',
+        partnerAction: 'set_numa',
+        numaPartner: { job: 'FX・仮想通貨の自称起業家（沼）', income: 210, isNuma: true, numaType: 'fx' },
+        charmDelta: -20,
+        chats: ['自称起業家×FXは役満レベルの地雷ｗ', '絶対お金貸しちゃダメ！！', '今すぐブロックして逃げて〜！']
+      },
+      {
+        id: 'keeper',
+        title: '「今は仕事に集中したい」キープ男に沼落ち',
+        desc: '都合のいい夜だけ呼び出される曖昧な関係にハマり、気づけば貴重な1年を浪費…！',
+        partnerAction: 'set_numa',
+        numaPartner: { job: '都合のいいキープ遊び人（沼）', income: 550, isNuma: true, numaType: 'keeper' },
+        charmDelta: -18,
+        chats: ['「付き合うって形にこだわらなくていい」は嘘！', '曖昧な関係がいちばん婚期を奪う…', '早く切って次いこ！！']
+      }
     ]
   };
 
-  const RANKS = [
-    { min: 5000000, grade: 'EX', title: '宇宙規模の覇王配信者', tierStat: '金の盾超え・国内トップ数十人の神', color: '#ffd000', accent: '#ff2e88' },
-    { min: 1000000, grade: 'SS', title: '伝説のトップ配信者',   tierStat: '金の盾・国内約500人の怪物（上位0.1%）', color: '#ffd000', accent: '#00e5ff' },
-    { min: 300000,  grade: 'S',  title: '超人気スター配信者',   tierStat: '銀の盾上位・国内上位0.2%', color: '#ff5ca8', accent: '#ffd000' },
-    { min: 100000,  grade: 'A',  title: '人気中堅YouTuber',     tierStat: '銀の盾・上位0.5%', color: '#00e5ff', accent: '#7b5cff' },
-    { min: 10000,   grade: 'B',  title: '収益化達成クリエイター', tierStat: '上位5%・選ばれた専業圏内', color: '#00e676', accent: '#00b4d8' },
-    { min: 1000,    grade: 'C',  title: '伸び悩みルーキー',     tierStat: '1,000人突破・上位35%', color: '#9db4ff', accent: '#5a6fa8' },
-    { min: 100,     grade: 'D',  title: '静かに消えた底辺',     tierStat: '上位30%の壁・1,000人未達', color: '#8f96a8', accent: '#484f63' },
-    { min: 0,       grade: 'E',  title: '100人未満で消えた底辺', tierStat: '7割が消える100人未満の修羅', color: '#7a8296', accent: '#3d4354' }
-  ];
-
   /* =========================================================
-     伏線回収（カルマ）システム定義（操作を止めない自動演出）
+     自動伏線回収（カルマ）システム
+     20〜24歳(turn 1〜5)で仕込み → 27〜31歳(turn 8〜12)で自動回収
      ========================================================= */
   const KARMA_DEFS = [
     {
-      id: 'fan_kindness',
-      polarity: 'good',
-      chipLabel: '神対応',
-      plantTitle: '無名時代のファンに神対応',
-      plantDesc: '同接ひと桁の中、初見リスナーの相談に1時間親身に乗って感謝された。',
-      plantTier: 'blue',
-      plantDelta: [80, 320],
-      plantFavor: 9,
-      plantChats: ['こんなに優しく返してくれるの！？', '一生推します！！', '絶対有名になってほしい'],
-      plantStory: '無名時代のファンに神対応した',
-      payoffTitle: (m) => `【伏線回収】${m}ヶ月目に神対応した古参ファンが神切り抜きを作成し大バズり!!`,
-      payoffDesc: (m) => `${m}ヶ月目の恩を忘れない古参ファンが魂の布教動画を作成！1,000万再生突破の奇跡!!`,
-      payoffChats: ['無名時代から優しい人だったのか！', '古参ファンの愛に泣いた、登録した！', 'これぞ本物のスターだよ'],
-      payoffStory: (m) => `${m}ヶ月目の「無名時代のファンへの神対応」が古参の神切り抜きとなって大爆発`,
-      payoffEffect: (s) => {
-        const multGain = Math.round(s.subs * 0.85);
-        return {
-          delta: Math.max(multGain, randInt(65000, 140000)),
-          favorDelta: 18,
-          enterRush: true
-        };
-      }
-    },
-    {
-      id: 'midnight_slip',
+      id: 'reject_classmate',
       polarity: 'bad',
-      chipLabel: '深夜の過激発言',
-      plantTitle: '深夜のノリで過激発言',
-      plantDesc: 'どうせ誰も見てない深夜3時、テンションが上がって危ない本音をポロリ…。',
+      chipLabel: '地味な同級生を振る',
+      plantTitle: '誠実だが地味な同級生を振る',
+      plantDesc: '「もっといい人がいるはず…」と一途に想ってくれた地味な同級生の告白を断った。',
       plantTier: 'white',
-      plantDelta: [40, 260],
-      plantFavor: -4,
-      plantChats: ['いまの結構ギリギリじゃねｗ', '深夜テンションこわｗ', '一応クリップしとこ…'],
-      plantStory: '深夜のノリで過激発言を漏らした',
-      payoffTitle: (m) => `【伏線回収】${m}ヶ月目の深夜過激発言の録画が発掘され大炎上!!`,
-      payoffDesc: (m) => `有名になった途端、${m}ヶ月目の録画クリップがSNSで拡散され大炎上…！`,
-      payoffChats: ['昔の録画掘り起こされてて草', 'こんなこと言ってたのかよ…', '人気出てから刺さるの怖すぎ'],
-      payoffStory: (m) => `${m}ヶ月目の「深夜の過激発言」が録画発掘で掘り返され大炎上を招いた`,
-      payoffEffect: (s) => {
-        const ratio = randFloat(0.35, 0.50);
-        return {
-          delta: -Math.max(50, Math.round(s.subs * ratio)),
-          lossPct: Math.round(ratio * 100),
-          favorDelta: -24,
-          setFlame: true
-        };
-      }
+      plantCharm: 2,
+      plantChats: ['まあ20代前半は理想高くなるよね', 'でもああいう人って後から化けるんだよなぁ…', '将来ちょっと後悔しそうｗ'],
+      plantStory: '誠実だが地味な同級生の告白を断った',
+      payoffTitle: (age) => `【伏線回収】${age}歳で振った地味な同級生が年収3,000万の起業家になって再登場（ただし既婚）！`,
+      payoffDesc: (age) => `同窓会で再会した${age}歳の彼が大成功し、綺麗な奥さんと幸せ満開…「あの時付き合っていれば」と大後悔！`,
+      payoffChats: ['一番メンタルに効くやつ来た…！', 'しかも既婚者ってのがリアルすぎて泣ける', '逃した魚がクジラ級だった件'],
+      payoffStory: (age) => `${age}歳で振った地味な同級生が年収3,000万の既婚起業家として再登場し痛恨の後悔を味わった`,
+      payoffEffect: (s) => ({
+        charmDelta: -15,
+        incomeDropRatio: 0.20,
+        breakup: false,
+        enterRush: false,
+        setNuma: true
+      })
     },
     {
-      id: 'clickbait_thumb',
+      id: 'sns_minato',
       polarity: 'bad',
-      chipLabel: 'サムネ詐欺',
-      plantTitle: 'サムネ詐欺で小銭稼ぎ',
-      plantDesc: '過激な釣りサムネ＆煽りタイトルで再生数を強引に伸ばしてしまった…。',
-      plantTier: 'green',
-      plantDelta: [2200, 5800],
-      plantFavor: -7,
-      plantChats: ['サムネと中身ちがくね？', '釣りサムネ草、まあいいけど', '将来叩かれそうｗ'],
-      plantStory: 'サムネ詐欺で再生数を稼いだ',
-      payoffTitle: (m) => `【伏線回収】${m}ヶ月目のサムネ詐欺が掘り返されて大炎上!!`,
-      payoffDesc: (m) => `暴露系配信者が${m}ヶ月目の悪質釣りサムネ履歴を徹底検証！信頼が急落…！`,
-      payoffChats: ['昔こんな釣り動画出してたのか', 'やっぱ胡散臭い人だったな', '登録解除しました'],
-      payoffStory: (m) => `${m}ヶ月目の「サムネ詐欺」が暴露系に掘り返されて大炎上に見舞われた`,
-      payoffEffect: (s) => {
-        const ratio = randFloat(0.30, 0.45);
-        return {
-          delta: -Math.max(50, Math.round(s.subs * ratio)),
-          lossPct: Math.round(ratio * 100),
-          favorDelta: -22,
-          setFlame: true
-        };
-      }
+      chipLabel: '港区女子SNSアピール',
+      plantTitle: 'SNSで港区女子アピール',
+      plantDesc: '高級ホテルのアフヌン＆ブランドバッグ匂わせ投稿を連発し、承認欲求を満たした。',
+      plantTier: 'blue',
+      plantCharm: 5,
+      plantChats: ['いいねめっちゃ伸びてる✨', 'ハイスペ狙いなら映え大事…だよね？', '過去ポスト消し忘れ気をつけてｗ'],
+      plantStory: 'SNSで港区女子アピールを連発した',
+      payoffTitle: (age) => `【伏線回収】${age}歳のSNS黒歴史が義実家にバレて破談危機！`,
+      payoffDesc: (age) => `${age}歳当時の派手な港区匂わせ裏垢が彼氏の親族に特定され、結婚話が急ブレーキ…！`,
+      payoffChats: ['デジタルタトゥー怖すぎぃ！！', '義実家の特定班ガチで容赦ないな', 'やっぱSNSは鍵垢に限る…'],
+      payoffStory: (age) => `${age}歳当時の港区SNS黒歴史が義実家にバレて破談危機に陥った`,
+      payoffEffect: (s) => ({
+        charmDelta: -18,
+        incomeDropRatio: 0.45,
+        breakup: s.partner && !s.partner.isNuma && s.partner.income >= 1200,
+        enterRush: false,
+        setNuma: true
+      })
     },
     {
-      id: 'collab_help',
+      id: 'help_friend',
       polarity: 'good',
-      chipLabel: '仲間への恩',
-      plantTitle: '無名配信者の企画を全力で手助け',
-      plantDesc: '見返りを求めず、困っていた同期の底辺配信者の企画を朝まで手伝った。',
+      chipLabel: '友人の恋の相談',
+      plantTitle: '友人の恋の相談に親身に乗る',
+      plantDesc: '失恋して泣く親友の相談に朝まで親身に乗り、見返りを求めず全力で支えた。',
       plantTier: 'blue',
-      plantDelta: [120, 420],
-      plantFavor: 8,
-      plantChats: ['いい人すぎて泣ける', 'この2人の絆いいな', 'いつか一緒に売れてほしい'],
-      plantStory: '同期の無名配信者を全力で助けた',
-      payoffTitle: (m) => `【伏線回収】${m}ヶ月目に助けた仲間が大ブレイク！恩返しコラボで超拡散!!`,
-      payoffDesc: (m) => `先に100万人を超えた同期が「一番恩がある人」として生紹介！ファンが雪崩れ込む!!`,
-      payoffChats: ['エモすぎるエピソード！！', '〇〇さんの恩人ここか！即登録！', '涙腺崩壊した、応援します！'],
-      payoffStory: (m) => `${m}ヶ月目に助けた仲間が恩返しコラボを仕掛け爆発的拡散を呼び込んだ`,
-      payoffEffect: (s) => {
-        const multGain = Math.round(s.subs * 0.75);
-        return {
-          delta: Math.max(multGain, randInt(75000, 160000)),
-          favorDelta: 20,
-          enterRush: true
-        };
-      }
+      plantCharm: 7,
+      plantChats: ['マジでいい友達すぎる😭', '人徳積んでる子は絶対報われるよ！', 'いつか特大の恩返しありそう✨'],
+      plantStory: '友人の恋の相談に朝まで親身に乗った',
+      payoffTitle: (age) => `【伏線回収】${age}歳で助けた友人の紹介で神ハイスペと運命の出会い！`,
+      payoffDesc: (age) => `${age}歳で救った親友が「絶対幸せになってほしい」と、旦那の超エリート同僚を紹介してくれた!!`,
+      payoffChats: ['これぞ最強の人脈＆人徳回収！！', '親友からの紹介ハイスペは既婚リスクゼロで神！', 'モテ期RUSHまで付いてくるとか激アツ！！'],
+      payoffStory: (age) => `${age}歳で親身に助けた友人の紹介で神ハイスペと運命の出会いを果たした`,
+      payoffEffect: (s) => ({
+        charmDelta: 18,
+        grantPartner: {
+          job: '親友紹介の外資系エリート',
+          income: Math.max((s.partner && !s.partner.isNuma ? s.partner.income : 0) + 650, randInt(2150, 2650)),
+          isNuma: false
+        },
+        enterRush: true,
+        setNuma: false
+      })
+    },
+    {
+      id: 'oshi_all_in',
+      polarity: 'bad',
+      chipLabel: '推し活に全財産',
+      plantTitle: '推し活に全財産をつぎ込む',
+      plantDesc: '遠征・グッズ・スパチャに給料を全ツッパ！「推しは裏切らない」と貯金ゼロへ…。',
+      plantTier: 'white',
+      plantCharm: 3,
+      plantChats: ['推しは裏切らないもんね！（貯金は裏切る）', '楽しそうで何よりだけど老後大丈夫？ｗ', '金銭感覚バレたらヤバいやつ…'],
+      plantStory: '推し活に全財産をつぎ込んだ',
+      payoffTitle: (age) => `【伏線回収】${age}歳からの推し活散財が発覚！金銭感覚NGで婚約ピンチ！`,
+      payoffDesc: (age) => `結婚に向けた貯金開示の場で${age}歳からの課金履歴と貯金ゼロが露呈し、相手が青ざめた…！`,
+      payoffChats: ['婚活で一番シビアなのは結局「金銭感覚」なのよ…', '推し活は計画的にってホントそれ', 'ここから立て直せるか！？'],
+      payoffStory: (age) => `${age}歳からの推し活散財と貯金ゼロが発覚し金銭感覚NGで破談ピンチを招いた`,
+      payoffEffect: (s) => ({
+        charmDelta: -16,
+        incomeDropRatio: 0.35,
+        breakup: false,
+        enterRush: false,
+        setNuma: true
+      })
     }
   ];
 
@@ -2108,21 +2441,38 @@
      UTILITIES
      ========================================================= */
   const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-  const randFloat = (min, max) => min + Math.random() * (max - min);
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const fmtNum = (n) => Math.round(n).toLocaleString('ja-JP');
-  const fmtCompact = (n) => {
-    if (n >= 10000) {
-      const man = n / 10000;
-      return `${man >= 100 ? Math.round(man) : Number(man.toFixed(1))}万人`;
-    }
-    return `${fmtNum(n)}人`;
-  };
+  const fmtIncome = (man) => `${Math.round(man).toLocaleString('ja-JP')}万円`;
   const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
 
-  function getRank(subs) {
-    return RANKS.find((r) => subs >= r.min) || RANKS[RANKS.length - 1];
+  function evaluateFinalRank() {
+    const p = state.partner;
+    // Dランク：沼男と同棲/交際継続、または沼落ち状態で魅力度低迷
+    if (p && p.isNuma) {
+      return RANKS.D;
+    }
+    if (!p && state.mode === 'numa' && state.charm < 48) {
+      return RANKS.D;
+    }
+    // Cランク：31歳時点でフリー（バリキャリ独身生活）
+    if (!p) {
+      return RANKS.C;
+    }
+    // Sランク：年収3,000万級の外資エリート（または2,600万以上＋高魅力度）
+    if (p.income >= 2800 || (p.income >= 2500 && state.charm >= 72)) {
+      return RANKS.S;
+    }
+    // Aランク：年収1,000万以上のハイスペ（丸の内婚）
+    if (p.income >= 1000) {
+      return RANKS.A;
+    }
+    // Bランク：年収420万以上の誠実パートナー（堅実家庭婚）
+    if (p.income >= 420) {
+      return RANKS.B;
+    }
+    // それ以下（低スペック＆魅力度低）
+    return state.charm >= 50 ? RANKS.C : RANKS.D;
   }
 
   /* =========================================================
@@ -2147,12 +2497,13 @@
     btnStart: document.getElementById('btnStart'),
 
     seasonTag: document.getElementById('seasonTag'),
-    monthDisplay: document.getElementById('monthDisplay'),
-    goalPercent: document.getElementById('goalPercent'),
-    subsDisplay: document.getElementById('subsDisplay'),
-    subsGoalFill: document.getElementById('subsGoalFill'),
-    favorDisplay: document.getElementById('favorDisplay'),
-    favorFill: document.getElementById('favorFill'),
+    ageDisplay: document.getElementById('ageDisplay'),
+    partnerStateTag: document.getElementById('partnerStateTag'),
+    partnerDisplay: document.getElementById('partnerDisplay'),
+    partnerIncomeDisplay: document.getElementById('partnerIncomeDisplay'),
+    specGoalFill: document.getElementById('specGoalFill'),
+    charmDisplay: document.getElementById('charmDisplay'),
+    charmFill: document.getElementById('charmFill'),
     stateBadge: document.getElementById('stateBadge'),
     karmaBar: document.getElementById('karmaBar'),
     lamps: [
@@ -2173,8 +2524,9 @@
     resultRankTitle: document.getElementById('resultRankTitle'),
     resultPercentile: document.getElementById('resultPercentile'),
     resultCanvas: document.getElementById('resultCanvas'),
-    bbsTitle: document.getElementById('bbsTitle'),
-    bbsList: document.getElementById('bbsList'),
+    xrayCode: document.getElementById('xrayCode'),
+    xrayBody: document.getElementById('xrayBody'),
+    snsList: document.getElementById('snsList'),
     btnSaveImg: document.getElementById('btnSaveImg'),
     btnPostX: document.getElementById('btnPostX'),
     btnRetry: document.getElementById('btnRetry')
@@ -2184,50 +2536,64 @@
   const slot = new SlotRenderer(document.getElementById('slotCanvas'));
 
   const state = {
-    screen: 'title', // title | game | result
-    seasonCount: 0,
-    bestSubs: 0,
-    setting: 1,
-    month: 1, // 1..12
-    subs: 0,
-    displayedSubs: 0,
-    peakSubs: 0,
-    millionMonth: null,
-    favor: 50,
-    mode: 'normal', // normal | rush | flame
+    screen: 'title',
+    playCount: 0,
+    bestRankScore: 0,
+    bestRankGrade: '',
+    bestIncome: 0,
+
+    setting: 1,       // 裏で抽選する恋愛偏差値設定 1..6
+    turn: 1,          // 1..12 (age = 19 + turn -> 20..31歳)
+    partner: null,    // { job, income, isNuma, numaType? } | null
+    partnerHistoryCount: 0,
+    peakIncome: 0,
+    charm: 50,        // 0..100
+    mode: 'normal',   // normal | rush | numa
     rushTurns: 0,
     rushCount: 0,
-    flameCount: 0,
+    numaCount: 0,
+    numaBandmanHit: false,
+    numaMarriedHit: false,
+    numaFxHit: false,
     isSpinning: false,
+
     karmaFlags: [],
-    history: [0], // start + 12 months
-    peakEvent: { month: 1, title: '底辺チャンネル開設', delta: 0 },
+    charmHistory: [50],   // start + 12 turns
+    incomeHistory: [0],   // start + 12 turns (万円)
     turningPoint: null,
+    peakEvent: null,
+    lastBigEvent: null,
     ledTimer: null,
     ledTick: 0
   };
 
   // Load saved local best safely
   try {
-    const savedBest = parseInt(localStorage.getItem('million_subs_best') || '0', 10);
-    const savedSeason = parseInt(localStorage.getItem('million_subs_seasons') || '0', 10);
-    if (!Number.isNaN(savedBest) && savedBest > 0) state.bestSubs = savedBest;
-    if (!Number.isNaN(savedSeason) && savedSeason > 0) state.seasonCount = savedSeason;
+    const savedScore = parseInt(localStorage.getItem('haisupe_kon_best_score') || '0', 10);
+    const savedGrade = localStorage.getItem('haisupe_kon_best_grade') || '';
+    const savedInc = parseInt(localStorage.getItem('haisupe_kon_best_income') || '0', 10);
+    const savedPlays = parseInt(localStorage.getItem('haisupe_kon_plays') || '0', 10);
+    if (!Number.isNaN(savedScore) && savedScore > 0) state.bestRankScore = savedScore;
+    if (savedGrade) state.bestRankGrade = savedGrade;
+    if (!Number.isNaN(savedInc) && savedInc > 0) state.bestIncome = savedInc;
+    if (!Number.isNaN(savedPlays) && savedPlays > 0) state.playCount = savedPlays;
   } catch (_) {}
 
   function saveBest() {
     try {
-      localStorage.setItem('million_subs_best', String(state.bestSubs));
-      localStorage.setItem('million_subs_seasons', String(state.seasonCount));
+      localStorage.setItem('haisupe_kon_best_score', String(state.bestRankScore));
+      localStorage.setItem('haisupe_kon_best_grade', state.bestRankGrade);
+      localStorage.setItem('haisupe_kon_best_income', String(state.bestIncome));
+      localStorage.setItem('haisupe_kon_plays', String(state.playCount));
     } catch (_) {}
   }
 
   function updateBestLabel() {
-    if (state.bestSubs > 0) {
-      const rank = getRank(state.bestSubs);
-      els.bestRecord.innerHTML = `自己ベスト: <strong>${fmtNum(state.bestSubs)}人</strong>（${rank.title}）`;
+    if (state.bestRankGrade && RANKS[state.bestRankGrade]) {
+      const r = RANKS[state.bestRankGrade];
+      els.bestRecord.innerHTML = `自己ベスト: <strong>【${r.grade}ランク】${r.shortTitle}</strong>（最高相手年収 ${fmtIncome(state.bestIncome)}）`;
     } else {
-      els.bestRecord.innerHTML = `自己ベスト: <strong>まだ記録なし（目標：100万人）</strong>`;
+      els.bestRecord.innerHTML = `自己ベスト: <strong>まだ記録なし（目標：Sランク・年収3,000万玉の輿婚）</strong>`;
     }
   }
 
@@ -2237,12 +2603,11 @@
     els.screenGame.classList.toggle('active', name === 'game');
     els.screenResult.classList.toggle('active', name === 'result');
     if (name !== 'game') {
-      els.appShell.classList.remove('rush-mode', 'flame-mode');
+      els.appShell.classList.remove('rush-mode', 'numa-mode');
     }
     window.scrollTo(0, 0);
   }
 
-  // LED Animation Loop
   function startLedLoop() {
     if (state.ledTimer) clearInterval(state.ledTimer);
     state.ledTimer = setInterval(() => {
@@ -2252,11 +2617,11 @@
         if (state.screen === 'game' && state.mode === 'rush') {
           const colors = ['on-gold', 'on-pink', 'on-cyan', 'on-green'];
           dot.classList.add(colors[(i + state.ledTick) % colors.length]);
-        } else if (state.screen === 'game' && state.mode === 'flame') {
-          if ((i + state.ledTick) % 2 === 0) dot.classList.add('on-red');
+        } else if (state.screen === 'game' && state.mode === 'numa') {
+          if ((i + state.ledTick) % 2 === 0) dot.classList.add('on-purple');
         } else {
           if (i === state.ledTick % els.ledDots.length) {
-            dot.classList.add(state.ledTick % 14 < 7 ? 'on-cyan' : 'on-pink');
+            dot.classList.add(state.ledTick % 14 < 7 ? 'on-pink' : 'on-gold');
           }
         }
       });
@@ -2295,92 +2660,95 @@
     setTimeout(() => els.toast.classList.remove('show'), 2100);
   }
 
-  // Smooth Subscriber Number Counter
-  let subAnimFrame = null;
-  function animateSubsTo(target, isDrop = false) {
-    if (subAnimFrame) cancelAnimationFrame(subAnimFrame);
-    const startVal = state.displayedSubs;
-    const startTime = performance.now();
-    const duration = 420;
-
-    els.subsDisplay.classList.remove('bump', 'drop');
-    if (target > startVal) els.subsDisplay.classList.add('bump');
-    else if (isDrop) els.subsDisplay.classList.add('drop');
-
-    const step = (now) => {
-      const t = clamp((now - startTime) / duration, 0, 1);
-      const eased = 1 - Math.pow(1 - t, 3);
-      state.displayedSubs = Math.round(startVal + (target - startVal) * eased);
-      els.subsDisplay.textContent = `${fmtNum(state.displayedSubs)}人`;
-      if (t < 1) {
-        subAnimFrame = requestAnimationFrame(step);
-      } else {
-        state.displayedSubs = target;
-        els.subsDisplay.textContent = `${fmtNum(target)}人`;
-        setTimeout(() => els.subsDisplay.classList.remove('bump', 'drop'), 180);
-      }
-    };
-    subAnimFrame = requestAnimationFrame(step);
-  }
-
   function updateHUD() {
-    els.monthDisplay.innerHTML = `${Math.min(state.month, 12)}<span> / 12ヶ月目</span>`;
-    els.seasonTag.textContent = `転生 #${state.seasonCount}`;
+    const shownAge = Math.min(19 + state.turn, 31);
+    const shownTurn = Math.min(state.turn, 12);
+    els.ageDisplay.innerHTML = `${shownAge}歳<span> (${shownTurn}/12)</span>`;
+    els.seasonTag.textContent = `挑戦 #${state.playCount}`;
 
-    const pct = Math.min(100, (state.subs / 1000000) * 100);
-    els.goalPercent.textContent = state.subs >= 1000000
-      ? '🎉 100万人達成!!'
-      : `目標まで ${pct.toFixed(pct < 1 ? 2 : 1)}%`;
-    els.subsGoalFill.style.width = `${Math.max(pct, state.subs > 0 ? 1.5 : 0)}%`;
+    // Partner Status
+    els.partnerDisplay.className = 'partner-value';
+    els.partnerIncomeDisplay.className = 'partner-income';
 
-    els.favorDisplay.textContent = `${state.favor}%`;
-    els.favorFill.style.width = `${state.favor}%`;
+    if (!state.partner) {
+      els.partnerStateTag.textContent = 'フリー';
+      els.partnerDisplay.classList.add('free');
+      els.partnerDisplay.textContent = 'フリー（恋人なし）';
+      els.partnerIncomeDisplay.textContent = state.mode === 'numa' ? 'メンタル回復中…次こそ良縁を' : '運命の出会いを待機中';
+      els.specGoalFill.style.width = '0%';
+    } else if (state.partner.isNuma) {
+      els.partnerStateTag.textContent = '交際中（危険）';
+      els.partnerDisplay.classList.add('numa');
+      els.partnerDisplay.textContent = `交際中：${state.partner.job}`;
+      els.partnerIncomeDisplay.classList.add('numa');
+      els.partnerIncomeDisplay.textContent = `推定年収 ${fmtIncome(state.partner.income)} ／ 沼男アラート`;
+      els.specGoalFill.style.width = '6%';
+    } else {
+      const isHigh = state.partner.income >= 1000;
+      els.partnerStateTag.textContent = isHigh ? '交際中（ハイスペ）' : '交際中';
+      if (isHigh) {
+        els.partnerDisplay.classList.add('high');
+        els.partnerIncomeDisplay.classList.add('high');
+      }
+      els.partnerDisplay.textContent = `交際中：${state.partner.job}`;
+      els.partnerIncomeDisplay.textContent = `年収 ${fmtIncome(state.partner.income)}${state.partner.income >= 3000 ? ' 👑玉の輿圏内!!' : (isHigh ? ' ✨上位1%圏内' : '')}`;
+      const pct = clamp((state.partner.income / 3000) * 100, 6, 100);
+      els.specGoalFill.style.width = `${pct}%`;
+    }
 
-    // State Badge & Bezel Theme
+    // Charm Gauge
+    els.charmDisplay.textContent = `${state.charm}%`;
+    els.charmFill.style.width = `${state.charm}%`;
+
+    // State Badge & Shell Theme
     els.stateBadge.className = 'state-badge';
-    els.appShell.classList.remove('rush-mode', 'flame-mode');
+    els.appShell.classList.remove('rush-mode', 'numa-mode');
     slot.isRushVisual = false;
 
     if (state.mode === 'rush') {
       els.stateBadge.classList.add('rush');
-      els.stateBadge.textContent = `🔥 バズりRUSH (残${state.rushTurns}T)`;
+      els.stateBadge.textContent = `✨ モテ期RUSH中 (残${state.rushTurns}T)`;
       els.appShell.classList.add('rush-mode');
       slot.isRushVisual = true;
-    } else if (state.mode === 'flame') {
-      els.stateBadge.classList.add('flame');
-      els.stateBadge.textContent = '⚠ 炎上中';
-      els.appShell.classList.add('flame-mode');
+    } else if (state.mode === 'numa') {
+      els.stateBadge.classList.add('numa');
+      els.stateBadge.textContent = '🕳️ 沼落ち中';
+      els.appShell.classList.add('numa-mode');
     } else {
-      els.stateBadge.textContent = '通常配信中';
+      els.stateBadge.textContent = '通常';
     }
 
-    // Spin button styling & label
+    // Spin button styling & text
     els.btnSpin.className = 'btn-spin';
-    if (state.month > 12) {
+    if (state.turn > 12) {
       els.btnSpin.classList.add('final-btn');
-      els.btnSpin.textContent = '🏆 12ヶ月の結果を見る！';
-      els.spinHint.textContent = '運命の称号＆裏設定がついに明かされる…！';
+      els.btnSpin.textContent = '💍 31歳の最終結果を見る！';
+      els.spinHint.textContent = '運命の結末＆裏の恋愛偏差値（設定1〜6）を公開…！';
     } else if (state.mode === 'rush') {
       els.btnSpin.classList.add('rush-btn');
-      els.btnSpin.textContent = `⚡ RUSH配信を回す！（${state.month}ヶ月目）`;
-      els.spinHint.textContent = `確変中！登録者1.5倍〜2.5倍チャンス（残り${state.rushTurns}ターン）`;
-    } else if (state.month === 12) {
+      els.btnSpin.textContent = `✨ モテ期RUSHを回す！（${shownAge}歳）`;
+      els.spinHint.textContent = `確変中！魅力度＆相手年収が跳ね上がる（残り${state.rushTurns}ターン）`;
+    } else if (state.mode === 'numa') {
+      els.btnSpin.classList.add('numa-btn');
+      els.btnSpin.textContent = `🕳️ 沼から這い上がる！（${shownAge}歳）`;
+      els.spinHint.textContent = '沼落ち中…！良縁かモテ期を引いて抜け出せ！';
+    } else if (state.turn === 12) {
       els.btnSpin.classList.add('final-btn');
-      els.btnSpin.textContent = '🌟 ラスト配信を回す！（12ヶ月目）';
-      els.spinHint.textContent = '最終月！奇跡のラストスパートを決めろ！';
+      els.btnSpin.textContent = '🌟 運命の31歳を回す！（ラストターン）';
+      els.spinHint.textContent = '最終年！31歳で最高のハイスペ婚を掴み取れ！';
     } else {
-      els.btnSpin.textContent = `🎰 配信スタート！（${state.month}ヶ月目）`;
-      els.spinHint.textContent = 'Spaceキーまたはボタンタップで高速回転';
+      els.btnSpin.textContent = `💍 ${shownAge}歳を回す！（${state.turn} / 12年）`;
+      els.spinHint.textContent = '親指1本で連打OK！Spaceキーでも高速回転';
     }
   }
 
-  function renderChat(lines, isFlame = false) {
-    const names = ['匿名ニキ', 'ガチ恋勢', '切り抜き職人', '古参リスナー', '海外ニキ', '初見さん', 'スパチャ民', '通りすがり'];
-    const colors = isFlame
-      ? ['#ff5555', '#ff9966', '#ff3b7f']
-      : ['#00e5ff', '#ffd000', '#ff69b4', '#7dffb3', '#b388ff'];
+  function renderChat(lines, isNuma = false) {
+    const names = ['親友ミカ', '会社の先輩', '婚活仲間ユイ', '美容師さん', '大学の同期', 'SNSのフォロワー', '姉', '恋のレントゲン'];
+    const colors = isNuma
+      ? ['#ff5c8a', '#d285ff', '#ff8c66']
+      : ['#ff85b7', '#ffd466', '#4cd8ff', '#5ef2b6', '#d8a6ff'];
     els.chatBox.innerHTML = lines.slice(0, 3).map((text, idx) => {
-      const user = names[(state.month * 3 + idx * 5 + randInt(0, 7)) % names.length];
+      const user = names[(state.turn * 3 + idx * 5 + randInt(0, 7)) % names.length];
       const color = colors[idx % colors.length];
       return `<div class="chat-line"><span class="chat-user" style="color:${color};">${user}</span>${text}</div>`;
     }).join('');
@@ -2397,54 +2765,56 @@
       const cls = `karma-chip ${k.polarity}${k.resolved ? ' resolved' : ''}`;
       const icon = k.polarity === 'good' ? '✨' : '💣';
       const suffix = k.resolved ? ' (回収済)' : '';
-      return `<span class="${cls}">${icon}${k.month}月:${k.chipLabel}${suffix}</span>`;
+      return `<span class="${cls}">${icon}${k.age}歳:${k.chipLabel}${suffix}</span>`;
     }).join('');
     els.karmaBar.innerHTML = `<span class="karma-bar-label">🔮伏線:</span>${chips}`;
   }
 
   /* =========================================================
-     START / RESET NEW RUN (Secret Setting 1-6 Drawn Here!)
+     START / RESET NEW RUN (Secret 恋愛偏差値 1-6 Drawn Here!)
      ========================================================= */
   function startNewGame() {
     sound.init();
     sound.playStart();
 
-    state.seasonCount++;
+    state.playCount++;
     saveBest();
 
-    // Secretly draw Setting 1..6 (hidden until Ending)
     state.setting = randInt(1, 6);
-    state.month = 1;
-    state.subs = 0;
-    state.displayedSubs = 0;
-    state.peakSubs = 0;
-    state.millionMonth = null;
-    state.favor = 50;
+    state.turn = 1;
+    state.partner = null;
+    state.partnerHistoryCount = 0;
+    state.peakIncome = 0;
+    state.charm = 50;
     state.mode = 'normal';
     state.rushTurns = 0;
     state.rushCount = 0;
-    state.flameCount = 0;
+    state.numaCount = 0;
+    state.numaBandmanHit = false;
+    state.numaMarriedHit = false;
+    state.numaFxHit = false;
     state.isSpinning = false;
     state.karmaFlags = [];
-    state.history = [0];
-    state.peakEvent = { month: 1, title: '底辺からの静かな船出', delta: 0 };
+    state.charmHistory = [50];
+    state.incomeHistory = [0];
     state.turningPoint = null;
+    state.peakEvent = null;
+    state.lastBigEvent = null;
 
     els.freezeCurtain.classList.remove('active', 'show-text');
-    els.freezeWarning.textContent = '⚠ 炎上フリーズ ⚠';
-    els.freezeSub.textContent = 'EMERGENCY CANCEL ALERT';
+    els.freezeWarning.textContent = '⚠ 沼落ちフリーズ ⚠';
+    els.freezeSub.textContent = 'NUMA TRAP DETECTED';
 
-    els.subsDisplay.textContent = '0人';
     els.eventCard.className = 'event-card';
-    els.eventTag.textContent = '配信待機中';
+    els.eventTag.textContent = '20歳・婚活スタート';
     els.eventDelta.textContent = '';
     els.eventDelta.className = 'event-delta';
-    els.eventTitle.textContent = '底辺チャンネル開設！最初の配信を回そう';
-    els.eventDesc.textContent = '裏設定は極秘抽選済み…！親指1本の12回連打で上位0.1%の壁を突破しろ！';
+    els.eventTitle.textContent = '20歳・婚活サバイバル開幕！最初のリールを回そう';
+    els.eventDesc.textContent = '裏で「あなたの恋愛偏差値（設定1〜6）」を極秘抽選済み…！親指1本の12回連打で31歳まで駆け抜けろ！';
     renderChat([
-      'チャンネル開設おめでとう！まずは1ヶ月目！',
-      '前半の行動が後半に刺さるかも…気をつけて！',
-      '目標は登録者100万人！いっけえええ！'
+      '20歳おめでとう！年収1,000万超えは1%未満の狭き門だよ！',
+      '20〜24歳の行動は後半(27〜31歳)で伏線回収されます…',
+      '沼男トラップをすり抜けて玉の輿を掴み取れ！'
     ]);
     renderKarmaBar();
 
@@ -2462,16 +2832,18 @@
      ========================================================= */
   function rollTurnOutcome() {
     const cfg = SETTING_CONFIG[state.setting];
-    const currentMonth = state.month;
+    const currentTurn = state.turn;
+    const currentAge = 19 + currentTurn; // 20..31
 
     // ---------------------------------------------------------
-    // GIMMICK 2 (Late Game 8-12M): 伏線回収（カルマ）発動チェック
+    // 1. 後半（27〜31歳：turn 8〜12）自動伏線回収チェック
     // ---------------------------------------------------------
     const unresolvedKarma = state.karmaFlags.find((k) => !k.resolved);
-    if (unresolvedKarma && currentMonth >= 8) {
-      const readyToPayoff = state.subs >= 300 || currentMonth >= 10;
-      const payoffChance = currentMonth === 12 ? 1.0 : (currentMonth === 11 ? 0.85 : 0.45);
-      if (readyToPayoff && Math.random() < payoffChance) {
+    if (unresolvedKarma && currentAge >= 27) {
+      const payoffChance = currentAge === 31 ? 0.92 : (currentAge === 30 ? 0.78 : 0.42);
+      // 31歳時点で善伏線が残っていたら必ず回収、悪伏線も高確率で回収
+      const forceGood = currentAge === 31 && unresolvedKarma.polarity === 'good';
+      if (forceGood || Math.random() < payoffChance) {
         const def = KARMA_DEFS.find((d) => d.id === unresolvedKarma.id);
         const eff = def.payoffEffect(state);
         const isGood = def.polarity === 'good';
@@ -2481,119 +2853,117 @@
           karmaDef: def,
           polarity: def.polarity,
           tier: isGood ? 'karma-good' : 'karma-bad',
-          tag: isGood ? '🔮 伏線回収（神展開!!）' : '💀 伏線回収（因果応報…）',
-          title: def.payoffTitle(unresolvedKarma.month),
-          desc: def.payoffDesc(unresolvedKarma.month),
+          tag: isGood ? '🔮 伏線回収（神展開!!）' : '💀 伏線回収（過去のツケ…）',
+          title: def.payoffTitle(unresolvedKarma.age),
+          desc: def.payoffDesc(unresolvedKarma.age),
           chats: def.payoffChats,
-          delta: eff.delta,
-          lossPct: eff.lossPct || null,
-          mult: null,
-          favorDelta: eff.favorDelta,
-          enterRush: !!eff.enterRush,
-          setFlame: !!eff.setFlame,
-          reels: isGood ? ['SEVEN', 'CROWN', 'SEVEN'] : ['SKULL', 'SKULL', 'SKULL'],
+          charmDelta: eff.charmDelta,
+          eff,
+          reels: isGood ? ['SEVEN', 'RING', 'SEVEN'] : ['NUMA', 'NUMA', 'NUMA'],
           chanceTenpai: isGood,
-          payline: isGood ? 'rainbow' : '#ff2525'
+          payline: isGood ? 'rainbow' : '#ff304f'
         };
       }
     }
 
     // ---------------------------------------------------------
-    // GIMMICK 2 (Early Game 1-5M): 伏線フラグ（カルマ）仕込みチェック
+    // 2. 前半（20〜24歳：turn 1〜5）伏線フラグ仕込みチェック
     // ---------------------------------------------------------
-    if (currentMonth >= 1 && currentMonth <= 5 && state.mode !== 'rush' && state.karmaFlags.length < 2) {
-      const mustPlant = currentMonth === 5 && state.karmaFlags.length === 0;
-      const plantProb = state.karmaFlags.length === 0 ? 0.42 : 0.24;
+    if (currentAge >= 20 && currentAge <= 24 && state.mode !== 'rush' && state.karmaFlags.length < 2) {
+      const mustPlant = currentAge === 24 && state.karmaFlags.length === 0;
+      const plantProb = state.karmaFlags.length === 0 ? 0.45 : 0.25;
       if (mustPlant || Math.random() < plantProb) {
         const usedIds = new Set(state.karmaFlags.map((k) => k.id));
         const available = KARMA_DEFS.filter((d) => !usedIds.has(d.id));
         if (available.length > 0) {
-          // Slight bias by setting while keeping both polarities always possible
-          const preferGood = Math.random() < (0.35 + state.setting * 0.06);
-          const pool = available.filter((d) => d.polarity === (preferGood ? 'good' : 'bad'));
-          const def = pick(pool.length ? pool : available);
-          const delta = randInt(def.plantDelta[0], def.plantDelta[1]);
-          const reelSym = def.plantTier === 'green' ? 'CLIP' : (def.plantTier === 'blue' ? 'MIC' : 'CHAT');
+          // 善フラグ(help_friend)も適度に出やすく調整（高設定ほど善伏線寄り）
+          const goodDef = available.find((d) => d.polarity === 'good');
+          const goodChance = 0.28 + state.setting * 0.06;
+          let def;
+          if (goodDef && Math.random() < goodChance) {
+            def = goodDef;
+          } else {
+            const badPool = available.filter((d) => d.polarity === 'bad');
+            def = pick(badPool.length ? badPool : available);
+          }
+          const reelSym = def.plantTier === 'blue' ? 'COSME' : 'CAFE';
           return {
             type: 'karma_plant',
             karmaDef: def,
             tier: def.plantTier,
-            tag: `🔮 伏線フラグ（${def.polarity === 'good' ? '善' : '業'}）`,
+            tag: `🔮 伏線フラグ（${def.polarity === 'good' ? '人徳' : '波乱'}）`,
             title: def.plantTitle,
-            desc: `${def.plantDesc}（※後半に影響する予感…）`,
+            desc: `${def.plantDesc}（※27〜31歳に影響する予感…）`,
             chats: def.plantChats,
-            delta,
-            mult: null,
-            favorDelta: def.plantFavor,
+            charmDelta: def.plantCharm,
             reels: [reelSym, reelSym, reelSym],
-            chanceTenpai: def.plantTier === 'green',
-            payline: def.plantTier === 'green' ? '#00e676' : (def.plantTier === 'blue' ? '#3bb4ff' : null)
+            chanceTenpai: false,
+            payline: def.plantTier === 'blue' ? '#4cd8ff' : null
           };
         }
       }
     }
 
-    // Case 1: Already inside バズりRUSH中 (3ターン確変)
+    // ---------------------------------------------------------
+    // 3. モテ期RUSH中（3ターン確変）
+    // ---------------------------------------------------------
     if (state.mode === 'rush' && state.rushTurns > 0) {
-      const rushFlameChance = state.favor <= 25 ? 0.09 : (state.setting <= 2 ? 0.05 : 0.025);
-      if (state.subs >= 1000 && Math.random() < rushFlameChance) {
-        return buildFlameOutcome(currentMonth, true);
+      // 極稀に油断して沼落ち（低設定＆低魅力度のみ少しリスク）
+      const rushNumaRisk = state.setting <= 2 && state.charm < 55 ? 0.05 : 0.015;
+      if (Math.random() < rushNumaRisk) {
+        return buildNumaOutcome(true);
       }
-
-      const [minM, maxM] = cfg.rushMult;
-      const favorBonus = (state.favor - 50) * 0.0025;
-      const mult = clamp(randFloat(minM, maxM) + favorBonus, 1.5, 2.5);
-      const baseSubs = Math.max(state.subs, 5000);
-      const newSubs = Math.round(baseSubs * mult);
-      const delta = Math.max(newSubs - state.subs, 5000);
-      const extended = Math.random() < cfg.rushExtend && currentMonth < 12;
       const ev = pick(EVENTS.rushLoop);
-
+      const boost = randInt(cfg.rushBoost[0], cfg.rushBoost[1]);
+      const extended = Math.random() < cfg.rushExtend && currentTurn < 12;
+      const charmGain = randInt(8, 14);
       return {
         type: 'rush_loop',
         tier: extended ? 'rainbow' : 'gold',
-        tag: extended ? '🌈 バズりRUSH上乗せ!!' : '⚡ バズりRUSH確変中',
-        title: extended ? `${ev.title}（+2T継続!!）` : ev.title,
+        tag: extended ? '🌈 モテ期RUSH上乗せ!!' : '✨ モテ期RUSH確変中',
+        title: extended ? `${ev.title}（+1T延長!!）` : ev.title,
         desc: ev.desc,
         chats: ev.chats,
-        delta,
-        mult,
-        favorDelta: randInt(4, 10),
+        charmDelta: charmGain,
+        incomeBoost: boost,
         extended,
-        reels: extended ? ['SEVEN', 'SEVEN', 'SEVEN'] : ['STAR', 'STAR', 'STAR'],
+        reels: extended ? ['SEVEN', 'SEVEN', 'SEVEN'] : ['HEART', 'HEART', 'HEART'],
         chanceTenpai: true,
-        payline: extended ? 'rainbow' : '#ffd000'
+        payline: extended ? 'rainbow' : '#ffd466'
       };
     }
 
-    // Case 2: Normal or Flame-recovery state
+    // ---------------------------------------------------------
+    // 4. 通常 / 沼落ち中の抽選
+    // ---------------------------------------------------------
     const w = { ...cfg.weights };
 
-    // Favorability modifiers
-    if (state.favor >= 70) {
-      w.rush += 4.5;
-      w.red += 3.5;
-      w.flame *= 0.6;
-    } else if (state.favor <= 30) {
-      w.white += 7;
-      w.flame *= 1.65;
+    // 魅力度補正
+    if (state.charm >= 72) {
+      w.rush += 5;
+      w.red += 4;
+      w.numa *= 0.6;
+    } else if (state.charm <= 32) {
+      w.white += 6;
+      w.numa *= 1.45;
     }
 
-    // Flame recovery turn modifier
-    if (state.mode === 'flame') {
-      w.flame *= 1.25;
-      w.blue += 5;
+    // 沼落ち中は沼がやや続きやすいが、脱出チャンスも残す
+    if (state.mode === 'numa') {
+      w.numa *= 1.15;
+      w.blue += 6;
+      w.green += 4;
     }
 
-    // Protect Turn 1 or near-zero subs from Flameout
-    if (currentMonth === 1 || state.subs < 100) {
-      w.flame = 0;
+    // 1ターン目（20歳）はいきなり沼フリーズしないよう保護
+    if (currentTurn === 1) {
+      w.numa = 0;
     }
 
-    const total = w.white + w.blue + w.green + w.red + w.rush + w.flame;
+    const total = w.white + w.blue + w.green + w.red + w.rush + w.numa;
     let r = Math.random() * total;
     let rolled = 'white';
-    for (const key of ['white', 'blue', 'green', 'red', 'rush', 'flame']) {
+    for (const key of ['white', 'blue', 'green', 'red', 'rush', 'numa']) {
       r -= w[key];
       if (r <= 0) {
         rolled = key;
@@ -2601,34 +2971,22 @@
       }
     }
 
-    if (rolled === 'flame') {
-      return buildFlameOutcome(currentMonth, false);
+    if (rolled === 'numa') {
+      return buildNumaOutcome(false);
     }
 
     if (rolled === 'rush') {
       const ev = pick(EVENTS.rushEnter);
-      let delta;
-      let mult = null;
-      if (state.subs < 8000) {
-        delta = randInt(9000, 26000);
-      } else {
-        mult = randFloat(1.5, 2.0);
-        delta = Math.max(Math.round(state.subs * (mult - 1)) + randInt(5000, 15000), 15000);
-      }
-      if (currentMonth === 12) {
-        mult = randFloat(2.0, 2.5);
-        delta = Math.max(Math.round(Math.max(state.subs, 20000) * (mult - 1)) + 30000, 50000);
-      }
+      const boost = currentTurn === 12 ? randInt(750, 1150) : randInt(480, 780);
       return {
         type: 'rush_enter',
         tier: 'rainbow',
-        tag: '🌈 バズりRUSH突入!!',
+        tag: '🌈 モテ期RUSH突入!!',
         title: ev.title,
-        desc: currentMonth === 12 ? '最終月に奇跡の大バズり炸裂!! 登録者が爆発的に急増!!' : ev.desc,
+        desc: currentTurn === 12 ? '31歳ラストに奇跡のモテ期到来!! 超ハイスペから熱烈プロポーズ!!' : ev.desc,
         chats: ev.chats,
-        delta,
-        mult,
-        favorDelta: randInt(10, 18),
+        charmDelta: randInt(11, 16),
+        incomeBoost: boost,
         reels: ['SEVEN', 'SEVEN', 'SEVEN'],
         chanceTenpai: true,
         payline: 'rainbow'
@@ -2637,45 +2995,40 @@
 
     if (rolled === 'red') {
       const ev = pick(EVENTS.red);
-      const delta = randInt(10000, 30000);
       return {
-        type: 'buzz_red',
+        type: 'destiny_red',
         tier: 'red',
-        tag: '🔥 プチバズ（赤）',
+        tag: '💍 運命の出会い（赤）',
         title: ev.title,
         desc: ev.desc,
         chats: ev.chats,
-        delta,
-        mult: null,
-        favorDelta: randInt(6, 12),
-        reels: ['CROWN', 'CROWN', 'CROWN'],
+        charmDelta: ev.charm,
+        eventData: ev,
+        reels: ['RING', 'RING', 'RING'],
         chanceTenpai: true,
-        payline: '#ff3d5a'
+        payline: '#ff3d8a'
       };
     }
 
     if (rolled === 'green') {
       const ev = pick(EVENTS.green);
-      const delta = randInt(2000, 9500);
       return {
-        type: 'buzz_green',
+        type: 'destiny_green',
         tier: 'green',
-        tag: '✨ プチバズ（緑）',
+        tag: '🥂 運命の出会い（緑）',
         title: ev.title,
         desc: ev.desc,
         chats: ev.chats,
-        delta,
-        mult: null,
-        favorDelta: randInt(3, 8),
-        reels: ['CLIP', 'CLIP', 'CLIP'],
+        charmDelta: ev.charm,
+        eventData: ev,
+        reels: ['CHAMP', 'CHAMP', 'CHAMP'],
         chanceTenpai: Math.random() < 0.65,
-        payline: '#00e676'
+        payline: '#1ee69a'
       };
     }
 
     if (rolled === 'blue') {
       const ev = pick(EVENTS.blue);
-      const delta = randInt(150, 500);
       const fakeTenpai = Math.random() < 0.25;
       return {
         type: 'normal_blue',
@@ -2684,18 +3037,15 @@
         title: ev.title,
         desc: ev.desc,
         chats: ev.chats,
-        delta,
-        mult: null,
-        favorDelta: randInt(1, 5),
-        reels: fakeTenpai ? ['MIC', 'MIC', 'CHAT'] : ['MIC', 'MIC', 'MIC'],
+        charmDelta: ev.charm,
+        eventData: ev,
+        reels: fakeTenpai ? ['COSME', 'COSME', 'CAFE'] : ['COSME', 'COSME', 'COSME'],
         chanceTenpai: fakeTenpai,
-        payline: '#3bb4ff'
+        payline: '#4cd8ff'
       };
     }
 
-    // Normal White (+10 ~ +140)
     const ev = pick(EVENTS.white);
-    const delta = randInt(10, 140);
     return {
       type: 'normal_white',
       tier: 'white',
@@ -2703,45 +3053,233 @@
       title: ev.title,
       desc: ev.desc,
       chats: ev.chats,
-      delta,
-      mult: null,
-      favorDelta: randInt(-2, 2),
-      reels: ['CHAT', 'MIC', 'CHAT'],
+      charmDelta: ev.charm,
+      eventData: ev,
+      reels: ['CAFE', 'COSME', 'CAFE'],
       chanceTenpai: false,
       payline: null
     };
   }
 
-  function buildFlameOutcome(currentMonth, fromRush) {
-    const ev = pick(EVENTS.flame);
-    const lossRatio = randFloat(0.30, 0.60);
-    const lost = Math.max(1, Math.round(state.subs * lossRatio));
+  function buildNumaOutcome(fromRush) {
+    // 交際中のハイスペがいる時は「実は既婚者だった」の破壊力がリアルで出やすくする
+    let ev;
+    if (state.partner && !state.partner.isNuma && state.partner.income >= 1000 && Math.random() < 0.45) {
+      ev = EVENTS.numa.find((e) => e.id === 'married');
+    } else {
+      const pool = (!state.partner)
+        ? EVENTS.numa.filter((e) => e.id !== 'married')
+        : EVENTS.numa;
+      ev = pick(pool);
+    }
     return {
-      type: 'flame',
-      tier: 'flame',
-      tag: '💀 炎上フリーズ',
-      title: fromRush ? `調子に乗って炎上！${ev.title}` : ev.title,
-      desc: `${ev.desc}（登録者が${Math.round(lossRatio * 100)}%減少…）`,
+      type: 'numa',
+      tier: 'numa',
+      tag: '🕳️ 沼落ちフリーズ',
+      title: fromRush ? `モテ期で油断し転落！${ev.title}` : ev.title,
+      desc: ev.desc,
       chats: ev.chats,
-      delta: -lost,
-      lossPct: Math.round(lossRatio * 100),
-      mult: null,
-      favorDelta: -randInt(16, 28),
-      reels: ['SKULL', 'SKULL', 'SKULL'],
+      charmDelta: ev.charmDelta,
+      eventData: ev,
+      reels: ['NUMA', 'NUMA', 'NUMA'],
       chanceTenpai: false,
-      payline: '#ff2525'
+      payline: '#b43cff'
     };
   }
 
   /* =========================================================
-     SPIN EXECUTION & CHOREOGRAPHY (親指1本・脳死連打45秒設計)
+     PARTNER MUTATION HELPER
+     ========================================================= */
+  function setNewPartner(newPartner) {
+    if (!state.partner || state.partner.job !== newPartner.job || state.partner.isNuma !== newPartner.isNuma) {
+      state.partnerHistoryCount++;
+    }
+    state.partner = { ...newPartner };
+    if (!state.partner.isNuma && state.partner.income > state.peakIncome) {
+      state.peakIncome = state.partner.income;
+    }
+  }
+
+  function applyOutcomeToState(outcome, currentAge) {
+    let deltaText = '';
+    let deltaClass = 'delta-pos';
+
+    // Apply Charm
+    state.charm = clamp(state.charm + outcome.charmDelta, 5, 100);
+
+    if (outcome.type === 'karma_plant') {
+      state.karmaFlags.push({
+        id: outcome.karmaDef.id,
+        age: currentAge,
+        chipLabel: outcome.karmaDef.chipLabel,
+        polarity: outcome.karmaDef.polarity,
+        plantTitle: outcome.karmaDef.plantTitle,
+        plantStory: outcome.karmaDef.plantStory,
+        resolved: false,
+        resolvedAge: null,
+        resolvedStory: ''
+      });
+      renderKarmaBar();
+      deltaText = `魅力 ${outcome.charmDelta >= 0 ? '+' : ''}${outcome.charmDelta}% ／ 🔮伏線記録`;
+      deltaClass = outcome.karmaDef.polarity === 'good' ? 'delta-pos' : 'delta-big';
+    } else if (outcome.type === 'karma_payoff') {
+      const eff = outcome.eff;
+      outcome.karmaFlag.resolved = true;
+      outcome.karmaFlag.resolvedAge = currentAge;
+      outcome.karmaFlag.resolvedStory = outcome.karmaDef.payoffStory(outcome.karmaFlag.age);
+      renderKarmaBar();
+
+      if (outcome.polarity === 'good') {
+        setNewPartner(eff.grantPartner);
+        state.rushCount++;
+        state.mode = 'rush';
+        state.rushTurns = 3;
+        deltaText = `年収${fmtIncome(state.partner.income)}＆RUSH突入!!`;
+        deltaClass = 'delta-big';
+      } else {
+        state.numaCount++;
+        state.mode = 'numa';
+        state.rushTurns = 0;
+        if (eff.breakup) {
+          state.partner = null;
+          deltaText = `破談危機でフリー転落 ／ 魅力${outcome.charmDelta}%`;
+        } else if (state.partner && !state.partner.isNuma) {
+          const reduced = Math.max(420, Math.round(state.partner.income * (1 - eff.incomeDropRatio)));
+          state.partner.income = reduced;
+          state.partner.job = resolvePartnerJobByIncome(reduced, state.partner.job);
+          deltaText = `相手スペックダウン ／ 魅力${outcome.charmDelta}%`;
+        } else {
+          deltaText = `大ダメージ ／ 魅力${outcome.charmDelta}%`;
+        }
+        deltaClass = 'delta-neg';
+      }
+    } else if (outcome.type === 'numa') {
+      const ev = outcome.eventData;
+      state.numaCount++;
+      state.mode = 'numa';
+      state.rushTurns = 0;
+      if (ev.id === 'bandman') state.numaBandmanHit = true;
+      if (ev.id === 'married') state.numaMarriedHit = true;
+      if (ev.id === 'fx_bro') state.numaFxHit = true;
+
+      if (ev.partnerAction === 'breakup') {
+        state.partner = null;
+        deltaText = `強制破局(フリー) ／ 魅力${outcome.charmDelta}%`;
+      } else {
+        setNewPartner(ev.numaPartner);
+        deltaText = `沼男と交際開始 ／ 魅力${outcome.charmDelta}%`;
+      }
+      deltaClass = 'delta-neg';
+    } else if (outcome.type === 'rush_enter') {
+      state.rushCount++;
+      state.mode = 'rush';
+      state.rushTurns = 3;
+      const baseInc = (state.partner && !state.partner.isNuma) ? state.partner.income : randInt(1050, 1450);
+      const nextInc = Math.min(3600, baseInc + outcome.incomeBoost);
+      setNewPartner({
+        job: resolvePartnerJobByIncome(nextInc),
+        income: nextInc,
+        isNuma: false
+      });
+      deltaText = `年収${fmtIncome(nextInc)}!! 魅力+${outcome.charmDelta}%`;
+      deltaClass = 'delta-big';
+    } else if (outcome.type === 'rush_loop') {
+      const baseInc = (state.partner && !state.partner.isNuma) ? state.partner.income : 1200;
+      const nextInc = Math.min(3800, baseInc + outcome.incomeBoost);
+      setNewPartner({
+        job: resolvePartnerJobByIncome(nextInc),
+        income: nextInc,
+        isNuma: false
+      });
+      state.rushTurns--;
+      if (outcome.extended) state.rushTurns += 1;
+      if (state.rushTurns <= 0) {
+        state.mode = 'normal';
+        state.rushTurns = 0;
+      }
+      deltaText = `年収+${outcome.incomeBoost}万→${fmtIncome(nextInc)}!!`;
+      deltaClass = 'delta-big';
+    } else if (outcome.type === 'destiny_red' || outcome.type === 'destiny_green') {
+      const ev = outcome.eventData;
+      if (state.mode === 'numa') state.mode = 'normal';
+      if (state.partner && !state.partner.isNuma && state.partner.income >= ev.partner.income) {
+        const bump = randInt(ev.bumpIncome[0], ev.bumpIncome[1]);
+        const nextInc = Math.min(3600, state.partner.income + bump);
+        setNewPartner({
+          job: resolvePartnerJobByIncome(nextInc, state.partner.job),
+          income: nextInc,
+          isNuma: false
+        });
+        deltaText = `昇格+${bump}万→${fmtIncome(nextInc)}`;
+      } else {
+        setNewPartner(ev.partner);
+        deltaText = `交際開始：年収${fmtIncome(ev.partner.income)}`;
+      }
+      deltaClass = outcome.type === 'destiny_red' ? 'delta-big' : 'delta-pos';
+    } else if (outcome.type === 'normal_blue') {
+      const ev = outcome.eventData;
+      // 沼男から目を覚ますチャンス
+      if (state.mode === 'numa' && Math.random() < 0.55) {
+        state.mode = 'normal';
+        if (state.partner && state.partner.isNuma) state.partner = null;
+      }
+      if (ev.partnerMode === 'meet_steady') {
+        if (!state.partner || state.partner.isNuma || state.partner.income < ev.steadyPartner.income) {
+          setNewPartner(ev.steadyPartner);
+          deltaText = `良縁：年収${fmtIncome(ev.steadyPartner.income)} ／ 魅力+${outcome.charmDelta}%`;
+        } else {
+          state.partner.income += 50;
+          if (state.partner.income > state.peakIncome) state.peakIncome = state.partner.income;
+          deltaText = `魅力+${outcome.charmDelta}% ／ 関係良好`;
+        }
+      } else {
+        if (state.partner && !state.partner.isNuma) {
+          state.partner.income = Math.min(3500, state.partner.income + randInt(60, 140));
+          state.partner.job = resolvePartnerJobByIncome(state.partner.income, state.partner.job);
+          if (state.partner.income > state.peakIncome) state.peakIncome = state.partner.income;
+        }
+        deltaText = `魅力+${outcome.charmDelta}%`;
+      }
+      deltaClass = 'delta-pos';
+    } else {
+      // normal_white
+      const ev = outcome.eventData;
+      if (ev.partnerMode === 'maybe_low' && !state.partner && Math.random() < 0.35) {
+        setNewPartner({ job: 'アプリで出会った会社員', income: 430, isNuma: false });
+        deltaText = `とりあえず交際(430万) ／ 魅力+${outcome.charmDelta}%`;
+      } else {
+        deltaText = `魅力+${outcome.charmDelta}%`;
+      }
+      deltaClass = 'delta-pos';
+    }
+
+    // Track turning point & peak event
+    if (!state.turningPoint && (outcome.type === 'destiny_red' || outcome.type === 'rush_enter' || outcome.type === 'destiny_green')) {
+      state.turningPoint = { age: currentAge, title: outcome.title };
+    }
+    if (outcome.type === 'rush_enter' || outcome.type === 'destiny_red' || (outcome.type === 'karma_payoff' && outcome.polarity === 'good')) {
+      state.peakEvent = { age: currentAge, title: outcome.title };
+    }
+    if (outcome.type === 'numa' || outcome.type === 'karma_payoff' || outcome.type === 'rush_enter' || outcome.type === 'destiny_red') {
+      state.lastBigEvent = { age: currentAge, title: outcome.title, type: outcome.type };
+    }
+
+    // Record chart histories
+    state.charmHistory.push(state.charm);
+    const chartIncome = (state.partner && !state.partner.isNuma) ? state.partner.income : (state.partner ? state.partner.income : 0);
+    state.incomeHistory.push(chartIncome);
+
+    return { deltaText, deltaClass };
+  }
+
+  /* =========================================================
+     SPIN EXECUTION & CHOREOGRAPHY (親指1本・完全連打仕様)
      ========================================================= */
   async function handleSpinClick() {
     if (state.isSpinning) return;
     sound.init();
 
-    // If all 12 months finished, proceed to Result Screen
-    if (state.month > 12) {
+    if (state.turn > 12) {
       enterResultScreen();
       return;
     }
@@ -2749,11 +3287,10 @@
     state.isSpinning = true;
     els.btnSpin.disabled = true;
 
-    const currentMonth = state.month;
+    const currentAge = 19 + state.turn;
     const outcome = rollTurnOutcome();
     const isRushTurn = state.mode === 'rush' && state.rushTurns > 0;
 
-    // Start Spin
     setLamps([null, null, null]);
     slot.setPayline(null);
     slot.startSpin(isRushTurn);
@@ -2761,55 +3298,55 @@
     sound.startReelLoop(isRushTurn);
 
     els.eventCard.className = 'event-card';
-    els.eventTag.textContent = isRushTurn ? '⚡ RUSH回転中…' : '🎰 配信中…';
+    els.eventTag.textContent = isRushTurn ? '✨ モテ期RUSH回転中…' : `💍 ${currentAge}歳の運命を抽選中…`;
     els.eventDelta.textContent = '';
-    els.eventTitle.textContent = `${currentMonth}ヶ月目の配信を進行中…`;
-    els.eventDesc.textContent = isRushTurn ? '確変モード継続！どこまで登録者が跳ね上がるか！？' : '何が起きるか！？運命のリールが回る…';
+    els.eventTitle.textContent = `${currentAge}歳の1年が動き出す…`;
+    els.eventDesc.textContent = isRushTurn ? '確変モード継続中！ハイスペ婚へ一気に駆け上がれ!!' : '運命の出会いか、それとも沼男トラップか…!?';
 
-    if (outcome.type === 'flame' || (outcome.type === 'karma_payoff' && outcome.polarity === 'bad')) {
-      // ===== FLAMEOUT / BAD KARMA FREEZE DRAMA =====
-      await sleep(300);
+    if (outcome.type === 'numa' || (outcome.type === 'karma_payoff' && outcome.polarity === 'bad')) {
+      // ===== NUMA / BAD KARMA FREEZE DRAMA =====
+      await sleep(280);
       sound.stopReelLoop();
-      els.freezeWarning.textContent = outcome.type === 'karma_payoff' ? '💀 伏線回収・因果応報 💀' : '⚠ 炎上フリーズ ⚠';
-      els.freezeSub.textContent = outcome.type === 'karma_payoff' ? 'PAST KARMA HAS RETURNED' : 'EMERGENCY CANCEL ALERT';
+      els.freezeWarning.textContent = outcome.type === 'karma_payoff' ? '💀 伏線回収・過去のツケ 💀' : '⚠ 沼落ちフリーズ ⚠';
+      els.freezeSub.textContent = outcome.type === 'karma_payoff' ? 'PAST KARMA HAS RETURNED' : 'NUMA TRAP DETECTED';
       els.freezeCurtain.classList.add('active');
-      await sleep(580);
+      await sleep(520);
 
       els.freezeCurtain.classList.add('show-text');
       if (outcome.type === 'karma_payoff') sound.playKarmaBad();
-      else sound.playFlameFreezeImpact();
+      else sound.playNumaFreezeImpact();
       triggerShake(true);
       slot.startReverseGlitch();
-      setLamps(['red', 'red', 'red']);
-      await sleep(640);
+      setLamps(['purple', 'purple', 'purple']);
+      await sleep(600);
 
       els.freezeCurtain.classList.remove('active', 'show-text');
-      triggerFlash('red');
+      triggerFlash('numa');
       triggerShake(true);
 
-      slot.stopReel(2, 'SKULL');
+      slot.stopReel(2, 'NUMA');
       sound.playReelStop(0, false, false);
-      await sleep(150);
-      slot.stopReel(1, 'SKULL');
+      await sleep(140);
+      slot.stopReel(1, 'NUMA');
       sound.playReelStop(1, false, false);
-      await sleep(170);
-      slot.stopReel(0, 'SKULL');
+      await sleep(160);
+      slot.stopReel(0, 'NUMA');
       sound.playReelStop(2, false, false);
-      slot.setPayline('#ff2525');
+      slot.setPayline('#b43cff');
     } else {
-      // ===== NORMAL / BUZZ / RUSH / GOOD KARMA REEL STOPS =====
-      await sleep(280);
+      // ===== NORMAL / DESTINY / RUSH / GOOD KARMA REEL STOPS =====
+      await sleep(260);
       slot.stopReel(0, outcome.reels[0]);
       sound.playReelStop(0, false, isRushTurn);
-      setLamps([outcome.tier === 'rainbow' || outcome.tier === 'karma-good' ? 'gold' : 'cyan', null, null]);
+      setLamps([outcome.tier === 'rainbow' || outcome.tier === 'karma-good' ? 'gold' : 'pink', null, null]);
 
-      await sleep(240);
+      await sleep(220);
       slot.stopReel(1, outcome.reels[1]);
       sound.playReelStop(1, outcome.chanceTenpai, isRushTurn);
-      const lamp2Color = outcome.chanceTenpai ? 'pink' : 'cyan';
-      setLamps([outcome.tier === 'rainbow' || outcome.tier === 'karma-good' ? 'gold' : 'cyan', lamp2Color, null]);
+      const lamp2Color = outcome.chanceTenpai ? 'gold' : 'cyan';
+      setLamps([outcome.tier === 'rainbow' || outcome.tier === 'karma-good' ? 'gold' : 'pink', lamp2Color, null]);
 
-      const rightDelay = outcome.chanceTenpai ? 410 : 240;
+      const rightDelay = outcome.chanceTenpai ? 380 : 220;
       await sleep(rightDelay);
 
       slot.stopReel(2, outcome.reels[2]);
@@ -2818,33 +3355,33 @@
       slot.setPayline(outcome.payline);
 
       if (outcome.type === 'karma_payoff' && outcome.polarity === 'good') {
-        setLamps(['cyan', 'gold', 'pink']);
+        setLamps(['green', 'gold', 'pink']);
         triggerFlash('rainbow');
         triggerShake(true);
-        showCutin('🔮 伏線回収!! 過去の善行が奇跡を呼ぶ!!');
+        showCutin('🔮 伏線回収!! 親友の紹介で神ハイスペ降臨!!');
         sound.playKarmaGood();
       } else if (outcome.type === 'rush_enter') {
         setLamps(['gold', 'pink', 'cyan']);
         triggerFlash('rainbow');
         triggerShake(true);
-        showCutin('🌈 バズりRUSH突入!!');
+        showCutin('🌈 モテ期RUSH突入!!（3ターン確変）');
         sound.playRushFanfare();
       } else if (outcome.type === 'rush_loop') {
         setLamps(['gold', 'gold', 'gold']);
         triggerFlash(outcome.extended ? 'rainbow' : 'gold');
         triggerShake(outcome.extended);
-        if (outcome.extended) showCutin('⚡ RUSH継続 +2ターン!!');
-        sound.playRushTurnWin(outcome.mult);
-      } else if (outcome.type === 'buzz_red') {
+        if (outcome.extended) showCutin('✨ モテ期RUSH継続 +1ターン!!');
+        sound.playRushTurnWin(state.rushCount);
+      } else if (outcome.type === 'destiny_red') {
         setLamps(['pink', 'pink', 'pink']);
         triggerFlash('gold');
         triggerShake(true);
-        sound.playPetitBuzz(true);
-      } else if (outcome.type === 'buzz_green' || (outcome.type === 'karma_plant' && outcome.tier === 'green')) {
+        sound.playDestinyMeet(true);
+      } else if (outcome.type === 'destiny_green') {
         setLamps(['green', 'green', 'green']);
         triggerFlash('white');
         triggerShake(false);
-        sound.playPetitBuzz(false);
+        sound.playDestinyMeet(false);
       } else {
         const isBlue = outcome.type === 'normal_blue' || outcome.tier === 'blue';
         setLamps([isBlue ? 'cyan' : null, isBlue ? 'cyan' : null, isBlue ? 'cyan' : null]);
@@ -2852,97 +3389,20 @@
       }
     }
 
-    // Apply State Changes
-    state.subs = Math.max(0, state.subs + outcome.delta);
-    if (state.subs > state.peakSubs) state.peakSubs = state.subs;
-    if (!state.millionMonth && state.subs >= 1000000) state.millionMonth = currentMonth;
-    state.favor = clamp(state.favor + outcome.favorDelta, 0, 100);
-    state.history.push(state.subs);
+    const { deltaText, deltaClass } = applyOutcomeToState(outcome, currentAge);
 
-    // Record Karma Planting / Payoff
-    if (outcome.type === 'karma_plant') {
-      state.karmaFlags.push({
-        id: outcome.karmaDef.id,
-        month: currentMonth,
-        chipLabel: outcome.karmaDef.chipLabel,
-        polarity: outcome.karmaDef.polarity,
-        plantTitle: outcome.karmaDef.plantTitle,
-        plantStory: outcome.karmaDef.plantStory,
-        resolved: false,
-        resolvedMonth: null,
-        resolvedStory: ''
-      });
-      renderKarmaBar();
-    } else if (outcome.type === 'karma_payoff') {
-      outcome.karmaFlag.resolved = true;
-      outcome.karmaFlag.resolvedMonth = currentMonth;
-      outcome.karmaFlag.resolvedStory = outcome.karmaDef.payoffStory(outcome.karmaFlag.month);
-      renderKarmaBar();
-    }
-
-    // Track Peak & Turning Point Events
-    if (outcome.delta > state.peakEvent.delta) {
-      state.peakEvent = {
-        month: currentMonth,
-        title: outcome.title,
-        delta: outcome.delta
-      };
-    }
-    if (!state.turningPoint && (outcome.type === 'buzz_red' || outcome.type === 'rush_enter' || outcome.type === 'buzz_green')) {
-      state.turningPoint = {
-        month: currentMonth,
-        title: outcome.title,
-        delta: outcome.delta
-      };
-    }
-
-    // Update Mode & RUSH Counter
-    if (outcome.type === 'flame' || outcome.setFlame) {
-      state.flameCount++;
-      state.mode = 'flame';
-      state.rushTurns = 0;
-    } else if (outcome.type === 'rush_enter' || outcome.enterRush) {
-      state.rushCount++;
-      state.mode = 'rush';
-      state.rushTurns = 3;
-    } else if (outcome.type === 'rush_loop') {
-      state.rushTurns--;
-      if (outcome.extended) {
-        state.rushTurns += 2;
-      }
-      if (state.rushTurns <= 0) {
-        state.mode = 'normal';
-        state.rushTurns = 0;
-      }
-    } else {
-      if (state.mode === 'flame') state.mode = 'normal';
-    }
-
-    // Update Event Card UI
     els.eventCard.className = `event-card tier-${outcome.tier}`;
-    els.eventTag.textContent = outcome.tag;
-
-    if (outcome.delta >= 0) {
-      const multText = outcome.mult ? `×${outcome.mult.toFixed(2)}倍 ` : '';
-      els.eventDelta.textContent = `${multText}+${fmtNum(outcome.delta)}人`;
-      els.eventDelta.className = `event-delta ${outcome.delta >= 10000 ? 'delta-big' : 'delta-pos'}`;
-    } else {
-      els.eventDelta.textContent = `-${outcome.lossPct}% (${fmtNum(outcome.delta)}人)`;
-      els.eventDelta.className = 'event-delta delta-neg';
-    }
-
+    els.eventTag.textContent = `${currentAge}歳 ｜ ${outcome.tag}`;
+    els.eventDelta.textContent = deltaText;
+    els.eventDelta.className = `event-delta ${deltaClass}`;
     els.eventTitle.textContent = outcome.title;
-    const favSign = outcome.favorDelta >= 0 ? `+${outcome.favorDelta}%` : `${outcome.favorDelta}%`;
-    els.eventDesc.textContent = `${outcome.desc}（好感度 ${favSign}）`;
-    renderChat(outcome.chats, outcome.type === 'flame' || outcome.setFlame);
+    els.eventDesc.textContent = outcome.desc;
+    renderChat(outcome.chats, outcome.type === 'numa' || (outcome.type === 'karma_payoff' && outcome.polarity === 'bad'));
 
-    animateSubsTo(state.subs, outcome.delta < 0);
-
-    // Advance month
-    state.month++;
+    state.turn++;
     updateHUD();
 
-    const cooldown = outcome.type === 'rush_enter' || outcome.type === 'karma_payoff' ? 480 : outcome.type === 'flame' ? 380 : 160;
+    const cooldown = outcome.type === 'rush_enter' || outcome.type === 'karma_payoff' ? 440 : outcome.type === 'numa' ? 350 : 150;
     await sleep(cooldown);
 
     state.isSpinning = false;
@@ -2950,85 +3410,258 @@
   }
 
   /* =========================================================
-     WIKIPEDIA人物概要 & 週刊誌見出し風カード (640x820)
+     DYNAMIC TEXT GENERATORS (見出し・12年ストーリー・診断所見・SNS3件)
      ========================================================= */
-  function generateTabloidHeadline() {
-    const peakCompact = fmtCompact(state.peakSubs);
-    const finalCompact = fmtCompact(state.subs);
+  function generateTabloidHeadline(rank) {
     const resolvedGood = state.karmaFlags.find((k) => k.resolved && k.polarity === 'good');
     const resolvedBad = state.karmaFlags.find((k) => k.resolved && k.polarity === 'bad');
 
-    if (state.subs >= 5000000) {
-      return `【神話】上位0.1%の壁を超越！底辺から${finalCompact}達成の覇王が誕生`;
+    if (rank.grade === 'S' && state.numaCount >= 2) {
+      return `【衝撃】20代で沼男に${state.numaCount}度ハマった女、31歳で奇跡の大逆転玉の輿へ`;
     }
-    if (state.subs >= 1000000) {
-      const mText = state.millionMonth && state.millionMonth <= 6
-        ? 'わずか半年'
-        : `${state.millionMonth || 12}ヶ月`;
-      return `【伝説】国内約500人の怪物！底辺から${mText}で金の盾・${finalCompact}突破`;
+    if (rank.grade === 'S' && state.setting <= 2) {
+      return `【下克上】恋愛偏差値・設定${state.setting}を覆し、年収3,000万外資エリートと玉の輿婚！`;
     }
-    if (state.flameCount >= 2 && state.subs >= 100000) {
-      return `【不死鳥】度重なる大炎上から奇跡の生還！銀の盾・${finalCompact}の鋼メンタル`;
+    if (rank.grade === 'S' && resolvedGood) {
+      return `【美談】${resolvedGood.age}歳の親切が神縁を呼ぶ！上位0.5%の玉の輿婚を完全成就`;
     }
-    if (resolvedGood && state.subs >= 100000) {
-      return `【美談】${resolvedGood.month}ヶ月目の善行が奇跡を呼ぶ！銀の盾・${finalCompact}突破`;
+    if (rank.grade === 'S') {
+      return `【快挙】上位0.5%の壁を突破！年収3,000万・外資系エリートと奇跡の玉の輿婚`;
     }
-    if (resolvedBad && state.subs < state.peakSubs * 0.65 && state.peakSubs >= 10000) {
-      return `【転落】過去の過ちが致命傷…全盛期${peakCompact}から${finalCompact}へ急落`;
+    if (rank.grade === 'A' && state.numaCount >= 2) {
+      return `【生還】${state.numaCount}度の沼落ちから見事帰還！31歳で大手商社マンと理想の丸の内婚`;
     }
-    if (state.setting <= 2 && state.subs >= 100000) {
-      return `【下克上】地獄の才能設定${state.setting}を覆し上位0.5%・${finalCompact}達成の漢`;
+    if (rank.grade === 'A') {
+      return `【勝利】上位3%の丸の内婚！数々の罠をすり抜け31歳で大手商社マンを射止める`;
     }
-    if (state.setting >= 5 && state.subs < 10000) {
-      return `【謎】神設定${state.setting}を引くも伸び悩み…登録者${finalCompact}で幕引き`;
+    if (rank.grade === 'B' && state.numaCount >= 1) {
+      return `【堅実】沼男トラップを乗り越え、31歳で誠実な公務員と穏やかな幸せ家庭婚へ`;
     }
-    if (state.subs >= 100000) {
-      return `【躍進】上位0.5%の壁を突破！12ヶ月で銀の盾・${finalCompact}へ成り上がり`;
+    if (rank.grade === 'B') {
+      return `【堅実】上位20%の安定ルート！誠実な公務員と地に足のついた理想の家庭を築く`;
     }
-    if (state.subs >= 10000) {
-      return `【健闘】上位5%の壁を突破！登録者${finalCompact}の配信者が残した1年の軌跡`;
+    if (rank.grade === 'C' && state.numaMarriedHit) {
+      return `【衝撃】ハイスペ既婚者トラップに翻弄され…31歳は猫2匹と優雅なバリキャリ独身へ`;
     }
-    if (state.subs >= 1000) {
-      return `【突破】上位35%の収益化ライン到達！登録者${fmtNum(state.subs)}人の12ヶ月`;
+    if (rank.grade === 'C' && resolvedBad) {
+      return `【現実】${resolvedBad.age}歳の選択が響く…31歳独身・猫2匹と気ままなバリキャリ生活`;
     }
-    return `【哀愁】7割が消える修羅の道に飲まれ…登録者${fmtNum(state.subs)}人で幕引き`;
+    if (rank.grade === 'C') {
+      return `【自立】妥協なき12年！31歳独身・猫2匹と誰にも縛られない優雅なバリキャリ生活`;
+    }
+    if (resolvedBad && resolvedBad.id === 'reject_classmate') {
+      return `【悲報】${resolvedBad.age}歳で誠実な同級生を振った末路…31歳で泥沼同棲・貯金ゼロ`;
+    }
+    if (state.setting >= 5) {
+      return `【波乱】高偏差値・設定${state.setting}の才能を沼男に捧げ…31歳で泥沼同棲の衝撃結末`;
+    }
+    return `【警鐘】沼男トラップから抜け出せず…31歳・売れないバンドマンと泥沼同棲へ`;
   }
 
-  function generateWikiBiography() {
+  function generateLoveStory(rank) {
     const parts = [];
-    const finalRank = getRank(state.subs);
+    const pivot = state.turningPoint || state.peakEvent;
 
-    // 1. 活動開始＆転機となった月の出来事
-    const pivot = state.turningPoint || (state.peakEvent.delta > 0 ? state.peakEvent : null);
-    if (pivot && pivot.delta > 0) {
-      const cleanTitle = pivot.title.replace(/（\+2T継続!!）/g, '').replace(/【伏線回収】/g, '');
-      parts.push(`底辺0人から活動を開始し、${pivot.month}ヶ月目の「${cleanTitle}」を転機に注目を集める。`);
+    if (pivot) {
+      const clean = pivot.title.replace(/（\+1T延長!!）/g, '').replace(/【伏線回収】/g, '');
+      parts.push(`20歳で婚活を開始し、${pivot.age}歳の「${clean}」を転機に恋の歯車が動き出す。`);
     } else {
-      parts.push('登録者0人の底辺チャンネルから活動を開始し、地道な配信を続けた。');
+      parts.push('20歳から地道に自分磨きと出会いを重ね、手探りの婚活サバイバルを歩んだ。');
     }
 
-    // 2. 伏線回収（カルマ）の結果
     const resolvedKarma = state.karmaFlags.find((k) => k.resolved);
     if (resolvedKarma) {
-      parts.push(`後半の${resolvedKarma.resolvedMonth}ヶ月目には${resolvedKarma.resolvedStory}。`);
+      parts.push(`${resolvedKarma.resolvedAge}歳には${resolvedKarma.resolvedStory}。`);
+    } else if (state.numaCount >= 2) {
+      parts.push(`20代後半にかけて計${state.numaCount}度の沼男トラップに見舞われる波乱の展開となった。`);
     } else if (state.rushCount >= 1) {
-      parts.push(`計${state.rushCount}回のバズりRUSHに乗るなど怒涛の勢いを見せた。`);
-    } else if (state.flameCount >= 1) {
-      parts.push(`活動中に${state.flameCount}度の炎上を経験する波乱の展開となった。`);
+      parts.push(`計${state.rushCount}回のモテ期RUSHを引き寄せ、恋愛市場で強い存在感を放った。`);
     }
 
-    // 3. リアル確率ランクを含めた結末
-    if (state.subs >= 1000000) {
-      parts.push(`最終的に登録者${fmtNum(state.subs)}人（${finalRank.tierStat}）へ到達し、配信史に名を刻んだ。`);
-    } else if (state.subs >= 100000) {
-      parts.push(`波乱の12ヶ月を完走し、最終${fmtNum(state.subs)}人（${finalRank.tierStat}）の人気配信者となった。`);
-    } else if (state.subs >= 1000) {
-      parts.push(`12ヶ月を走り抜き、最終${fmtNum(state.subs)}人（${finalRank.tierStat}）で1年目を終えた。`);
+    if (rank.grade === 'S') {
+      parts.push('最終的に魅力と運を味方につけ、31歳で上位0.5%・年収3,000万の玉の輿婚を掴み取った。');
+    } else if (rank.grade === 'A') {
+      parts.push('数々の誘惑を冷静にかわし、31歳で大手商社マンとの理想的な丸の内婚を叶えた。');
+    } else if (rank.grade === 'B') {
+      parts.push('華やかさより誠実さを選び抜き、31歳で公務員パートナーと温かな家庭を築いた。');
+    } else if (rank.grade === 'C') {
+      parts.push('無理な妥協を拒み続けた結果、31歳は愛猫2匹と優雅に暮らすバリキャリ独身を選んだ。');
     } else {
-      parts.push(`大きな波を掴み切れず、${fmtNum(state.subs)}人（${finalRank.tierStat}）で12ヶ月の挑戦を終えた。`);
+      parts.push('情に流されて沼から抜け出せず、31歳は売れないバンドマンとの泥沼同棲で幕を閉じた。');
     }
 
     return parts.join('');
+  }
+
+  function generateXrayDiagnosis(rank) {
+    const resolvedGood = state.karmaFlags.find((k) => k.resolved && k.polarity === 'good');
+    const resolvedBad = state.karmaFlags.find((k) => k.resolved && k.polarity === 'bad');
+    const lines = [];
+
+    // 1行目：今回の結果と恋愛偏差値設定の心理分析
+    if (rank.grade === 'S' && state.setting <= 2) {
+      lines.push(`本来は<strong>設定${state.setting}（沼寄り気質）</strong>という逆境にもかかわらず、勝負所での自己投資と切り替えの早さで上位0.5%を射止めた「逆転型ハンター」です。`);
+    } else if (rank.grade === 'S' || rank.grade === 'A') {
+      lines.push(`最終魅力度<strong>${state.charm}%</strong>・モテ期RUSH<strong>${state.rushCount}回</strong>という確かな市場価値を武器に、ハイスペ層が求める「自立心と安心感」を的確に体現できています。`);
+    } else if (rank.grade === 'B') {
+      lines.push(`「上位1%の幻想」に溺れず、生活の再現性が高い誠実なパートナーへ着地できた点は、恋愛心理学的に見ても<strong>極めて健全な幸福最適化</strong>と言えます。`);
+    } else if (rank.grade === 'C') {
+      lines.push(`ハイスペへの理想と「変な男に時間を使いたくない」防衛本能がせめぎ合った結果、<strong>自分の機嫌を自分で取れる自立ルート</strong>に着地しました。`);
+    } else {
+      lines.push(`「私が支えなきゃダメになる」という<strong>救済者シンドローム（ダメンズ製造心理）</strong>が顕著に表れており、承認欲求を沼男に搾取されやすい危険水準です。`);
+    }
+
+    // 2行目：沼落ち or 伏線の辛口指摘
+    if (resolvedBad && resolvedBad.id === 'reject_classmate') {
+      lines.push(`${resolvedBad.age}歳で地味な同級生を手放した「もっと上がいるはず症候群」が後半に痛恨の心理ダメージとして跳ね返っています。`);
+    } else if (resolvedBad && resolvedBad.id === 'sns_minato') {
+      lines.push(`${resolvedBad.age}歳の港区アピールに象徴される「他者評価ベースの承認欲求」が、肝心の本命フェーズで信頼を損ねる地雷となりました。`);
+    } else if (resolvedBad && resolvedBad.id === 'oshi_all_in') {
+      lines.push(`${resolvedBad.age}歳からの推し活全ツッパは「傷つかない恋愛への逃避」のサイン。現実のパートナーシップでは金銭感覚のズレが致命傷になりがちです。`);
+    } else if (resolvedGood) {
+      lines.push(`特筆すべきは${resolvedGood.age}歳で親友に寄り添った「ギバー気質」。良質な紹介縁は結局、同性からの信頼残高に比例します。`);
+    } else if (state.numaCount >= 2) {
+      lines.push(`計${state.numaCount}回の沼落ちは「刺激を愛と錯覚する脳のバグ」によるもの。連絡頻度や誠実さなど、退屈でも確実な指標で相手を測る訓練が必要です。`);
+    } else if (state.numaCount === 0) {
+      lines.push(`12年間で沼落ちゼロという驚異の危機回避能力をマーク。違和感の段階で損切りできる冷静さが最大の武器になっています。`);
+    } else {
+      lines.push(`1度の沼落ちから学びを得て立て直した経験値は大きな財産。次は「条件」だけでなく「一緒にいて呼吸が深くなるか」を基準にするとさらに安定します。`);
+    }
+
+    // 3行目：締めの一言
+    if (rank.grade === 'D') {
+      lines.push(`まずは「情」と「愛」を切り離し、あなたの沼りやすさの根本原因を精密チェックしておくことを強く推奨します。`);
+    } else if (rank.grade === 'C') {
+      lines.push(`今の優雅な生活も十分素敵ですが、本気でパートナーが欲しいなら「減点方式の恋愛観」を少し緩めるだけで景色が一変します。`);
+    } else {
+      lines.push(`この好調な恋愛パターンを現実でも再現できるよう、自分の無意識の「沼スイッチ」を把握しておくと盤石です。`);
+    }
+
+    return lines.join('<br>');
+  }
+
+  function renderRealSnsVoices(rank) {
+    const resolvedGood = state.karmaFlags.find((k) => k.resolved && k.polarity === 'good');
+    const resolvedBad = state.karmaFlags.find((k) => k.resolved && k.polarity === 'bad');
+    const plantedBad = state.karmaFlags.find((k) => k.polarity === 'bad');
+
+    const posts = [];
+
+    // 1件目：伏線や20代の選択に対するリアルな共感・ツッコミ
+    if (resolvedBad && resolvedBad.id === 'reject_classmate') {
+      posts.push({
+        icon: '☕', bg: '#4e2a5c', name: 'さやか＠丸の内OL', handle: '@sayaka_ol29', time: '4分前',
+        text: `${resolvedBad.age}歳で誠実な同級生手放したの今になって効いてくるのリアルすぎる…しかも年収3,000万の既婚者で再登場とか一番心えぐられるやつじゃん😢`,
+        likes: randInt(140, 420), reposts: randInt(18, 65)
+      });
+    } else if (resolvedBad && resolvedBad.id === 'sns_minato') {
+      posts.push({
+        icon: '💅', bg: '#63264a', name: 'れいな', handle: '@reina_beauty', time: '6分前',
+        text: `${resolvedBad.age}歳の港区アピール垢が義実家にバレるの怖すぎて震えた…ハイスペ婚狙うなら20代前半の匂わせ投稿マジで全消ししとかなきゃダメだわ`,
+        likes: randInt(190, 510), reposts: randInt(25, 84)
+      });
+    } else if (resolvedBad && resolvedBad.id === 'oshi_all_in') {
+      posts.push({
+        icon: '💎', bg: '#264663', name: 'みお＠推し活民', handle: '@mio_oshi_life', time: '5分前',
+        text: `${resolvedBad.age}歳で推し活に全財産つぎ込んで後半に貯金開示で詰む流れ、他人事じゃなくて胃が痛い…推しは裏切らないけど婚活資金は増えないのよ😭`,
+        likes: randInt(210, 580), reposts: randInt(32, 95)
+      });
+    } else if (resolvedGood) {
+      posts.push({
+        icon: '🌷', bg: '#1e5c4a', name: 'あかり｜婚活卒', handle: '@akari_happy30', time: '3分前',
+        text: `${resolvedGood.age}歳で親友の恋の相談に親身に乗ってたのがここで神ハイスペ紹介につながるの最高すぎる✨ やっぱ一番信用できるのってアプリより女友達の人脈なんだよね`,
+        likes: randInt(180, 490), reposts: randInt(24, 72)
+      });
+    } else if (plantedBad) {
+      posts.push({
+        icon: '🥂', bg: '#5a324f', name: 'ゆりか', handle: '@yurika_tokyo', time: '7分前',
+        text: `${plantedBad.age}歳で「${plantedBad.chipLabel}」やらかしてたのに31歳で「${rank.shortTitle}」まで持っていくの波乱万丈すぎてドラマ見終わった気分ｗ`,
+        likes: randInt(95, 290), reposts: randInt(11, 44)
+      });
+    } else {
+      posts.push({
+        icon: '💍', bg: '#5e2c4a', name: 'なつみ', handle: '@natsumi_28', time: '5分前',
+        text: `日本の20〜30代未婚男性で年収1,000万超えが1%未満って現実突きつけられてからの12年サバイバル、あまりにもリアルすぎて3周目回してる`,
+        likes: randInt(120, 340), reposts: randInt(16, 52)
+      });
+    }
+
+    // 2件目：裏の恋愛偏差値（設定1〜6）と結果のギャップへの反応
+    if (state.setting <= 2 && (rank.grade === 'S' || rank.grade === 'A')) {
+      posts.push({
+        icon: '✨', bg: '#6e4918', name: 'はるか', handle: '@haruka_work', time: '11分前',
+        text: `えっ、恋愛偏差値「設定${state.setting}」からここまで逆転したの普通に尊敬するんだけど！！私もまだ諦めずに自分磨き頑張ろ…！`,
+        likes: randInt(160, 440), reposts: randInt(20, 61)
+      });
+    } else if (state.setting === 6) {
+      posts.push({
+        icon: '👑', bg: '#6b1d4e', name: 'えりな＠港区ウォッチャー', handle: '@erina_minato', time: '9分前',
+        text: `裏で引いてた恋愛偏差値「設定6」だったの納得すぎるｗ 港区の女神テーブル引けたらそりゃモテ期RUSHもバンバン来るよね羨ましい〜！`,
+        likes: randInt(130, 380), reposts: randInt(14, 48)
+      });
+    } else if (state.setting >= 5 && (rank.grade === 'C' || rank.grade === 'D')) {
+      posts.push({
+        icon: '🫠', bg: '#3e295e', name: 'かなで', handle: '@kanade_love', time: '12分前',
+        text: `恋愛偏差値・設定${state.setting}っていう神ポテンシャルありながらこの結末なのリアルだわ…モテる子ほど変な沼男も寄ってきやすいんだよね`,
+        likes: randInt(150, 410), reposts: randInt(19, 55)
+      });
+    } else {
+      posts.push({
+        icon: '🩺', bg: '#1c4461', name: 'まゆ＠恋のレントゲン読者', handle: '@mayu_psych', time: '10分前',
+        text: `裏の恋愛偏差値「設定${state.setting}」で最終魅力度${state.charm}%か〜！診断所見が図星すぎてスクショして親友のグループLINEに投げたｗ`,
+        likes: randInt(110, 310), reposts: randInt(12, 39)
+      });
+    }
+
+    // 3件目：最終結末（S〜D）に対するリアルな世間の声
+    if (rank.grade === 'S') {
+      posts.push({
+        icon: '🥂', bg: '#735015', name: 'ちひろ', handle: '@chihiro_wedding', time: '18分前',
+        text: `上位0.5%の年収3,000万・外資系エリートと玉の輿婚とか完全に人生の勝ち確ルートじゃん！${state.numaCount > 0 ? `沼落ち${state.numaCount}回乗り越えてるのカッコよすぎ` : '一度も沼らず駆け抜けたの天才すぎる'}👏`,
+        likes: randInt(220, 620), reposts: randInt(28, 88)
+      });
+    } else if (rank.grade === 'A') {
+      posts.push({
+        icon: '🏙️', bg: '#692248', name: 'あいり＠丸の内', handle: '@airi_maru', time: '16分前',
+        text: `大手商社マンと丸の内婚（上位3%）、リアルに一番幸せ度とステータスのバランスがいい着地だと思う！おめでとうすぎる💐`,
+        likes: randInt(140, 390), reposts: randInt(15, 50)
+      });
+    } else if (rank.grade === 'B') {
+      posts.push({
+        icon: '🏡', bg: '#1b5740', name: 'みさき｜2児ママ', handle: '@misaki_home', time: '19分前',
+        text: `30代になって思うけど「誠実な公務員と堅実・幸せ家庭婚」が一番の当たりルートなんだよね…派手なハイスペより毎日穏やかに笑えるのが一番！`,
+        likes: randInt(260, 740), reposts: randInt(42, 120)
+      });
+    } else if (rank.grade === 'C') {
+      posts.push({
+        icon: '🐱', bg: '#21486b', name: 'りな＠猫と二人暮らし', handle: '@rina_cat2', time: '15分前',
+        text: `「31歳独身・猫2匹と優雅なバリキャリ生活」って普通に最高じゃない！？変な沼男や既婚者に振り回されるより100倍幸せで勝ち組だと思う🐈🐈`,
+        likes: randInt(310, 890), reposts: randInt(55, 160)
+      });
+    } else {
+      posts.push({
+        icon: '🎸', bg: '#4b1a63', name: 'ももか（元バンギャ）', handle: '@momoka_awake', time: '14分前',
+        text: `売れないバンドマンと泥沼同棲・貯金ゼロは20代の私すぎて泣いた…「俺にはお前しかいない」に騙されてる子、今すぐ『恋のレントゲン』の診断受けて目を覚まして😭`,
+        likes: randInt(280, 790), reposts: randInt(48, 135)
+      });
+    }
+
+    els.snsList.innerHTML = posts.map((p) => `
+      <div class="sns-post">
+        <div class="sns-avatar" style="background:${p.bg};">${p.icon}</div>
+        <div class="sns-content">
+          <div class="sns-meta">
+            <span class="sns-name">${p.name}</span>
+            <span class="sns-handle">${p.handle} · ${p.time}</span>
+          </div>
+          <p class="sns-text">${p.text}</p>
+          <div class="sns-stats">
+            <span>♡ ${p.likes}</span>
+            <span>↻ ${p.reposts}</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
   }
 
   function wrapJapaneseText(ctx, text, maxWidth, maxLines) {
@@ -3061,57 +3694,77 @@
   }
 
   function enterResultScreen() {
-    if (state.subs > state.bestSubs) {
-      state.bestSubs = state.subs;
+    const rank = evaluateFinalRank();
+    const cfg = SETTING_CONFIG[state.setting];
+
+    // Sランク達成時の年収表示を称号（年収3,000万）と整合させる
+    if (rank.grade === 'S' && state.partner && state.partner.income < 3000) {
+      state.partner.income = 3000;
+      state.partner.job = '外資系エリート（投資銀行MD）';
+      state.incomeHistory[state.incomeHistory.length - 1] = 3000;
+      if (state.peakIncome < 3000) state.peakIncome = 3000;
+    }
+
+    const finalIncome = (state.partner && !state.partner.isNuma) ? state.partner.income : 0;
+    if (rank.score > state.bestRankScore || (rank.score === state.bestRankScore && finalIncome > state.bestIncome)) {
+      state.bestRankScore = rank.score;
+      state.bestRankGrade = rank.grade;
+      state.bestIncome = Math.max(state.bestIncome, finalIncome);
       saveBest();
       updateBestLabel();
     }
 
-    const finalRank = getRank(state.subs);
-    const peakRank = getRank(Math.max(state.peakSubs, state.subs));
-    const cfg = SETTING_CONFIG[state.setting];
-    const headline = generateTabloidHeadline();
-    const bio = generateWikiBiography();
+    const headline = generateTabloidHeadline(rank);
+    const story = generateLoveStory(rank);
 
-    els.resultKicker.textContent = '📰 12ヶ月間の配信活動が終了！人物記事が公開されました';
-    els.resultRankTitle.textContent = `【${finalRank.grade}】${finalRank.title}`;
-    els.resultPercentile.textContent = `📊 国内目安：${finalRank.tierStat}`;
+    els.resultKicker.textContent = '🩺 31歳・12年間の婚活サバイバル終了！結果カルテが完成';
+    els.resultRankTitle.textContent = `【${rank.grade}ランク】${rank.title}`;
+    els.resultPercentile.textContent = `📊 ${rank.tierStat}`;
+    els.xrayCode.textContent = `恋愛偏差値：設定${state.setting}`;
+    els.xrayBody.innerHTML = generateXrayDiagnosis(rank);
 
-    drawResultCard(finalRank, peakRank, cfg, headline, bio);
-    render5chThread(finalRank, peakRank, cfg);
+    drawResultCard(rank, cfg, headline, story);
+    renderRealSnsVoices(rank);
     showScreen('result');
-    sound.playResultReveal(state.subs >= 100000 || state.setting >= 5);
+    sound.playResultReveal(rank.isHappy);
   }
 
   /* =========================================================
-     スマホ縦長 640x820 WIKIPEDIA人物概要 & 週刊誌見出し風カード
+     スマホ縦長 640x820 リザルトCanvasカード
+     上部：週刊誌・ネットニュース見出し風
+     中段：婚姻届・プロフィール調インフォボックス（＋裏の恋愛偏差値：設定○）
+     下段：12年間の恋愛来歴ストーリー ＋ 魅力度＆相手スペック推移グラフ
      ========================================================= */
-  function drawResultCard(finalRank, peakRank, cfg, headline, bio) {
+  function drawResultCard(rank, cfg, headline, story) {
     const canvas = els.resultCanvas;
     const ctx = canvas.getContext('2d');
     const W = 640;
     const H = 820;
 
-    // 1. Base Wikipedia Paper Backdrop
-    ctx.fillStyle = '#f2f4f7';
+    // Base Elegant Cream Paper Backdrop (婚姻届・診断カルテ調)
+    ctx.fillStyle = '#faf3f6';
     ctx.fillRect(0, 0, W, H);
 
-    // ================= BAND 1: 上部・週刊誌スクープ見出し帯 (0..136) =================
+    // ================= BAND 1: 上部・週刊誌・ネットニュース見出し帯 (0..136) =================
     const topH = 136;
     const headGrad = ctx.createLinearGradient(0, 0, W, topH);
-    if (state.subs >= 1000000) {
-      headGrad.addColorStop(0, '#1e1040');
-      headGrad.addColorStop(0.5, '#591243');
-      headGrad.addColorStop(1, '#122952');
+    if (rank.grade === 'S' || rank.grade === 'A') {
+      headGrad.addColorStop(0, '#2d0b28');
+      headGrad.addColorStop(0.55, '#6b1448');
+      headGrad.addColorStop(1, '#291542');
+    } else if (rank.grade === 'D') {
+      headGrad.addColorStop(0, '#1d0929');
+      headGrad.addColorStop(0.55, '#470a2b');
+      headGrad.addColorStop(1, '#12071c');
     } else {
-      headGrad.addColorStop(0, '#141a30');
-      headGrad.addColorStop(0.6, '#2b1330');
-      headGrad.addColorStop(1, '#12182b');
+      headGrad.addColorStop(0, '#1a1530');
+      headGrad.addColorStop(0.55, '#3b1940');
+      headGrad.addColorStop(1, '#18243d');
     }
     ctx.fillStyle = headGrad;
     ctx.fillRect(0, 0, W, topH);
 
-    // Subtle diagonal tabloid stripes
+    // Diagonal Tabloid Stripes
     ctx.save();
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
     ctx.lineWidth = 10;
@@ -3123,112 +3776,157 @@
     }
     ctx.restore();
 
-    // Bottom Yellow Tabloid Accent Bar
-    ctx.fillStyle = '#ffd000';
+    // Champagne Gold Accent Line
+    ctx.fillStyle = '#ffd466';
     ctx.fillRect(0, topH - 5, W, 5);
 
     // Top Micro Badges
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#ffd000';
+    ctx.fillStyle = '#ffd466';
     ctx.beginPath();
-    ctx.roundRect(16, 12, 118, 28, 5);
+    ctx.roundRect(16, 12, 134, 28, 5);
     ctx.fill();
     ctx.textAlign = 'center';
-    ctx.font = '900 15px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = '#111111';
-    ctx.fillText('週刊ネット', 75, 26);
+    ctx.font = '900 14px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#24091a';
+    ctx.fillText('恋のレントゲン', 83, 26);
 
-    ctx.fillStyle = '#d90429';
+    ctx.fillStyle = '#ff2e73';
     ctx.beginPath();
-    ctx.roundRect(140, 12, 122, 28, 5);
+    ctx.roundRect(156, 12, 118, 28, 5);
     ctx.fill();
     ctx.fillStyle = '#ffffff';
-    ctx.font = '900 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillText('独占スクープ', 201, 26);
+    ctx.font = '900 14px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillText('婚活スクープ', 215, 26);
 
     ctx.textAlign = 'right';
-    ctx.font = '700 13.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = '#cbd5f5';
-    ctx.fillText('配信者人生リザルト特報', W - 16, 26);
+    ctx.font = '700 13px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#f2d9eb';
+    ctx.fillText('31歳・12年間サバイバル最終特報', W - 16, 26);
 
-    // Giant Bold Tabloid Headline (up to 2 lines)
+    // Bold Tabloid Headline (up to 2 lines)
     ctx.textAlign = 'left';
-    ctx.font = '900 28px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
+    ctx.font = '900 26.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
     const hlLines = wrapJapaneseText(ctx, headline, W - 32, 2);
-    const hlY = hlLines.length === 1 ? 86 : 68;
+    const hlY = hlLines.length === 1 ? 86 : 69;
     hlLines.forEach((line, idx) => {
-      const ly = hlY + idx * 36;
+      const ly = hlY + idx * 35;
       ctx.lineWidth = 5;
       ctx.strokeStyle = 'rgba(0, 0, 0, 0.9)';
       ctx.strokeText(line, 16, ly);
-      ctx.fillStyle = idx === 0 ? '#ffe866' : '#ffffff';
+      ctx.fillStyle = idx === 0 ? '#ffe985' : '#ffffff';
       ctx.fillText(line, 16, ly);
     });
 
-    // ================= BAND 2: 中段上・Wikipedia風インフォボックス (148..396) =================
+    // ================= BAND 2: 中段・婚姻届・プロフィール調インフォボックス (148..406) =================
     const bx = 16;
     const bw = W - 32; // 608
     const ibY = 148;
-    const ibH = 248;
+    const ibH = 258;
 
-    ctx.fillStyle = '#ffffff';
-    ctx.strokeStyle = '#a2a9b1';
-    ctx.lineWidth = 1.6;
+    // 婚姻届風の繊細なピンク枠カード
+    ctx.fillStyle = '#fffdfb';
+    ctx.strokeStyle = '#e5a8c0';
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.roundRect(bx, ibY, bw, ibH, 8);
+    ctx.roundRect(bx, ibY, bw, ibH, 10);
     ctx.fill();
     ctx.stroke();
 
-    // Infobox Header Band
-    ctx.fillStyle = state.subs >= 1000000 ? '#7a1c4b' : '#1b385e';
+    // Inner double frame (婚姻届風)
+    ctx.strokeStyle = 'rgba(229, 168, 192, 0.45)';
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.roundRect(bx + 6, ibY + 6, bw - 12, 44, 6);
+    ctx.roundRect(bx + 5, ibY + 5, bw - 10, ibH - 10, 7);
+    ctx.stroke();
+
+    // Header Band inside Marriage Form Box
+    const formHeadGrad = ctx.createLinearGradient(bx + 8, ibY + 8, bx + bw - 8, ibY + 8);
+    if (rank.grade === 'S' || rank.grade === 'A') {
+      formHeadGrad.addColorStop(0, '#b52467');
+      formHeadGrad.addColorStop(1, '#d96b43');
+    } else if (rank.grade === 'B') {
+      formHeadGrad.addColorStop(0, '#177a5e');
+      formHeadGrad.addColorStop(1, '#2d9387');
+    } else if (rank.grade === 'C') {
+      formHeadGrad.addColorStop(0, '#275987');
+      formHeadGrad.addColorStop(1, '#584487');
+    } else {
+      formHeadGrad.addColorStop(0, '#5c143f');
+      formHeadGrad.addColorStop(1, '#36124d');
+    }
+    ctx.fillStyle = formHeadGrad;
+    ctx.beginPath();
+    ctx.roundRect(bx + 10, ibY + 10, bw - 20, 50, 7);
     ctx.fill();
 
-    ctx.textAlign = 'center';
-    ctx.font = '900 22px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(`【${finalRank.grade}】${finalRank.title}`, W / 2, ibY + 28, bw - 28);
+    // Left title + subtitle inside header
+    ctx.textAlign = 'left';
+    ctx.font = '800 12px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = 'rgba(255, 245, 215, 0.92)';
+    ctx.fillText(`婚 姻 届 ・ 最 終 プ ロ フ ィ ー ル 査 定   ｜   ${rank.tierStat}`, bx + 22, ibY + 23);
 
-    // 2x2 Big Stat Grid inside Infobox (with Real-World Domestic Percentile!)
+    ctx.font = '900 19.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(`【${rank.grade}ランク】${rank.title}`, bx + 22, ibY + 46, bw - 95);
+
+    // 朱肉ハンコ風スタンプ（右側）
+    ctx.save();
+    ctx.translate(bx + bw - 42, ibY + 35);
+    ctx.rotate(-0.14);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+    ctx.beginPath();
+    ctx.arc(0, 0, 21, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#d91e36';
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '900 11px "Hiragino Mincho ProN", "Yu Mincho", serif';
+    ctx.fillStyle = '#d91e36';
+    ctx.fillText(rank.stamp, 0, 1);
+    ctx.restore();
+
+    // 2x2 Info Grid (最終結末・交際相手 / 交際歴・最高相手年収 / モテ期＆沼落ち / 最終魅力度)
+    const partnerSummary = !state.partner
+      ? 'フリー（猫2匹と独身満喫）'
+      : `${state.partner.job.slice(0, 12)} (${fmtIncome(state.partner.income)})`;
+
     const gridCells = [
       {
-        label: '最終チャンネル登録者数（12ヶ月）',
-        val: `${fmtNum(state.subs)}人`,
-        color: '#0b3d91',
-        big: true
+        label: '31歳時点のパートナー状況',
+        val: partnerSummary,
+        color: rank.grade === 'D' ? '#9c1747' : (rank.grade === 'S' || rank.grade === 'A' ? '#9e2a5e' : '#1d2b40')
       },
       {
-        label: '国内上位割合の目安',
-        val: finalRank.tierStat,
-        color: state.subs >= 100000 ? '#b85000' : '#1c2430',
-        big: false
+        label: '12年間の交際歴 ／ 過去最高相手年収',
+        val: `交際歴 ${state.partnerHistoryCount}名 ／ PEAK ${fmtIncome(state.peakIncome)}`,
+        color: '#1d2b40'
       },
       {
-        label: '全盛期ランク ／ 最終好感度',
-        val: `${peakRank.grade}・${peakRank.title}（${state.favor}%）`,
-        color: '#1c2430',
-        big: false
+        label: 'モテ期RUSH ／ 沼落ち回数',
+        val: `モテ期 ${state.rushCount}回 ／ 沼落ち ${state.numaCount}回`,
+        color: state.numaCount >= 2 ? '#8f1b52' : '#1d2b40'
       },
       {
-        label: 'バズりRUSH ／ 炎上回数',
-        val: `RUSH ${state.rushCount}回 ／ 炎上 ${state.flameCount}回`,
-        color: '#1c2430',
-        big: false
+        label: '最終魅力度 ／ 伏線回収',
+        val: `魅力度 ${state.charm}% ／ 回収 ${state.karmaFlags.filter((k) => k.resolved).length}件`,
+        color: '#1d2b40'
       }
     ];
 
     const cellGap = 8;
-    const cellW = (bw - 24 - cellGap) / 2;
+    const cellW = (bw - 28 - cellGap) / 2;
     const cellH = 48;
     gridCells.forEach((cell, i) => {
       const col = i % 2;
       const row = Math.floor(i / 2);
-      const cx = bx + 12 + col * (cellW + cellGap);
-      const cy = ibY + 58 + row * (cellH + 6);
+      const cx = bx + 14 + col * (cellW + cellGap);
+      const cy = ibY + 68 + row * (cellH + 6);
 
-      ctx.fillStyle = i === 1 && state.subs >= 100000 ? '#fff7df' : '#f4f6f9';
-      ctx.strokeStyle = i === 1 && state.subs >= 100000 ? '#e5b842' : '#dce1e8';
+      ctx.fillStyle = '#fcf6f8';
+      ctx.strokeStyle = '#ebd4de';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.roundRect(cx, cy, cellW, cellH, 6);
@@ -3236,28 +3934,28 @@
       ctx.stroke();
 
       ctx.textAlign = 'left';
-      ctx.font = '700 12px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-      ctx.fillStyle = '#54595d';
+      ctx.font = '700 11.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+      ctx.fillStyle = '#735a68';
       ctx.fillText(cell.label, cx + 10, cy + 14);
 
-      ctx.font = `${cell.big ? '900 22px' : '800 16.5px'} "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif`;
+      ctx.font = '800 15.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
       ctx.fillStyle = cell.color;
-      ctx.fillText(cell.val, cx + 10, cy + 35, cellW - 18);
+      ctx.fillText(cell.val, cx + 10, cy + 34, cellW - 18);
     });
 
-    // Full-Width Hidden Talent Setting Banner inside Infobox
-    const sx = bx + 12;
-    const sy = ibY + 168;
-    const sw = bw - 24;
-    const sh = 70;
+    // 裏で引いていた恋愛偏差値：設定○ バナー
+    const sx = bx + 14;
+    const sy = ibY + 178;
+    const sw = bw - 28;
+    const sh = 68;
 
     const setPalettes = {
-      1: { bg1: '#152c47', bg2: '#0c192b', border: '#4fa8ff', text: '#9ad4ff' },
-      2: { bg1: '#232c45', bg2: '#131829', border: '#8fa1cc', text: '#d8e2ff' },
-      3: { bg1: '#0e3b29', bg2: '#071f16', border: '#00e676', text: '#7dffbe' },
-      4: { bg1: '#4d220e', bg2: '#260f05', border: '#ff8833', text: '#ffd19c' },
-      5: { bg1: '#540d2a', bg2: '#290514', border: '#ff2e88', text: '#ff9cc8' },
-      6: { bg1: '#59164b', bg2: '#1a2f59', border: '#ffd000', text: '#fff4a8' }
+      1: { bg1: '#23163b', bg2: '#110a1f', border: '#a36bff', text: '#dfc2ff' },
+      2: { bg1: '#2b2042', bg2: '#171126', border: '#8fa5e6', text: '#dbe4ff' },
+      3: { bg1: '#123b32', bg2: '#091f1a', border: '#1ee69a', text: '#99ffd6' },
+      4: { bg1: '#522514', bg2: '#291108', border: '#ff9640', text: '#ffd7b3' },
+      5: { bg1: '#5c1138', bg2: '#2e081c', border: '#ff3d8a', text: '#ffb0d1' },
+      6: { bg1: '#59164b', bg2: '#211c52', border: '#ffd466', text: '#fff2a8' }
     };
     const sc = setPalettes[state.setting];
 
@@ -3271,291 +3969,206 @@
 
     if (state.setting === 6) {
       const rb = ctx.createLinearGradient(sx, sy, sx + sw, sy);
-      rb.addColorStop(0, '#ff2e88');
-      rb.addColorStop(0.5, '#ffd000');
-      rb.addColorStop(1, '#00e5ff');
+      rb.addColorStop(0, '#ff3d8a');
+      rb.addColorStop(0.5, '#ffd466');
+      rb.addColorStop(1, '#4cd8ff');
       ctx.strokeStyle = rb;
       ctx.lineWidth = 3.5;
     } else {
       ctx.strokeStyle = sc.border;
-      ctx.lineWidth = 2.8;
+      ctx.lineWidth = 2.6;
     }
     ctx.beginPath();
     ctx.roundRect(sx, sy, sw, sh, 10);
     ctx.stroke();
 
-    // Left text inside Setting Banner
     ctx.textAlign = 'left';
-    ctx.font = '800 14px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.font = '800 13.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('★ 裏で引いていた才能設定', sx + 16, sy + 23);
+    ctx.fillText('★ 裏で引いていた恋愛偏差値', sx + 16, sy + 22);
 
-    ctx.font = '700 15.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.font = '700 15px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
     ctx.fillStyle = sc.text;
-    ctx.fillText(cfg.nick, sx + 16, sy + 49, sw - 185);
+    ctx.fillText(cfg.nick, sx + 16, sy + 47, sw - 180);
 
-    // Right huge Setting Number
     ctx.save();
     ctx.shadowColor = sc.border;
     ctx.shadowBlur = 16;
     ctx.textAlign = 'right';
-    ctx.font = '900 24px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.font = '900 23px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
     ctx.fillStyle = sc.text;
-    ctx.fillText('設定', sx + sw - 64, sy + 41);
+    ctx.fillText('設定', sx + sw - 64, sy + 40);
 
-    ctx.font = '900 56px "Arial Black", sans-serif';
-    ctx.fillStyle = state.setting === 6 ? '#ffd000' : '#ffffff';
-    ctx.fillText(String(state.setting), sx + sw - 18, sy + 38);
+    ctx.font = '900 54px "Arial Black", sans-serif';
+    ctx.fillStyle = state.setting === 6 ? '#ffd466' : '#ffffff';
+    ctx.fillText(String(state.setting), sx + sw - 18, sy + 37);
     ctx.restore();
 
-    // ================= BAND 3: 中段下・Wikipedia『概要・来歴』 (408..616) =================
-    const bioY = 408;
-    const bioH = 208;
+    // ================= BAND 3: 下段上・12年間の恋愛来歴ストーリー (416..610) =================
+    const bioY = 416;
+    const bioH = 194;
 
     ctx.fillStyle = '#ffffff';
-    ctx.strokeStyle = '#c8ccd1';
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = '#e2ccd6';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.roundRect(bx, bioY, bw, bioH, 8);
+    ctx.roundRect(bx, bioY, bw, bioH, 9);
     ctx.fill();
     ctx.stroke();
 
-    // Section Heading
     ctx.textAlign = 'left';
-    ctx.font = '900 19px "Hiragino Mincho ProN", "Yu Mincho", "Yu Gothic UI", serif';
-    ctx.fillStyle = '#101418';
-    ctx.fillText('概要・来歴', bx + 16, bioY + 26);
+    ctx.font = '900 18px "Hiragino Mincho ProN", "Yu Mincho", "Yu Gothic UI", serif';
+    ctx.fillStyle = '#2d1424';
+    ctx.fillText('12年間の恋愛来歴ストーリー（20歳〜31歳）', bx + 16, bioY + 25);
 
-    ctx.font = '600 13.5px sans-serif';
-    ctx.fillStyle = '#0645ad';
-    ctx.fillText('[編集]', bx + 124, bioY + 26);
-
-    ctx.textAlign = 'right';
-    ctx.font = '600 12px sans-serif';
-    ctx.fillStyle = '#54595d';
-    ctx.fillText('フリー百科事典『ウィキペディア（仮）』', bx + bw - 16, bioY + 26);
-
-    ctx.strokeStyle = '#a2a9b1';
-    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = '#ebd4de';
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.moveTo(bx + 14, bioY + 42);
-    ctx.lineTo(bx + bw - 14, bioY + 42);
+    ctx.moveTo(bx + 14, bioY + 41);
+    ctx.lineTo(bx + bw - 14, bioY + 41);
     ctx.stroke();
 
-    // Huge Mobile-Readable Story Paragraph (20px font, 29px line-height, max 5 lines)
+    // スマホで拡大不要な大きめフォント (19.5px, 行間28px, 最大5行)
     ctx.textAlign = 'left';
-    ctx.font = '600 20px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
-    ctx.fillStyle = '#1a1c1e';
-    const bioLines = wrapJapaneseText(ctx, bio, bw - 32, 5);
+    ctx.font = '600 19.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
+    ctx.fillStyle = '#211920';
+    const bioLines = wrapJapaneseText(ctx, story, bw - 32, 5);
     bioLines.forEach((line, idx) => {
-      ctx.fillText(line, bx + 16, bioY + 66 + idx * 29);
+      ctx.fillText(line, bx + 16, bioY + 64 + idx * 28);
     });
 
-    // ================= BAND 4: 下部・チャンネル登録者数の推移グラフ (626..782) =================
-    const figY = 626;
-    const figH = 156;
+    // ================= BAND 4: 下段下・魅力度＆相手スペック推移グラフ (620..782) =================
+    const figY = 620;
+    const figH = 162;
 
     ctx.fillStyle = '#ffffff';
-    ctx.strokeStyle = '#c8ccd1';
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = '#e2ccd6';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.roundRect(bx, figY, bw, figH, 8);
+    ctx.roundRect(bx, figY, bw, figH, 9);
     ctx.fill();
     ctx.stroke();
 
     ctx.textAlign = 'left';
-    ctx.font = '800 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = '#202122';
-    ctx.fillText('図1：12ヶ月間の登録者推移', bx + 14, figY + 20);
+    ctx.font = '800 14px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#2d1424';
+    ctx.fillText('推移グラフ（20歳〜31歳）', bx + 14, figY + 20);
 
+    // Legend (Pink = 魅力度%, Gold/Blue = 相手年収)
     ctx.textAlign = 'right';
-    ctx.font = '800 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = '#0b3d91';
-    ctx.fillText(`PEAK: ${fmtNum(state.peakSubs)}人`, bx + bw - 14, figY + 20);
+    ctx.font = '800 12.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#e62e78';
+    ctx.fillText('● 魅力度(%)', bx + bw - 142, figY + 20);
+    ctx.fillStyle = '#c47b00';
+    ctx.fillText('● 相手年収(万)', bx + bw - 14, figY + 20);
 
-    const pX = bx + 20;
+    const pX = bx + 22;
     const pY = figY + 38;
-    const pW = bw - 40;
-    const pH = 90;
-    const maxVal = Math.max(...state.history, 100);
-    const totalSlots = Math.max(12, state.history.length - 1);
+    const pW = bw - 44;
+    const pH = 96;
+    const totalSlots = 12;
+    const maxIncomeScale = Math.max(3000, ...state.incomeHistory);
 
-    // Horizontal gridlines
-    ctx.strokeStyle = '#e6e9ef';
+    // Gridlines
+    ctx.strokeStyle = '#f0e4ea';
     ctx.lineWidth = 1.2;
     for (let g = 0; g <= 3; g++) {
       const gy = pY + (g / 3) * pH;
-      ctx.beginPath(); ctx.moveTo(pX, gy); ctx.lineTo(pX + pW, gy); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(pX, gy);
+      ctx.lineTo(pX + pW, gy);
+      ctx.stroke();
     }
 
-    // Area fill
+    // Series 1: 相手年収 (Area + Line in Warm Gold)
     ctx.beginPath();
-    state.history.forEach((v, i) => {
+    state.incomeHistory.forEach((v, i) => {
       const x = pX + (i / totalSlots) * pW;
-      const y = pY + pH - (v / maxVal) * pH;
+      const y = pY + pH - (clamp(v, 0, maxIncomeScale) / maxIncomeScale) * pH;
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     });
-    const lastIdx = state.history.length - 1;
-    const lastX = pX + (lastIdx / totalSlots) * pW;
-    ctx.lineTo(lastX, pY + pH);
+    const lastIdx = state.incomeHistory.length - 1;
+    ctx.lineTo(pX + (lastIdx / totalSlots) * pW, pY + pH);
     ctx.lineTo(pX, pY + pH);
     ctx.closePath();
-    const chartFill = ctx.createLinearGradient(0, pY, 0, pY + pH);
-    chartFill.addColorStop(0, 'rgba(51, 102, 204, 0.30)');
-    chartFill.addColorStop(1, 'rgba(51, 102, 204, 0.02)');
-    ctx.fillStyle = chartFill;
+    const incFill = ctx.createLinearGradient(0, pY, 0, pY + pH);
+    incFill.addColorStop(0, 'rgba(245, 166, 35, 0.30)');
+    incFill.addColorStop(1, 'rgba(245, 166, 35, 0.03)');
+    ctx.fillStyle = incFill;
     ctx.fill();
 
-    // Line stroke
     ctx.beginPath();
-    state.history.forEach((v, i) => {
+    state.incomeHistory.forEach((v, i) => {
       const x = pX + (i / totalSlots) * pW;
-      const y = pY + pH - (v / maxVal) * pH;
+      const y = pY + pH - (clamp(v, 0, maxIncomeScale) / maxIncomeScale) * pH;
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     });
-    ctx.strokeStyle = '#2b5cc4';
-    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = '#d98600';
+    ctx.lineWidth = 3.2;
     ctx.stroke();
 
-    // Data dots
-    state.history.forEach((v, i) => {
+    // Series 2: 魅力度 (0..100% Line in Rose Pink)
+    ctx.beginPath();
+    state.charmHistory.forEach((v, i) => {
+      const x = pX + (i / totalSlots) * pW;
+      const y = pY + pH - (clamp(v, 0, 100) / 100) * pH;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = '#e62e78';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Dots for final points
+    state.incomeHistory.forEach((v, i) => {
       if (i === 0) return;
       const x = pX + (i / totalSlots) * pW;
-      const y = pY + pH - (v / maxVal) * pH;
-      ctx.fillStyle = '#2b5cc4';
+      const y = pY + pH - (clamp(v, 0, maxIncomeScale) / maxIncomeScale) * pH;
+      ctx.fillStyle = '#d98600';
       ctx.beginPath();
-      ctx.arc(x, y, i === lastIdx ? 4.5 : 3.0, 0, Math.PI * 2);
+      ctx.arc(x, y, i === lastIdx ? 4.4 : 2.6, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    state.charmHistory.forEach((v, i) => {
+      if (i === 0) return;
+      const x = pX + (i / totalSlots) * pW;
+      const y = pY + pH - (clamp(v, 0, 100) / 100) * pH;
+      ctx.fillStyle = '#e62e78';
+      ctx.beginPath();
+      ctx.arc(x, y, i === lastIdx ? 4.4 : 2.6, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    // Month axis ticks
+    // Age axis ticks (20歳, 23歳, 26歳, 29歳, 31歳)
     ctx.textAlign = 'center';
     ctx.font = '700 12px sans-serif';
-    ctx.fillStyle = '#54595d';
-    [1, 3, 6, 9, 12].forEach((m) => {
-      const mx = pX + (m / totalSlots) * pW;
-      ctx.fillText(`${m}ヶ月`, mx, figY + 144);
+    ctx.fillStyle = '#6b5360';
+    [
+      { slot: 1, label: '20歳' },
+      { slot: 4, label: '23歳' },
+      { slot: 7, label: '26歳' },
+      { slot: 10, label: '29歳' },
+      { slot: 12, label: '31歳' }
+    ].forEach((tk) => {
+      const mx = pX + (tk.slot / totalSlots) * pW;
+      ctx.fillText(tk.label, mx, figY + 148);
     });
 
     // ================= FOOTER BAR (788..820) =================
-    ctx.fillStyle = '#141926';
+    ctx.fillStyle = '#240f26';
     ctx.fillRect(0, 788, W, 32);
 
     ctx.textAlign = 'left';
     ctx.font = '700 12.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = '#a3b5db';
-    ctx.fillText(`カテゴリ: ${finalRank.tierStat} | 才能設定${state.setting}`, 16, 804, 390);
+    ctx.fillStyle = '#f2cfe2';
+    ctx.fillText(`恋のレントゲン 公式ミニゲーム ｜ 恋愛偏差値：設定${state.setting}`, 16, 804, 410);
 
     ctx.textAlign = 'right';
-    ctx.font = '900 14.5px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
-    ctx.fillStyle = '#ffd000';
-    ctx.fillText('#登録者100万人スロット', W - 16, 804);
-  }
-
-  /* =========================================================
-     5ch（旧2ch）風・ネット民の反応スレ自動生成（5レス）
-     ========================================================= */
-  function makeRandomBbsId() {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789';
-    let out = '';
-    for (let i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
-    return out;
-  }
-
-  function render5chThread(finalRank, peakRank, cfg) {
-    let threadTitle;
-    if (state.subs >= 1000000) {
-      threadTitle = `【速報】上位0.1%の壁を突破！登録者${fmtCompact(state.subs)}達成した化け物配信者ｗｗｗ ★1`;
-    } else if (state.subs >= 100000) {
-      threadTitle = `【朗報】12ヶ月で銀の盾（${fmtCompact(state.subs)}・上位0.5%）達成した配信者 ★1`;
-    } else if (state.subs < 100) {
-      threadTitle = `【哀報】7割が消える100人未満の沼から出られなかった配信者（${fmtNum(state.subs)}人） ★1`;
-    } else if (state.subs < 1000) {
-      threadTitle = `【哀報】12ヶ月配信して登録者${fmtNum(state.subs)}人の底辺配信者、発見される ★1`;
-    } else {
-      threadTitle = `【実況】12ヶ月で「${finalRank.title}」になった配信者を語るスレ ★1`;
-    }
-    els.bbsTitle.textContent = threadTitle;
-
-    const posts = [];
-    const plantedBad = state.karmaFlags.find((k) => k.polarity === 'bad');
-    const plantedGood = state.karmaFlags.find((k) => k.polarity === 'good');
-    const resolvedKarma = state.karmaFlags.find((k) => k.resolved);
-
-    // レス1: 全体のネタ振り（伏線や最終成績をイジる）
-    if (plantedBad && state.subs >= 10000) {
-      posts.push(`${plantedBad.month}ヶ月目に${plantedBad.chipLabel}やってたくせに最終的に「${finalRank.title}」になってて草`);
-    } else if (plantedGood && state.subs >= 100000) {
-      posts.push(`${plantedGood.month}ヶ月目の${plantedGood.chipLabel}から見守ってた古参だけど、ここまでデカくなって普通に泣いたわ`);
-    } else if (state.subs < 100) {
-      posts.push(`7割が100人未満で消えるってマジだったんだな…1年間やって${fmtNum(state.subs)}人は現実突きつけられすぎて草`);
-    } else if (state.subs < 1000) {
-      posts.push(`1年間フルで配信して登録者${fmtNum(state.subs)}人って逆に才能だろｗｗ 誰か見つけてやれよ`);
-    } else {
-      posts.push(`0人スタートで12ヶ月で${fmtNum(state.subs)}人（${finalRank.title}）か、なかなか濃い1年だったな`);
-    }
-
-    // レス2: 転機・全盛期イベントへの反応
-    if (state.peakEvent.delta > 0) {
-      const cleanPeak = state.peakEvent.title.replace(/（\+2T継続!!）/g, '').replace(/【伏線回収】/g, '');
-      posts.push(`<span class="bbs-anchor">&gt;&gt;1</span>${state.peakEvent.month}ヶ月目の「${cleanPeak}」リアタイしてたけど、あの時の勢いマジで異常だったよな`);
-    } else {
-      posts.push(`<span class="bbs-anchor">&gt;&gt;1</span>マジで見せ場ゼロのまま終わってて草、ある意味平和な配信者人生だな`);
-    }
-
-    // レス3: リアル国内上位割合・金の盾／銀の盾へのツッコミ
-    if (state.subs >= 1000000) {
-      posts.push(`国内約500チャンネルしかいない上位0.1%の金の盾ラインを1年で突破とか完全にバケモノだろｗｗ`);
-    } else if (state.subs >= 100000) {
-      posts.push(`銀の盾・上位0.5%ってリアルに考えたらめちゃくちゃ上位の勝ち組だよな、普通に尊敬するわ`);
-    } else if (state.subs >= 1000) {
-      posts.push(`1,000人突破の上位35%ライン超えてる時点で7割の脱落組より圧倒的に上なんだよな`);
-    } else {
-      posts.push(`やっぱYouTubeは修羅の道だな…1,000人（上位35%）の壁が遠すぎるわ`);
-    }
-
-    // レス4: 伏線回収 or 炎上・RUSHイジり
-    if (resolvedKarma && resolvedKarma.polarity === 'bad') {
-      posts.push(`${resolvedKarma.resolvedMonth}ヶ月目の炎上回収キレイすぎてワロタ、${resolvedKarma.month}ヶ月目の悪行しっかり掘られてて特定班こわすぎ`);
-    } else if (resolvedKarma && resolvedKarma.polarity === 'good') {
-      posts.push(`<span class="bbs-anchor">&gt;&gt;1</span>${resolvedKarma.resolvedMonth}ヶ月目の伏線回収ほんと神展開だったな、昔ちゃんとリスナー大事にしてた報いだわ`);
-    } else if (state.flameCount >= 2) {
-      posts.push(`炎上${state.flameCount}回やらかしてて草、それでも好感度${state.favor}%キープしてるの謎のカリスマ性あるな`);
-    } else if (state.rushCount >= 2) {
-      posts.push(`バズりRUSH${state.rushCount}回とかおすすめ欄こいつしか出てこなかった時期あったよなｗ`);
-    } else {
-      posts.push(`好感度${state.favor}%だし、なんだかんだリスナーから愛されてる配信者だったな`);
-    }
-
-    // レス5: 裏設定（才能設定1〜6）バレのオチ
-    if (state.setting === 6) {
-      posts.push(`てか裏の才能設定「設定6」だったってマジかよｗｗ そりゃ運営に推されるわけだわ`);
-    } else if (state.setting <= 2 && Math.max(state.subs, state.peakSubs) >= 100000) {
-      posts.push(`えっ！？裏設定${state.setting}のクソ台で全盛期${fmtCompact(state.peakSubs)}まで行ったの！？引き強すぎて化け物だろ`);
-    } else if (state.setting <= 2) {
-      posts.push(`裏設定${state.setting}（${cfg.nick}）はさすがに無理ゲーすぎて同情するわ…早く転生してリベンジしろｗ`);
-    } else if (state.setting === 5) {
-      posts.push(`才能設定5の波荒れ台でこれだけドラマ作れるのエンタメの才能あるよ、次シーズンも期待してるぞ`);
-    } else {
-      posts.push(`裏設定${state.setting}でこの結果はリアルすぎて草、もう1周転生して金の盾目指そうぜ`);
-    }
-
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-
-    els.bbsList.innerHTML = posts.map((body, idx) => {
-      const sec = String((12 + idx * 11) % 60).padStart(2, '0');
-      const id = makeRandomBbsId();
-      return `
-        <div class="bbs-post">
-          <div class="bbs-meta"><span class="bbs-num">${idx + 1}</span> 名前：<span class="bbs-name">名無しさん＠配信実況</span> ${hh}:${mm}:${sec} ID:${id}</div>
-          <div class="bbs-body">${body}</div>
-        </div>
-      `;
-    }).join('');
+    ctx.font = '900 14px "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif';
+    ctx.fillStyle = '#ffd466';
+    ctx.fillText('#ハイスペ婚スロット', W - 16, 804);
   }
 
   /* =========================================================
@@ -3573,28 +4186,27 @@
 
   els.btnSaveImg.addEventListener('click', () => {
     const link = document.createElement('a');
-    link.download = `million-subs-wiki-setting${state.setting}.png`;
+    link.download = `haisupe-kon-slot-setting${state.setting}.png`;
     link.href = els.resultCanvas.toDataURL('image/png');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast('Wikipedia＆週刊誌風カードを保存しました！');
+    showToast('結果カードを保存しました！');
   });
 
   els.btnPostX.addEventListener('click', () => {
-    const headline = generateTabloidHeadline();
-    const finalRank = getRank(state.subs);
+    const rank = evaluateFinalRank();
+    const headline = generateTabloidHeadline(rank);
     const text = [
-      `📰 ${headline}`,
-      `最終登録者数：${fmtNum(state.subs)}人（${finalRank.tierStat}）`,
-      `裏で引いていた才能設定：設定${state.setting}（${SETTING_CONFIG[state.setting].nick}）`,
-      `#登録者100万人スロット`
+      `💍 ${headline}`,
+      `最終結果：【${rank.grade}ランク】${rank.title}（${rank.tierStat}）`,
+      `裏の恋愛偏差値：設定${state.setting} ／ モテ期${state.rushCount}回・沼落ち${state.numaCount}回`,
+      `#ハイスペ婚スロット #恋のレントゲン`
     ].join('\n');
     const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   });
 
-  // Keyboard support (Space for 1-button mash loop!)
   window.addEventListener('keydown', (e) => {
     if (e.code === 'Space') {
       e.preventDefault();
